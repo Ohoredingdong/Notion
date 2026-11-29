@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-11-29T20:55:42.746742+09:00
+- 계산일: 2026-11-30T06:17:25.719668+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -13,31 +13,31 @@
 | Apple (AAPL) | 15.1% | 33.0% | 양수 | 39.9배 | warning |
 | Microsoft (MSFT) | 17.8% | 46.8% | 양수 | 27.5배 | warning |
 | NVIDIA (NVDA) | 65.5% | 60.4% | 양수 | 30.7배 | warning |
-| SK하이닉스 (000660) | 46.8% | 48.6% | 미확인 | 미확인배 | warning |
-| 삼성바이오로직스 (207940) | 30.3% | 45.4% | 미확인 | 미확인배 | warning |
+| SK하이닉스 (000660) | 46.8% | 48.6% | 양수 | 18.4배 | warning |
+| 삼성바이오로직스 (207940) | 30.3% | 45.4% | 양수 | 51.1배 | warning |
+| NAVER (035420) | 12.1% | 18.4% | 양수 | 12.7배 | warning |
 | Amazon (AMZN) | 12.4% | 11.2% | 양수 | 35.4배 | warning |
-| NAVER (035420) | 12.1% | 18.4% | 미확인 | 미확인배 | warning |
-| 삼성전자 (005930) | 10.9% | 13.1% | 미확인 | 미확인배 | warning |
-| 현대자동차 (005380) | 6.3% | 6.2% | 미확인 | 미확인배 | warning |
+| 삼성전자 (005930) | 10.9% | 13.1% | 양수 | 27.1배 | warning |
+| 현대자동차 (005380) | 6.3% | 6.2% | 적자 | 7.5배 | warning |
 | Tesla (TSLA) | -2.9% | 5.1% | 양수 | 370.4배 | warning |
 
 ## 데이터 이상·제약
 - AAPL: 비공식 보조 재무자료 — 공시와 교차검증 필요
 - MSFT: 비공식 보조 재무자료 — 공시와 교차검증 필요
 - NVDA: 비공식 보조 재무자료 — 공시와 교차검증 필요
-- 000660: 필수 재무항목 누락; DART 공식 검증 미완료
-- 207940: 필수 재무항목 누락; DART 공식 검증 미완료
+- 000660: 비공식 보조 재무자료 — 공시와 교차검증 필요; DART 공식 검증 미완료
+- 207940: 비공식 보조 재무자료 — 공시와 교차검증 필요; DART 공식 검증 미완료
+- 035420: 비공식 보조 재무자료 — 공시와 교차검증 필요; DART 공식 검증 미완료
 - AMZN: 비공식 보조 재무자료 — 공시와 교차검증 필요
-- 035420: 필수 재무항목 누락; DART 공식 검증 미완료
-- 005930: 필수 재무항목 누락; DART 공식 검증 미완료
-- 005380: 필수 재무항목 누락; DART 공식 검증 미완료
+- 005930: 비공식 보조 재무자료 — 공시와 교차검증 필요; DART 공식 검증 미완료
+- 005380: 비공식 보조 재무자료 — 공시와 교차검증 필요; DART 공식 검증 미완료
 - TSLA: 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [(11월 넷째 주 세계경제동향 브리핑) 코스닥 9.8% 급등…한미 증시 동반 반등 - 기호일보](https://news.google.com/rss/articles/CBMib0FVX3lxTFB3X2FRWHd4ODNHM3U1bDV6MTZycmkwejFiN1JEM0Q1TDBLLXRPWVN4UUg4cXp0ajdZYUJGdHRfMkprN2NmTENJUHNWQkpWanExQXVsTV9wRGNicDlONWxiaG4xMHhXWWFUOC1mMmNvUQ?oc=5)
-- [AI 셀오프 끝?..."안심하긴 일러"(박신영의 개장전 요것만) - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE5NamMybjJ6SzdyRjlBYmI1OTh1WS1wcTJIcy1jaEJOTUFHeldNbGFUaFR4Vk1GcnBVV3cxTjhFUXhCS245X3pJLVBBUTNnX0M2Z25ub1VpREFuQQ?oc=5)
-- [엔비디아, 동남아 서버 출하 보류…피치 "AI 투자 둔화" 경고 - Naver Blog](https://news.google.com/rss/articles/CBMijwFBVV95cUxNVGY2SXBFNUktQm0td2JNSTR1SUxwQV9EaXhXeGk5R1hvbXZSeUJ6Y1lwOFJPTXVTSUp3U3M1LVhiVlNGZnpOYjgwWElMcWEwWG5ra1dRdEYwZjNjYW9RMTBuWlFCdjkxeFJsVWFRT3dyeS1hZmRUbktTV28wSUFYeDNPcVVYTkcwY0E2cmdZQQ?oc=5)
-- [(세계의 지도자들) 젠슨 황의 엔비디아, ‘베라 루빈’ 출하…삼성·SK에 어떤 기회인가 - 강릉뉴스](https://news.google.com/rss/articles/CBMib0FVX3lxTE9YUllrWTI1U3lleUUwV1lrSnZDTnZUeExqZlhqa20xZFdod2lUZENKaWVoXy0ySEdaNVBRMUhGM09mNXNCRzZRU1B2Q2pVRk51TkFVcHpxMkVRTHhmaFVrV0c1VmVYeENHV2ZwRUNiTQ?oc=5)
+- [美 증시 반등에도 불안감 여전…12월 고용·금리 결정에 세계 경제 촉각 - 지이코노미](https://news.google.com/rss/articles/CBMiZEFVX3lxTE1KdzNSbTRLWGRmLV8xUUlCRk5uSml1ZHRtbEFwZjNwVUFfaVNlRnMtWS1KUkNJaUVKd3Q4SVg2R01kLVRON0FKVkFPTEZkQndaX1ptOUxXX1JVQkY1VmYzNG5qR1U?oc=5)
+- ["코스피, 내년 상반기 4100선 하락 가능"…韓 '닥터둠' 김영익 교수 - 뉴시스](https://news.google.com/rss/articles/CBMiYEFVX3lxTE9uOTV6clh5NW5GanlHNW0xbTdwT0d4Tk5kR0ktNU1icFlSajI2VXRQRy0yLWVUbllmRkhEUEUtdVN2YUh6RzBRUEdKLXo2b3kzMkpIUzhpS3Q5ZXhkM2k5OA?oc=5)
+- [“HBM4 12개냐 8개냐”…AI칩 설계 갈리자 삼성·SK하닉 ‘맞춤형 메모리’ 승부수 - 쿠키뉴스](https://news.google.com/rss/articles/CBMiY0FVX3lxTFBQQmctLTFaNlBhLXF5UUwyZnJoU1hqcHR5RkgtMFlSWDUwY2NlYmo4cGJDS1l2dkxzLTZwLVVsbHNBR3haRk03bDFQTlI5WHdvTXB0NDN3V19lYkVxc2doY1FpOA?oc=5)
+- [(THE COMPASS) ‘HBM 대박ʼ 난 SK하이닉스, 다음 승부수가 낸드인 결정적 이유 - 한국금융신문](https://news.google.com/rss/articles/CBMifEFVX3lxTFBnOUNaX0tySEtSaDIwaGJHZWxwVnc0T05YczJsRTdKOWdmYmEwS2dSc3N3NHduSlFTV0lvY1ZTZmxJZXc5Xy1lMmxHVnc3T0h5N0lUXzl1MjZncXdicy03VzBmejhna1htcUFTZjRhT3dlRmRXcFhHNXRXXzg?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
