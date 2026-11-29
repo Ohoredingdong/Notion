@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-11-29T05:54:33.199012+09:00
+- 계산일: 2026-11-29T20:55:42.746742+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -35,9 +35,9 @@
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
 - [(11월 넷째 주 세계경제동향 브리핑) 코스닥 9.8% 급등…한미 증시 동반 반등 - 기호일보](https://news.google.com/rss/articles/CBMib0FVX3lxTFB3X2FRWHd4ODNHM3U1bDV6MTZycmkwejFiN1JEM0Q1TDBLLXRPWVN4UUg4cXp0ajdZYUJGdHRfMkprN2NmTENJUHNWQkpWanExQXVsTV9wRGNicDlONWxiaG4xMHhXWWFUOC1mMmNvUQ?oc=5)
-- [AI 투자 우려 속 기술주 반등…나스닥 2.3% 상승 (뉴욕증시) - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE52cEZ1OTRDdVh5Qm1oaF9VbnpIbDJwcnJfT25SUElHXzMxeTlBb2dxMkZ0U0NZUF9Fc0VUdzBvTmZfMGlYV0NrQUZYc0RaV05qRW1GQ2JoOGhFZw?oc=5)
+- [AI 셀오프 끝?..."안심하긴 일러"(박신영의 개장전 요것만) - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE5NamMybjJ6SzdyRjlBYmI1OTh1WS1wcTJIcy1jaEJOTUFHeldNbGFUaFR4Vk1GcnBVV3cxTjhFUXhCS245X3pJLVBBUTNnX0M2Z25ub1VpREFuQQ?oc=5)
+- [엔비디아, 동남아 서버 출하 보류…피치 "AI 투자 둔화" 경고 - Naver Blog](https://news.google.com/rss/articles/CBMijwFBVV95cUxNVGY2SXBFNUktQm0td2JNSTR1SUxwQV9EaXhXeGk5R1hvbXZSeUJ6Y1lwOFJPTXVTSUp3U3M1LVhiVlNGZnpOYjgwWElMcWEwWG5ra1dRdEYwZjNjYW9RMTBuWlFCdjkxeFJsVWFRT3dyeS1hZmRUbktTV28wSUFYeDNPcVVYTkcwY0E2cmdZQQ?oc=5)
 - [(세계의 지도자들) 젠슨 황의 엔비디아, ‘베라 루빈’ 출하…삼성·SK에 어떤 기회인가 - 강릉뉴스](https://news.google.com/rss/articles/CBMib0FVX3lxTE9YUllrWTI1U3lleUUwV1lrSnZDTnZUeExqZlhqa20xZFdod2lUZENKaWVoXy0ySEdaNVBRMUhGM09mNXNCRzZRU1B2Q2pVRk51TkFVcHpxMkVRTHhmaFVrV0c1VmVYeENHV2ZwRUNiTQ?oc=5)
-- [엔비디아 신용등급 흔들리고 화웨이 HBM 추격…삼성전자·SK하이닉스 위기일까 기회일까 - 핀포인트뉴스](https://news.google.com/rss/articles/CBMic0FVX3lxTFAybTNKZFVuQzJDRjBHVlpGZjY5a0U2ZUF1OXFnXzhZSlU0QmlLSWZ4c0pZUVlNaEhMRjFYa2RMTDdFVTg0M0hSMkJJc0hiLUdBcWNUNTlFeUphVkVRWExwRzlHRmY0bTl2bUZ3dnl2OGI3NEHSAXdBVV95cUxQWC03YVpURG81eEl0SWN3YnJuVkNUb2owVWtNZW5hb0doeHotQXZnQ0xZQ3VZSzZIcW1aSHZCRHlHdjZDNjNyVkhiY2tHMmVvZUNHdHRTNy0zZk9QeFlGaDBWZDhQXzk1TG05OTZrOFpTZ2t4UzJCVQ?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
