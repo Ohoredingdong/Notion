@@ -255,3 +255,61 @@ Nonlinear pooled recall up 69/213 and down 90/295 improves vs incumbent 29/213 a
 **Independent check:** standalone JS, not producer/audit code, joined 994 outcome rows to 1060 originals and checked every stored return and frozen band label, direction, correct flag and issue time. On all 877 unique learning IDs, checked original probability normalization, argmax, Brier, observation ≤ receipt ≤ issue < target start, target end ≤ evaluation ≤ learning, available ≤ learning, label match, not_rescored and earliest verified public time between issue and target; zero discrepancies for these checks. Recomputed all 877: matrix [[39,208,55],[45,274,43],[19,165,29]], 342/877 (38.9966%), 535 wrong, Brier .6632600916250053, log loss 1.102063588139499. Up precision 29/127, recall 29/213, 98 false/184 missed; down precision 39/103, recall 39/302, 64 false/263 missed; flat precision 274/647, recall 274/362, 373 false/88 missed; balanced accuracy 34.0732%. Version 1.0 69/208, version 1.1 273/669; not matched causal cohorts. Attempt coverage 2349/5904 (39.7866%), 3555 no-calls, not market-opportunity coverage. Zero asserted human receipts; exchange prices/quotes and execution not independently verified. Original model cumulative score worsened from 341/869, not an improvement. Learning state revision 166, 877 updates, existing incumbent retained; the eight automatic updates are not new assistant-initiated fitting.
 
 PR146 merged, PR147 and its two dated docs at current research head rechecked, PR172 still draft. Prior shadow artifact already verified and scored in the 10:28 checkpoint; no repeated evaluation credited as fresh. Existing 2,520 diagnostic targets and old 20 shadow targets remain spent. New model hypotheses/trials = 0; existing recent-daily trial count = 1. No unused post-selection confirmation group or new code defect evidenced by these outcomes; no new recipe, parameter search, manual refit, duplicated learning, promotion or rollback authorized. Next independent forward observations must remain frozen before their outcomes; no threshold/band/scope changes. Current main financial workflow still checks current_run_failed after publication, with additional quarantine paths; existing PR172 not a demonstrated live repair and no duplicate patch. No production file, prior evidence, approval, monitor or order changed by this research check. No actual receipt, external quote, after-cost edge or untouched follow-up; `timing_utility=not_proven`.
+
+
+## 2026-11-30 17:11 KST — sixteen new KR outcomes; same-target comparison with no model selection
+
+Operating main pinned `cca59559017940ca51935aae915b8aecc374e788`, prior operating checkpoint `f69c187eb49d585c052cd98dbee4181c4fe42baf` (not the research documentation commit). Read all three acceptance/specialists/bounded policies, PR146 merged, PR147 open/unmerged and both experiment documents on its research head `9b1807dfe80c3f23a58f327ef32c2e2a4e75dbbf`, PR172 still draft at prior research log head. Prior recent-daily one-recipe trial, 2,520 used diagnostic rows and 20 already evaluated shadow targets are not new evidence or a fresh holdout. No second candidate trial or repeated old artifact evaluation credited.
+
+[Prospective run 46377306071](https://github.com/Ohoredingdong/Notion/actions/runs/46377306071), job 141707747559, succeeded with 40 received groups, eight new frozen calls, sixteen new eligible learning events, zero promotion/rollback; tests, atomic publication and public proof steps succeeded. [Independent audit 46377745781](https://github.com/Ohoredingdong/Notion/actions/runs/46377745781), job 141709181655, succeeded and independently reported 893 scored / 344 correct, 0/40 minimum groups, no integrity errors, and census 1068 = 893 scored + 21 later reissues + 22 overlaps + 36 missing despite later source snapshot + 76 untimely public + 20 pending. [Bounded recovery 46377745780](https://github.com/Ohoredingdong/Notion/actions/runs/46377745780) skipped, not a repair. [Strict accuracy audit 46377745824](https://github.com/Ohoredingdong/Notion/actions/runs/46377745824), job 141709182532, rejected the same unresolved catalog_forecast_identity_set_mismatch; publication and public verification skipped. Existing PR172 remains an unproven operational fix; no duplicate code patch, no change to existing monitors.
+
+Direct raw Git blob reads independently parsed in JS, exact unchanged byte prefixes for six append-only logs: ledger 1060→1068 (`0737817df00f94c979157b97b64d538000491b2b` → `a84bb2805d2c876436c265fbdd6de96a30f93cd4`), outcomes 994→1010 (`9361268e6ee40636303186e7efd365208e50e299` → `f28bde9ccaee7e3a9d8a4bb2ec80b1aae0196ee0`), learning 877→893 (`1436747bc53c5843223d36df12b59d0d1bed9f92` → `d8cc8bc7853a4929488c9720559e0c9225523871`), deliveries 152→153, attempts 5904→5944, autopilot events 161→162. All original ledger/outcome/learned-prediction IDs unique. All 1010 stored outcome returns and frozen band labels, predicted/correct flags, original issue and target checked; all 893 learned IDs checked for probability normalization, argmax, Brier, observation≤receipt≤issue≤earliest public verification<target start, target end≤evaluation≤learning, label availability≤learning, actual label and not_rescored. Zero discrepancies in those checks. External exchange prices, executable quotes and human receipt remain unverified; zero asserted human receipts in delivery records.
+
+**Failure reproduced on genuinely new outcomes:** eight regular-session intraday calls for 04:45–05:15 UTC, observed through 04:15, received 04:31:25–47, issued 04:31:48, public-verified 04:33:04.224757 UTC; eight daily calls for 00:00–06:30 UTC, observed 11/27 06:30, received 11/27 14:14:57–14:15:19, issued 11/27 14:15:20, public-verified 11/27 14:16:31.329364 UTC. All sixteen scored and learned once at 07:55:49.024877 UTC. The cohorts share symbols/date and overlap across modes; they are not sixteen statistically independent bets. Do not pool them for group gates.
+
+| Mode | Symbol | Return % | Frozen band % | Actual | Incumbent |
+|---|---|---:|---:|---|---|
+| intraday | ^KS11 | .315409 | .150000 | up | flat |
+| intraday | ^KQ11 | .021803 | .150000 | flat | flat |
+| intraday | 005930.KS | .372936 | .180526 | up | flat |
+| intraday | 000660.KS | .912863 | .248717 | up | down |
+| intraday | 035420.KS | -.244648 | .150000 | down | flat |
+| intraday | 403870.KQ | .833333 | .201783 | up | down |
+| intraday | 207940.KS | -.223547 | .150000 | down | flat |
+| intraday | 005380.KS | -.178253 | .150000 | down | flat |
+| daily | ^KS11 | 4.155300 | 1.264672 | up | flat |
+| daily | ^KQ11 | 2.029362 | 1.355872 | up | flat |
+| daily | 005930.KS | 5.041096 | 1.553085 | up | flat |
+| daily | 000660.KS | 6.180258 | 1.980821 | up | flat |
+| daily | 035420.KS | .060938 | 1.286188 | flat | flat |
+| daily | 403870.KQ | 2.898551 | 2.465924 | up | flat |
+| daily | 207940.KS | -.519673 | .895367 | flat | down |
+| daily | 005380.KS | 3.107861 | 1.300196 | up | flat |
+
+Ten actual rises and three actual falls all missed; 13 flat calls (2 correct, 11 false), 3 down calls (0 correct, 3 false), no up calls. No directions withheld within this matched cohort. Daily fit cutoff remains 2024-12-03/04 or 2025-03-07; intraday fit cutoff 2026-10-27. Six daily rises were classified flat (flat probabilities .343161–.684961); this is not a band arithmetic defect and does not establish that stale weights cause the misses. The previously tested recent daily model failed its up-recall condition; do not repeat that recipe on its used interval.
+
+**Bounded research experiment: exact same sixteen frozen events, all six existing methods, zero newly fitted recipes, no candidate selection.** Direction recall and precision fractions below are hit/actual and hit/calls; null means no calls, not perfect precision. Balanced linear captured both directions on this small cohort, but not enough for promotion. Separate daily/intraday correct counts provided rather than silently treating overlapping modes as independent. Matrix orientation: actual rows/predicted columns down/flat/up.
+
+| Method | Correct/16 (daily/8; intraday/8) | Up recall; precision | Down recall; precision | Brier | Log loss |
+|---|---|---|---|---:|---:|
+| incumbent | 2 (1;1) | 0/10; null | 0/3; 0/3 | .746898 | 1.214786 |
+| frequency | 2 (1;1) | 0/10; null | 0/3; 0/2 | .752271 | 1.220046 |
+| adaptive | 2 (1;1) | 1/10; 1/3 | 0/3; 0/3 | .728392 | 1.178468 |
+| balanced_linear | 7 (3;4) | 3/10; 3/4 | 2/3; 2/5 | .714737 | 1.197671 |
+| balanced_nonlinear | 5 (2;3) | 3/10; 3/5 | 1/3; 1/4 | .678684 | 1.115766 |
+| movement_then_direction | 3 (2;1) | 0/10; null | 0/3; 0/1 | .747068 | 1.264811 |
+
+New matrices respectively [[0,3,0],[1,2,0],[2,8,0]], [[0,3,0],[1,2,0],[1,9,0]], [[0,3,0],[0,1,2],[3,6,1]], [[2,0,1],[1,2,0],[2,5,3]], [[1,1,1],[1,1,1],[2,5,3]], [[0,3,0],[0,3,0],[1,9,0]]. The same-event comparison uses original probabilities only, without synthesizing missing prior candidates.
+
+**Full paired descriptive cohort 875 (previous 859 + 16; all original probabilities available)**:
+- incumbent [[38,206,54],[43,270,41],[21,173,29]], 337 correct, Brier .665255, log loss 1.104928;
+- frequency [[27,230,41],[27,298,29],[20,180,23]], 348 correct, Brier .656202, log loss 1.084304;
+- adaptive [[51,204,43],[60,257,37],[31,167,25]], 333 correct, Brier .676443, log loss 1.124360;
+- balanced_linear [[102,109,87],[110,164,80],[68,95,60]], 326 correct, Brier .668496, log loss 1.107321;
+- balanced_nonlinear [[91,109,98],[99,143,112],[70,81,72]], 306 correct, Brier .665276, log loss 1.097300;
+- movement_then_direction [[23,256,19],[27,303,24],[15,194,14]], 340 correct, Brier .670495, log loss 1.117082.
+Linear pooled up recall 60/223 and down 102/298, but down precision 102/280 < incumbent 38/102; Brier/log loss both worse and fewer correct. Nonlinear down precision 91/260 also below incumbent, Brier slightly worse and fewer correct. Frequency has lower probability error than all five models. No model qualifies on these already-used groups, and pooled results cannot fulfill per-group policy.
+
+All-model-version operating history unchanged plus new events: 344/893 (38.5218%, 549 wrong), down actual 305 calls 106 hits 39 missed 266 false 67, recall 12.7869% precision 36.7925%; up actual 223 calls 127 hits 29 missed 194 false 98, recall 13.0045% precision 22.8346%; flat actual 365 calls 660 hits 276 missed 89 false 384. Balanced accuracy .3380260264, Brier .6647586404, log loss 1.1040832580. Version 1.0 69/208; version 1.1 275/685, different cohorts not causal comparisons. Attempts 2369/5944 calls (39.8553%) and 3575 no-calls; attempt coverage not unique market opportunities. New eight frozen next KR daily targets 12/01 00:00–06:30 UTC, seven flat and one up, issued 11/30 07:55:49, public proof 07:56:55.248123 UTC; not mature and not scored. State revision 167, 893 automatic updates, no assistant duplicate updates.
+
+No new model hypothesis/trial, parameter search, refit by assistant, promotion, rollback or safety relaxation. Existing recent-daily recipe trial count remains one. The new results were used for this descriptive diagnosis, not declared a fresh untouched post-selection confirmation. No new distinct reproducible code failure was identified; the existing draft PR172 defect remains unresolved rather than opening duplicate patches. No original data, prior errors, operating model, strict-green, order or monitoring files modified by this check. Actual external candles, user receipt, executable quotes, after-cost edge and independent untouched confirmation remain unverified. `timing_utility=not_proven`.
