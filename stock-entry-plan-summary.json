@@ -1,6 +1,6 @@
 {
   "version": "entry-plan-1.1",
-  "generated_at": "2026-12-01T12:09:35.240524+00:00",
+  "generated_at": "2026-12-02T18:01:49.942165+00:00",
   "source_generated_at": "2026-12-01T10:49:28.359141+00:00",
   "source_sha256": "5a21d662fea0d4e9f331daa6c1b5a6c3757295f8249be54b4567b7ccdeaeb11a",
   "rules": {
@@ -19,43 +19,48 @@
   },
   "snapshot_aligned": true,
   "counts": {
-    "data_wait": 13,
-    "diligence_wait": 91,
+    "data_wait": 104,
+    "diligence_wait": 0,
     "timing_wait": 0,
     "paper_candidate": 0
   },
   "live_recommendations": 0,
   "top": [
     {
-      "symbol": "BRX",
-      "name": "Brixmor Property Group Inc.",
+      "symbol": "AAPL",
+      "name": "Apple",
       "market": "US",
       "currency": "USD",
-      "provider_symbol": "BRX",
-      "state": "diligence_wait",
-      "price": 30.5,
+      "provider_symbol": "AAPL",
+      "state": "data_wait",
+      "price": 354.0,
       "price_session": "2026-11-30",
       "source_expected_session": "2026-11-30",
-      "expected_session": "2026-11-30",
+      "expected_session": "2026-12-01",
       "session_clock": {
-        "date": "2026-11-30",
-        "closed_at": "2026-11-30T21:00:00+00:00",
-        "next_session": "2026-12-01",
-        "next_open": "2026-12-01T14:30:00+00:00",
-        "recheck_at": "2026-12-01T21:30:00+00:00",
+        "date": "2026-12-01",
+        "closed_at": "2026-12-01T21:00:00+00:00",
+        "next_session": "2026-12-02",
+        "next_open": "2026-12-02T14:30:00+00:00",
+        "recheck_at": "2026-12-02T21:30:00+00:00",
         "calendar": "XNYS",
         "buffer_minutes": 30,
         "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
       },
-      "forecast_eps": 1.1017,
-      "forecast_fiscal_end": "2027-12-31",
+      "forecast_eps": 10.59913,
+      "forecast_fiscal_end": "2028-09-26",
       "forecast_period_basis": "inferred_next_fy_not_exact_close_date",
-      "revision30_pct": 0.32053033,
-      "collected_at": "2026-12-01T10:47:08.337345+00:00",
+      "revision30_pct": -2.25441943,
+      "collected_at": "2026-12-01T10:45:37.150305+00:00",
       "source_generated_at": "2026-12-01T10:49:28.359141+00:00",
-      "data_blocks": [],
+      "data_blocks": [
+        "actual_collection_unverified_or_stale",
+        "price_session_mismatch",
+        "source_expired_or_future"
+      ],
       "diligence_blocks": [
         "independent_value_missing",
+        "review_expired",
         "source_documents_or_fingerprint_unverified",
         "strict_checks_incomplete",
         "strict_not_approved"
@@ -67,7 +72,111 @@
       "strict_passed": false,
       "document_revalidated": false,
       "plan": {
-        "valid_until": "2026-12-01T21:30:00+00:00",
+        "valid_until": "2026-12-02T04:49:28.359141+00:00",
+        "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
+        "entry_ceiling": null,
+        "trend_invalidation_close": null,
+        "next_session_max_gap_pct": 2,
+        "execution_conditions": [
+          "장 시작 후 새 호가·공시·EPS·검토 유효기간을 재확인",
+          "기준가 대비 2% 초과 갭 또는 진입 상한 초과 시 추격하지 않음",
+          "새 공시·정정·전망 변경 또는 만료 시 계획 취소"
+        ],
+        "not_an_order": true,
+        "invalidation_is_not_guaranteed_loss_limit": true
+      },
+      "tech": {
+        "blocks": [],
+        "ma20": 349.62150116,
+        "ma60": 341.20000102,
+        "atr14": 7.58571298,
+        "distance_sma20": 1.2523539958133822,
+        "volume_ratio": 1.22959237,
+        "relative20_pp": 5.73584537,
+        "support10": 340.55999756,
+        "prior_high20": 360.82998657,
+        "setup": "pullback_confirmed",
+        "technical_only_not_investment_approval": true,
+        "near_earnings_dates": [],
+        "watch_conditions": [
+          {
+            "id": "breakout",
+            "price_reference": 360.82998657,
+            "volume_ratio_required": 1.5,
+            "meaning": "직전 20일 고점 이상 확정 종가 + 거래량 확대 + 시장 대비 강세"
+          },
+          {
+            "id": "pullback",
+            "price_reference": 349.62150116,
+            "max_extension_pct": 2,
+            "meaning": "20일·60일 추세 유지, 20일 평균 근처에서 확정 종가 확인"
+          },
+          {
+            "id": "rebound",
+            "price_reference": 341.20000102,
+            "meaning": "20일 평균을 회복해도 60일 평균 아래면 초기 반등 관찰로 분리; 매수 승인 아님"
+          }
+        ],
+        "turnover20": 17511956506.096344
+      },
+      "fundamental_fingerprint": "e5f5f8d1db3f7ced65622d648cac60e043f96edf3b4fd28c7b09c377109459cd",
+      "sources": {
+        "history": "https://finance.yahoo.com/quote/AAPL/history/",
+        "estimates": "https://finance.yahoo.com/quote/AAPL/analysis/",
+        "cashflow": "https://finance.yahoo.com/quote/AAPL/cash-flow/",
+        "balance": "https://finance.yahoo.com/quote/AAPL/balance-sheet/",
+        "official": "https://www.sec.gov/edgar/search/",
+        "profile": "https://finance.yahoo.com/quote/AAPL/profile/"
+      },
+      "research_score": 61.0
+    },
+    {
+      "symbol": "BRX",
+      "name": "Brixmor Property Group Inc.",
+      "market": "US",
+      "currency": "USD",
+      "provider_symbol": "BRX",
+      "state": "data_wait",
+      "price": 30.5,
+      "price_session": "2026-11-30",
+      "source_expected_session": "2026-11-30",
+      "expected_session": "2026-12-01",
+      "session_clock": {
+        "date": "2026-12-01",
+        "closed_at": "2026-12-01T21:00:00+00:00",
+        "next_session": "2026-12-02",
+        "next_open": "2026-12-02T14:30:00+00:00",
+        "recheck_at": "2026-12-02T21:30:00+00:00",
+        "calendar": "XNYS",
+        "buffer_minutes": 30,
+        "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
+      },
+      "forecast_eps": 1.1017,
+      "forecast_fiscal_end": "2027-12-31",
+      "forecast_period_basis": "inferred_next_fy_not_exact_close_date",
+      "revision30_pct": 0.32053033,
+      "collected_at": "2026-12-01T10:47:08.337345+00:00",
+      "source_generated_at": "2026-12-01T10:49:28.359141+00:00",
+      "data_blocks": [
+        "actual_collection_unverified_or_stale",
+        "price_session_mismatch",
+        "source_expired_or_future"
+      ],
+      "diligence_blocks": [
+        "independent_value_missing",
+        "review_expired",
+        "source_documents_or_fingerprint_unverified",
+        "strict_checks_incomplete",
+        "strict_not_approved"
+      ],
+      "timing_blocks": [],
+      "entry_conditions_met": false,
+      "live_recommendation": false,
+      "execution_mode": "paper_only",
+      "strict_passed": false,
+      "document_revalidated": false,
+      "plan": {
+        "valid_until": "2026-12-02T04:49:28.359141+00:00",
         "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
         "entry_ceiling": null,
         "trend_invalidation_close": null,
@@ -126,121 +235,22 @@
       "research_score": 59.5
     },
     {
-      "symbol": "AAPL",
-      "name": "Apple",
-      "market": "US",
-      "currency": "USD",
-      "provider_symbol": "AAPL",
-      "state": "diligence_wait",
-      "price": 354.0,
-      "price_session": "2026-11-30",
-      "source_expected_session": "2026-11-30",
-      "expected_session": "2026-11-30",
-      "session_clock": {
-        "date": "2026-11-30",
-        "closed_at": "2026-11-30T21:00:00+00:00",
-        "next_session": "2026-12-01",
-        "next_open": "2026-12-01T14:30:00+00:00",
-        "recheck_at": "2026-12-01T21:30:00+00:00",
-        "calendar": "XNYS",
-        "buffer_minutes": 30,
-        "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
-      },
-      "forecast_eps": 10.59913,
-      "forecast_fiscal_end": "2028-09-26",
-      "forecast_period_basis": "inferred_next_fy_not_exact_close_date",
-      "revision30_pct": -2.25441943,
-      "collected_at": "2026-12-01T10:45:37.150305+00:00",
-      "source_generated_at": "2026-12-01T10:49:28.359141+00:00",
-      "data_blocks": [],
-      "diligence_blocks": [
-        "independent_value_missing",
-        "source_documents_or_fingerprint_unverified",
-        "strict_checks_incomplete",
-        "strict_not_approved"
-      ],
-      "timing_blocks": [],
-      "entry_conditions_met": false,
-      "live_recommendation": false,
-      "execution_mode": "paper_only",
-      "strict_passed": false,
-      "document_revalidated": false,
-      "plan": {
-        "valid_until": "2026-12-01T21:30:00+00:00",
-        "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
-        "entry_ceiling": null,
-        "trend_invalidation_close": null,
-        "next_session_max_gap_pct": 2,
-        "execution_conditions": [
-          "장 시작 후 새 호가·공시·EPS·검토 유효기간을 재확인",
-          "기준가 대비 2% 초과 갭 또는 진입 상한 초과 시 추격하지 않음",
-          "새 공시·정정·전망 변경 또는 만료 시 계획 취소"
-        ],
-        "not_an_order": true,
-        "invalidation_is_not_guaranteed_loss_limit": true
-      },
-      "tech": {
-        "blocks": [],
-        "ma20": 349.62150116,
-        "ma60": 341.20000102,
-        "atr14": 7.58571298,
-        "distance_sma20": 1.2523539958133822,
-        "volume_ratio": 1.22959237,
-        "relative20_pp": 5.73584537,
-        "support10": 340.55999756,
-        "prior_high20": 360.82998657,
-        "setup": "pullback_confirmed",
-        "technical_only_not_investment_approval": true,
-        "near_earnings_dates": [],
-        "watch_conditions": [
-          {
-            "id": "breakout",
-            "price_reference": 360.82998657,
-            "volume_ratio_required": 1.5,
-            "meaning": "직전 20일 고점 이상 확정 종가 + 거래량 확대 + 시장 대비 강세"
-          },
-          {
-            "id": "pullback",
-            "price_reference": 349.62150116,
-            "max_extension_pct": 2,
-            "meaning": "20일·60일 추세 유지, 20일 평균 근처에서 확정 종가 확인"
-          },
-          {
-            "id": "rebound",
-            "price_reference": 341.20000102,
-            "meaning": "20일 평균을 회복해도 60일 평균 아래면 초기 반등 관찰로 분리; 매수 승인 아님"
-          }
-        ],
-        "turnover20": 17511956506.096344
-      },
-      "fundamental_fingerprint": "e5f5f8d1db3f7ced65622d648cac60e043f96edf3b4fd28c7b09c377109459cd",
-      "sources": {
-        "history": "https://finance.yahoo.com/quote/AAPL/history/",
-        "estimates": "https://finance.yahoo.com/quote/AAPL/analysis/",
-        "cashflow": "https://finance.yahoo.com/quote/AAPL/cash-flow/",
-        "balance": "https://finance.yahoo.com/quote/AAPL/balance-sheet/",
-        "official": "https://www.sec.gov/edgar/search/",
-        "profile": "https://finance.yahoo.com/quote/AAPL/profile/"
-      },
-      "research_score": 58.0
-    },
-    {
       "symbol": "AMZN",
       "name": "Amazon",
       "market": "US",
       "currency": "USD",
       "provider_symbol": "AMZN",
-      "state": "diligence_wait",
+      "state": "data_wait",
       "price": 258.73999023,
       "price_session": "2026-11-30",
       "source_expected_session": "2026-11-30",
-      "expected_session": "2026-11-30",
+      "expected_session": "2026-12-01",
       "session_clock": {
-        "date": "2026-11-30",
-        "closed_at": "2026-11-30T21:00:00+00:00",
-        "next_session": "2026-12-01",
-        "next_open": "2026-12-01T14:30:00+00:00",
-        "recheck_at": "2026-12-01T21:30:00+00:00",
+        "date": "2026-12-01",
+        "closed_at": "2026-12-01T21:00:00+00:00",
+        "next_session": "2026-12-02",
+        "next_open": "2026-12-02T14:30:00+00:00",
+        "recheck_at": "2026-12-02T21:30:00+00:00",
         "calendar": "XNYS",
         "buffer_minutes": 30,
         "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
@@ -251,9 +261,14 @@
       "revision30_pct": 1.00719138,
       "collected_at": "2026-12-01T10:45:42.860550+00:00",
       "source_generated_at": "2026-12-01T10:49:28.359141+00:00",
-      "data_blocks": [],
+      "data_blocks": [
+        "actual_collection_unverified_or_stale",
+        "price_session_mismatch",
+        "source_expired_or_future"
+      ],
       "diligence_blocks": [
         "independent_value_missing",
+        "review_expired",
         "source_documents_or_fingerprint_unverified",
         "strict_checks_incomplete",
         "strict_not_approved"
@@ -265,7 +280,7 @@
       "strict_passed": false,
       "document_revalidated": false,
       "plan": {
-        "valid_until": "2026-12-01T21:30:00+00:00",
+        "valid_until": "2026-12-02T04:49:28.359141+00:00",
         "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
         "entry_ceiling": null,
         "trend_invalidation_close": null,
@@ -329,17 +344,17 @@
       "market": "US",
       "currency": "USD",
       "provider_symbol": "ADC",
-      "state": "diligence_wait",
+      "state": "data_wait",
       "price": 71.62000275,
       "price_session": "2026-11-30",
       "source_expected_session": "2026-11-30",
-      "expected_session": "2026-11-30",
+      "expected_session": "2026-12-01",
       "session_clock": {
-        "date": "2026-11-30",
-        "closed_at": "2026-11-30T21:00:00+00:00",
-        "next_session": "2026-12-01",
-        "next_open": "2026-12-01T14:30:00+00:00",
-        "recheck_at": "2026-12-01T21:30:00+00:00",
+        "date": "2026-12-01",
+        "closed_at": "2026-12-01T21:00:00+00:00",
+        "next_session": "2026-12-02",
+        "next_open": "2026-12-02T14:30:00+00:00",
+        "recheck_at": "2026-12-02T21:30:00+00:00",
         "calendar": "XNYS",
         "buffer_minutes": 30,
         "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
@@ -350,9 +365,14 @@
       "revision30_pct": 4.90695243,
       "collected_at": "2026-12-01T10:46:50.117900+00:00",
       "source_generated_at": "2026-12-01T10:49:28.359141+00:00",
-      "data_blocks": [],
+      "data_blocks": [
+        "actual_collection_unverified_or_stale",
+        "price_session_mismatch",
+        "source_expired_or_future"
+      ],
       "diligence_blocks": [
         "independent_value_missing",
+        "review_expired",
         "source_documents_or_fingerprint_unverified",
         "strict_checks_incomplete",
         "strict_not_approved"
@@ -364,7 +384,7 @@
       "strict_passed": false,
       "document_revalidated": false,
       "plan": {
-        "valid_until": "2026-12-01T21:30:00+00:00",
+        "valid_until": "2026-12-02T04:49:28.359141+00:00",
         "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
         "entry_ceiling": null,
         "trend_invalidation_close": null,
@@ -428,17 +448,17 @@
       "market": "US",
       "currency": "USD",
       "provider_symbol": "FRT",
-      "state": "diligence_wait",
+      "state": "data_wait",
       "price": 112.72000122,
       "price_session": "2026-11-30",
       "source_expected_session": "2026-11-30",
-      "expected_session": "2026-11-30",
+      "expected_session": "2026-12-01",
       "session_clock": {
-        "date": "2026-11-30",
-        "closed_at": "2026-11-30T21:00:00+00:00",
-        "next_session": "2026-12-01",
-        "next_open": "2026-12-01T14:30:00+00:00",
-        "recheck_at": "2026-12-01T21:30:00+00:00",
+        "date": "2026-12-01",
+        "closed_at": "2026-12-01T21:00:00+00:00",
+        "next_session": "2026-12-02",
+        "next_open": "2026-12-02T14:30:00+00:00",
+        "recheck_at": "2026-12-02T21:30:00+00:00",
         "calendar": "XNYS",
         "buffer_minutes": 30,
         "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
@@ -449,9 +469,14 @@
       "revision30_pct": -2.81833512,
       "collected_at": "2026-12-01T10:47:01.091597+00:00",
       "source_generated_at": "2026-12-01T10:49:28.359141+00:00",
-      "data_blocks": [],
+      "data_blocks": [
+        "actual_collection_unverified_or_stale",
+        "price_session_mismatch",
+        "source_expired_or_future"
+      ],
       "diligence_blocks": [
         "independent_value_missing",
+        "review_expired",
         "source_documents_or_fingerprint_unverified",
         "strict_checks_incomplete",
         "strict_not_approved"
@@ -463,7 +488,7 @@
       "strict_passed": false,
       "document_revalidated": false,
       "plan": {
-        "valid_until": "2026-12-01T21:30:00+00:00",
+        "valid_until": "2026-12-02T04:49:28.359141+00:00",
         "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
         "entry_ceiling": null,
         "trend_invalidation_close": null,
@@ -527,17 +552,17 @@
       "market": "US",
       "currency": "USD",
       "provider_symbol": "LEVI",
-      "state": "diligence_wait",
+      "state": "data_wait",
       "price": 24.27000046,
       "price_session": "2026-11-30",
       "source_expected_session": "2026-11-30",
-      "expected_session": "2026-11-30",
+      "expected_session": "2026-12-01",
       "session_clock": {
-        "date": "2026-11-30",
-        "closed_at": "2026-11-30T21:00:00+00:00",
-        "next_session": "2026-12-01",
-        "next_open": "2026-12-01T14:30:00+00:00",
-        "recheck_at": "2026-12-01T21:30:00+00:00",
+        "date": "2026-12-01",
+        "closed_at": "2026-12-01T21:00:00+00:00",
+        "next_session": "2026-12-02",
+        "next_open": "2026-12-02T14:30:00+00:00",
+        "recheck_at": "2026-12-02T21:30:00+00:00",
         "calendar": "XNYS",
         "buffer_minutes": 30,
         "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
@@ -548,9 +573,14 @@
       "revision30_pct": -2.11014649,
       "collected_at": "2026-12-01T10:47:26.802299+00:00",
       "source_generated_at": "2026-12-01T10:49:28.359141+00:00",
-      "data_blocks": [],
+      "data_blocks": [
+        "actual_collection_unverified_or_stale",
+        "price_session_mismatch",
+        "source_expired_or_future"
+      ],
       "diligence_blocks": [
         "independent_value_missing",
+        "review_expired",
         "source_documents_or_fingerprint_unverified",
         "strict_checks_incomplete",
         "strict_not_approved"
@@ -562,7 +592,7 @@
       "strict_passed": false,
       "document_revalidated": false,
       "plan": {
-        "valid_until": "2026-12-01T21:30:00+00:00",
+        "valid_until": "2026-12-02T04:49:28.359141+00:00",
         "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
         "entry_ceiling": null,
         "trend_invalidation_close": null,
@@ -626,17 +656,17 @@
       "market": "US",
       "currency": "USD",
       "provider_symbol": "ATR",
-      "state": "diligence_wait",
+      "state": "data_wait",
       "price": 145.16999817,
       "price_session": "2026-11-30",
       "source_expected_session": "2026-11-30",
-      "expected_session": "2026-11-30",
+      "expected_session": "2026-12-01",
       "session_clock": {
-        "date": "2026-11-30",
-        "closed_at": "2026-11-30T21:00:00+00:00",
-        "next_session": "2026-12-01",
-        "next_open": "2026-12-01T14:30:00+00:00",
-        "recheck_at": "2026-12-01T21:30:00+00:00",
+        "date": "2026-12-01",
+        "closed_at": "2026-12-01T21:00:00+00:00",
+        "next_session": "2026-12-02",
+        "next_open": "2026-12-02T14:30:00+00:00",
+        "recheck_at": "2026-12-02T21:30:00+00:00",
         "calendar": "XNYS",
         "buffer_minutes": 30,
         "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
@@ -647,9 +677,14 @@
       "revision30_pct": -1.60625494,
       "collected_at": "2026-12-01T10:47:37.775593+00:00",
       "source_generated_at": "2026-12-01T10:49:28.359141+00:00",
-      "data_blocks": [],
+      "data_blocks": [
+        "actual_collection_unverified_or_stale",
+        "price_session_mismatch",
+        "source_expired_or_future"
+      ],
       "diligence_blocks": [
         "independent_value_missing",
+        "review_expired",
         "source_documents_or_fingerprint_unverified",
         "strict_checks_incomplete",
         "strict_not_approved"
@@ -661,7 +696,7 @@
       "strict_passed": false,
       "document_revalidated": false,
       "plan": {
-        "valid_until": "2026-12-01T21:30:00+00:00",
+        "valid_until": "2026-12-02T04:49:28.359141+00:00",
         "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
         "entry_ceiling": null,
         "trend_invalidation_close": null,
@@ -725,17 +760,17 @@
       "market": "US",
       "currency": "USD",
       "provider_symbol": "CROX",
-      "state": "diligence_wait",
+      "state": "data_wait",
       "price": 160.92999268,
       "price_session": "2026-11-30",
       "source_expected_session": "2026-11-30",
-      "expected_session": "2026-11-30",
+      "expected_session": "2026-12-01",
       "session_clock": {
-        "date": "2026-11-30",
-        "closed_at": "2026-11-30T21:00:00+00:00",
-        "next_session": "2026-12-01",
-        "next_open": "2026-12-01T14:30:00+00:00",
-        "recheck_at": "2026-12-01T21:30:00+00:00",
+        "date": "2026-12-01",
+        "closed_at": "2026-12-01T21:00:00+00:00",
+        "next_session": "2026-12-02",
+        "next_open": "2026-12-02T14:30:00+00:00",
+        "recheck_at": "2026-12-02T21:30:00+00:00",
         "calendar": "XNYS",
         "buffer_minutes": 30,
         "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
@@ -746,9 +781,14 @@
       "revision30_pct": 7.12021961,
       "collected_at": "2026-12-01T10:46:02.614190+00:00",
       "source_generated_at": "2026-12-01T10:49:28.359141+00:00",
-      "data_blocks": [],
+      "data_blocks": [
+        "actual_collection_unverified_or_stale",
+        "price_session_mismatch",
+        "source_expired_or_future"
+      ],
       "diligence_blocks": [
         "independent_value_missing",
+        "review_expired",
         "source_documents_or_fingerprint_unverified",
         "strict_checks_incomplete",
         "strict_not_approved"
@@ -760,7 +800,7 @@
       "strict_passed": false,
       "document_revalidated": false,
       "plan": {
-        "valid_until": "2026-12-01T21:30:00+00:00",
+        "valid_until": "2026-12-02T04:49:28.359141+00:00",
         "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
         "entry_ceiling": null,
         "trend_invalidation_close": null,
@@ -820,8 +860,8 @@
     }
   ],
   "market": {
-    "written_at": "2026-12-01T12:09:35.240524+00:00",
-    "macro_generated_at": "2026-12-01T11:09:37.963105+00:00",
+    "written_at": "2026-12-02T18:01:49.942165+00:00",
+    "macro_generated_at": "2026-12-02T17:53:35.885400+00:00",
     "indices": [
       {
         "index": "kospi",
@@ -887,9 +927,9 @@
       },
       {
         "index": "sp500",
-        "reference_session": "2026-11-30",
-        "reference_value": 7344.72998046875,
-        "observed_change_pct": 0.6473423680819268,
+        "reference_session": "2026-12-01",
+        "reference_value": 7404.2001953125,
+        "observed_change_pct": 0.8096991312396051,
         "source_url": "https://finance.yahoo.com/quote/^GSPC",
         "is_prediction": false,
         "probability": null,
@@ -918,9 +958,9 @@
       },
       {
         "index": "nasdaq",
-        "reference_session": "2026-11-30",
-        "reference_value": 24479.2109375,
-        "observed_change_pct": 1.4493086781740105,
+        "reference_session": "2026-12-01",
+        "reference_value": 24800.05078125,
+        "observed_change_pct": 1.310662523269901,
         "source_url": "https://finance.yahoo.com/quote/^IXIC",
         "is_prediction": false,
         "probability": null,
