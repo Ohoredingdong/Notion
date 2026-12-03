@@ -1,6 +1,6 @@
 {
   "version": "entry-plan-1.1",
-  "generated_at": "2026-12-03T03:38:03.327758+00:00",
+  "generated_at": "2026-12-03T21:53:08.354268+00:00",
   "source_generated_at": "2026-12-03T03:20:49.646865+00:00",
   "source_sha256": "1cb5066dd8ac1e571537ab0d6d5288be063dae7e024c0373172331a4a6f18480",
   "rules": {
@@ -19,8 +19,8 @@
   },
   "snapshot_aligned": true,
   "counts": {
-    "data_wait": 13,
-    "diligence_wait": 91,
+    "data_wait": 104,
+    "diligence_wait": 0,
     "timing_wait": 0,
     "paper_candidate": 0
   },
@@ -32,17 +32,17 @@
       "market": "US",
       "currency": "USD",
       "provider_symbol": "ORI",
-      "state": "diligence_wait",
+      "state": "data_wait",
       "price": 40.27000046,
       "price_session": "2026-12-02",
       "source_expected_session": "2026-12-02",
-      "expected_session": "2026-12-02",
+      "expected_session": "2026-12-03",
       "session_clock": {
-        "date": "2026-12-02",
-        "closed_at": "2026-12-02T21:00:00+00:00",
-        "next_session": "2026-12-03",
-        "next_open": "2026-12-03T14:30:00+00:00",
-        "recheck_at": "2026-12-03T21:30:00+00:00",
+        "date": "2026-12-03",
+        "closed_at": "2026-12-03T21:00:00+00:00",
+        "next_session": "2026-12-04",
+        "next_open": "2026-12-04T14:30:00+00:00",
+        "recheck_at": "2026-12-04T21:30:00+00:00",
         "calendar": "XNYS",
         "buffer_minutes": 30,
         "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
@@ -53,9 +53,14 @@
       "revision30_pct": -4.04030303,
       "collected_at": "2026-12-03T03:18:39.180245+00:00",
       "source_generated_at": "2026-12-03T03:20:49.646865+00:00",
-      "data_blocks": [],
+      "data_blocks": [
+        "actual_collection_unverified_or_stale",
+        "price_session_mismatch",
+        "source_expired_or_future"
+      ],
       "diligence_blocks": [
         "independent_value_missing",
+        "review_expired",
         "source_documents_or_fingerprint_unverified",
         "strict_checks_incomplete",
         "strict_not_approved"
@@ -128,22 +133,130 @@
       "research_score": 58.7
     },
     {
+      "symbol": "000500",
+      "name": "GAON CABLE Co., Ltd.",
+      "market": "KR",
+      "currency": "KRW",
+      "provider_symbol": "000500.KS",
+      "state": "data_wait",
+      "price": 268500.0,
+      "price_session": "2026-12-02",
+      "source_expected_session": "2026-12-02",
+      "expected_session": "2026-12-03",
+      "session_clock": {
+        "date": "2026-12-03",
+        "closed_at": "2026-12-03T06:30:00+00:00",
+        "next_session": "2026-12-04",
+        "next_open": "2026-12-04T00:00:00+00:00",
+        "recheck_at": "2026-12-04T07:00:00+00:00",
+        "calendar": "XKRX",
+        "buffer_minutes": 30,
+        "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
+      },
+      "forecast_eps": 7517.25,
+      "forecast_fiscal_end": "2027-12-31",
+      "forecast_period_basis": "inferred_next_fy_not_exact_close_date",
+      "revision30_pct": 10.03537717,
+      "collected_at": "2026-12-03T03:19:57.138965+00:00",
+      "source_generated_at": "2026-12-03T03:20:49.646865+00:00",
+      "data_blocks": [
+        "actual_collection_unverified_or_stale",
+        "price_session_mismatch",
+        "source_expired_or_future"
+      ],
+      "diligence_blocks": [
+        "independent_value_missing",
+        "review_expired",
+        "source_documents_or_fingerprint_unverified",
+        "strict_checks_incomplete",
+        "strict_not_approved"
+      ],
+      "timing_blocks": [
+        "extension20_wait"
+      ],
+      "entry_conditions_met": false,
+      "live_recommendation": false,
+      "execution_mode": "paper_only",
+      "strict_passed": false,
+      "document_revalidated": false,
+      "plan": {
+        "valid_until": "2026-12-03T21:20:49.646865+00:00",
+        "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
+        "entry_ceiling": null,
+        "trend_invalidation_close": null,
+        "next_session_max_gap_pct": 2,
+        "execution_conditions": [
+          "장 시작 후 새 호가·공시·EPS·검토 유효기간을 재확인",
+          "기준가 대비 2% 초과 갭 또는 진입 상한 초과 시 추격하지 않음",
+          "새 공시·정정·전망 변경 또는 만료 시 계획 취소"
+        ],
+        "not_an_order": true,
+        "invalidation_is_not_guaranteed_loss_limit": true
+      },
+      "tech": {
+        "blocks": [
+          "extension20_wait"
+        ],
+        "ma20": 214745.0,
+        "ma60": 249073.33333333,
+        "atr14": 18564.28571429,
+        "distance_sma20": 25.03201471512724,
+        "volume_ratio": 3.30651544,
+        "relative20_pp": 16.61453722,
+        "support10": 195000.0,
+        "prior_high20": 261500.0,
+        "setup": "breakout_confirmed",
+        "technical_only_not_investment_approval": true,
+        "near_earnings_dates": [],
+        "watch_conditions": [
+          {
+            "id": "breakout",
+            "price_reference": 261500.0,
+            "volume_ratio_required": 1.5,
+            "meaning": "직전 20일 고점 이상 확정 종가 + 거래량 확대 + 시장 대비 강세"
+          },
+          {
+            "id": "pullback",
+            "price_reference": 214745.0,
+            "max_extension_pct": 2,
+            "meaning": "20일·60일 추세 유지, 20일 평균 근처에서 확정 종가 확인"
+          },
+          {
+            "id": "rebound",
+            "price_reference": 249073.33333333,
+            "meaning": "20일 평균을 회복해도 60일 평균 아래면 초기 반등 관찰로 분리; 매수 승인 아님"
+          }
+        ],
+        "turnover20": 29941976630.0
+      },
+      "fundamental_fingerprint": "a4cd7fc1571b45f9c1049984bc5e3ccede6b023dfa4a8c5e8108dded74e1c335",
+      "sources": {
+        "history": "https://finance.yahoo.com/quote/000500.KS/history/",
+        "estimates": "https://finance.yahoo.com/quote/000500.KS/analysis/",
+        "cashflow": "https://finance.yahoo.com/quote/000500.KS/cash-flow/",
+        "balance": "https://finance.yahoo.com/quote/000500.KS/balance-sheet/",
+        "official": "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=GAON%20CABLE%20Co.%2C%20Ltd.",
+        "profile": "https://finance.yahoo.com/quote/000500.KS/profile/"
+      },
+      "research_score": 57.6
+    },
+    {
       "symbol": "RHP",
       "name": "Ryman Hospitality Properties, Inc.",
       "market": "US",
       "currency": "USD",
       "provider_symbol": "RHP",
-      "state": "diligence_wait",
+      "state": "data_wait",
       "price": 137.88000488,
       "price_session": "2026-12-02",
       "source_expected_session": "2026-12-02",
-      "expected_session": "2026-12-02",
+      "expected_session": "2026-12-03",
       "session_clock": {
-        "date": "2026-12-02",
-        "closed_at": "2026-12-02T21:00:00+00:00",
-        "next_session": "2026-12-03",
-        "next_open": "2026-12-03T14:30:00+00:00",
-        "recheck_at": "2026-12-03T21:30:00+00:00",
+        "date": "2026-12-03",
+        "closed_at": "2026-12-03T21:00:00+00:00",
+        "next_session": "2026-12-04",
+        "next_open": "2026-12-04T14:30:00+00:00",
+        "recheck_at": "2026-12-04T21:30:00+00:00",
         "calendar": "XNYS",
         "buffer_minutes": 30,
         "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
@@ -154,9 +267,14 @@
       "revision30_pct": -2.72536688,
       "collected_at": "2026-12-03T03:18:30.862921+00:00",
       "source_generated_at": "2026-12-03T03:20:49.646865+00:00",
-      "data_blocks": [],
+      "data_blocks": [
+        "actual_collection_unverified_or_stale",
+        "price_session_mismatch",
+        "source_expired_or_future"
+      ],
       "diligence_blocks": [
         "independent_value_missing",
+        "review_expired",
         "source_documents_or_fingerprint_unverified",
         "strict_checks_incomplete",
         "strict_not_approved"
@@ -232,17 +350,17 @@
       "market": "US",
       "currency": "USD",
       "provider_symbol": "AMZN",
-      "state": "diligence_wait",
+      "state": "data_wait",
       "price": 262.47000122,
       "price_session": "2026-12-02",
       "source_expected_session": "2026-12-02",
-      "expected_session": "2026-12-02",
+      "expected_session": "2026-12-03",
       "session_clock": {
-        "date": "2026-12-02",
-        "closed_at": "2026-12-02T21:00:00+00:00",
-        "next_session": "2026-12-03",
-        "next_open": "2026-12-03T14:30:00+00:00",
-        "recheck_at": "2026-12-03T21:30:00+00:00",
+        "date": "2026-12-03",
+        "closed_at": "2026-12-03T21:00:00+00:00",
+        "next_session": "2026-12-04",
+        "next_open": "2026-12-04T14:30:00+00:00",
+        "recheck_at": "2026-12-04T21:30:00+00:00",
         "calendar": "XNYS",
         "buffer_minutes": 30,
         "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
@@ -253,9 +371,14 @@
       "revision30_pct": -0.22189577,
       "collected_at": "2026-12-03T03:16:30.008396+00:00",
       "source_generated_at": "2026-12-03T03:20:49.646865+00:00",
-      "data_blocks": [],
+      "data_blocks": [
+        "actual_collection_unverified_or_stale",
+        "price_session_mismatch",
+        "source_expired_or_future"
+      ],
       "diligence_blocks": [
         "independent_value_missing",
+        "review_expired",
         "source_documents_or_fingerprint_unverified",
         "strict_checks_incomplete",
         "strict_not_approved"
@@ -326,125 +449,22 @@
       "research_score": 50.6
     },
     {
-      "symbol": "000500",
-      "name": "GAON CABLE Co., Ltd.",
-      "market": "KR",
-      "currency": "KRW",
-      "provider_symbol": "000500.KS",
-      "state": "diligence_wait",
-      "price": 268500.0,
-      "price_session": "2026-12-02",
-      "source_expected_session": "2026-12-02",
-      "expected_session": "2026-12-02",
-      "session_clock": {
-        "date": "2026-12-02",
-        "closed_at": "2026-12-02T06:30:00+00:00",
-        "next_session": "2026-12-03",
-        "next_open": "2026-12-03T00:00:00+00:00",
-        "recheck_at": "2026-12-03T07:00:00+00:00",
-        "calendar": "XKRX",
-        "buffer_minutes": 30,
-        "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
-      },
-      "forecast_eps": 7517.25,
-      "forecast_fiscal_end": "2027-12-31",
-      "forecast_period_basis": "inferred_next_fy_not_exact_close_date",
-      "revision30_pct": 10.03537717,
-      "collected_at": "2026-12-03T03:19:57.138965+00:00",
-      "source_generated_at": "2026-12-03T03:20:49.646865+00:00",
-      "data_blocks": [],
-      "diligence_blocks": [
-        "independent_value_missing",
-        "source_documents_or_fingerprint_unverified",
-        "strict_checks_incomplete",
-        "strict_not_approved"
-      ],
-      "timing_blocks": [
-        "extension20_wait"
-      ],
-      "entry_conditions_met": false,
-      "live_recommendation": false,
-      "execution_mode": "paper_only",
-      "strict_passed": false,
-      "document_revalidated": false,
-      "plan": {
-        "valid_until": "2026-12-03T07:00:00+00:00",
-        "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
-        "entry_ceiling": null,
-        "trend_invalidation_close": null,
-        "next_session_max_gap_pct": 2,
-        "execution_conditions": [
-          "장 시작 후 새 호가·공시·EPS·검토 유효기간을 재확인",
-          "기준가 대비 2% 초과 갭 또는 진입 상한 초과 시 추격하지 않음",
-          "새 공시·정정·전망 변경 또는 만료 시 계획 취소"
-        ],
-        "not_an_order": true,
-        "invalidation_is_not_guaranteed_loss_limit": true
-      },
-      "tech": {
-        "blocks": [
-          "extension20_wait"
-        ],
-        "ma20": 214745.0,
-        "ma60": 249073.33333333,
-        "atr14": 18564.28571429,
-        "distance_sma20": 25.03201471512724,
-        "volume_ratio": 3.30651544,
-        "relative20_pp": 16.61453722,
-        "support10": 195000.0,
-        "prior_high20": 261500.0,
-        "setup": "breakout_confirmed",
-        "technical_only_not_investment_approval": true,
-        "near_earnings_dates": [],
-        "watch_conditions": [
-          {
-            "id": "breakout",
-            "price_reference": 261500.0,
-            "volume_ratio_required": 1.5,
-            "meaning": "직전 20일 고점 이상 확정 종가 + 거래량 확대 + 시장 대비 강세"
-          },
-          {
-            "id": "pullback",
-            "price_reference": 214745.0,
-            "max_extension_pct": 2,
-            "meaning": "20일·60일 추세 유지, 20일 평균 근처에서 확정 종가 확인"
-          },
-          {
-            "id": "rebound",
-            "price_reference": 249073.33333333,
-            "meaning": "20일 평균을 회복해도 60일 평균 아래면 초기 반등 관찰로 분리; 매수 승인 아님"
-          }
-        ],
-        "turnover20": 29941976630.0
-      },
-      "fundamental_fingerprint": "4a95726661ff60934d1a8fe2b4fb9c83026f2f670e223459c2da75a4d1ac06bd",
-      "sources": {
-        "history": "https://finance.yahoo.com/quote/000500.KS/history/",
-        "estimates": "https://finance.yahoo.com/quote/000500.KS/analysis/",
-        "cashflow": "https://finance.yahoo.com/quote/000500.KS/cash-flow/",
-        "balance": "https://finance.yahoo.com/quote/000500.KS/balance-sheet/",
-        "official": "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=GAON%20CABLE%20Co.%2C%20Ltd.",
-        "profile": "https://finance.yahoo.com/quote/000500.KS/profile/"
-      },
-      "research_score": 40
-    },
-    {
       "symbol": "000660",
       "name": "SK하이닉스",
       "market": "KR",
       "currency": "KRW",
       "provider_symbol": "000660.KS",
-      "state": "diligence_wait",
+      "state": "data_wait",
       "price": 1291000.0,
       "price_session": "2026-12-02",
       "source_expected_session": "2026-12-02",
-      "expected_session": "2026-12-02",
+      "expected_session": "2026-12-03",
       "session_clock": {
-        "date": "2026-12-02",
-        "closed_at": "2026-12-02T06:30:00+00:00",
-        "next_session": "2026-12-03",
-        "next_open": "2026-12-03T00:00:00+00:00",
-        "recheck_at": "2026-12-03T07:00:00+00:00",
+        "date": "2026-12-03",
+        "closed_at": "2026-12-03T06:30:00+00:00",
+        "next_session": "2026-12-04",
+        "next_open": "2026-12-04T00:00:00+00:00",
+        "recheck_at": "2026-12-04T07:00:00+00:00",
         "calendar": "XKRX",
         "buffer_minutes": 30,
         "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
@@ -455,9 +475,14 @@
       "revision30_pct": 2.05415234,
       "collected_at": "2026-12-03T03:16:38.401854+00:00",
       "source_generated_at": "2026-12-03T03:20:49.646865+00:00",
-      "data_blocks": [],
+      "data_blocks": [
+        "actual_collection_unverified_or_stale",
+        "price_session_mismatch",
+        "source_expired_or_future"
+      ],
       "diligence_blocks": [
         "independent_value_missing",
+        "review_expired",
         "source_documents_or_fingerprint_unverified",
         "strict_checks_incomplete",
         "strict_not_approved"
@@ -473,7 +498,7 @@
       "strict_passed": false,
       "document_revalidated": false,
       "plan": {
-        "valid_until": "2026-12-03T07:00:00+00:00",
+        "valid_until": "2026-12-03T21:20:49.646865+00:00",
         "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
         "entry_ceiling": null,
         "trend_invalidation_close": null,
@@ -541,17 +566,17 @@
       "market": "US",
       "currency": "USD",
       "provider_symbol": "NVDA",
-      "state": "diligence_wait",
+      "state": "data_wait",
       "price": 151.72000122,
       "price_session": "2026-12-02",
       "source_expected_session": "2026-12-02",
-      "expected_session": "2026-12-02",
+      "expected_session": "2026-12-03",
       "session_clock": {
-        "date": "2026-12-02",
-        "closed_at": "2026-12-02T21:00:00+00:00",
-        "next_session": "2026-12-03",
-        "next_open": "2026-12-03T14:30:00+00:00",
-        "recheck_at": "2026-12-03T21:30:00+00:00",
+        "date": "2026-12-03",
+        "closed_at": "2026-12-03T21:00:00+00:00",
+        "next_session": "2026-12-04",
+        "next_open": "2026-12-04T14:30:00+00:00",
+        "recheck_at": "2026-12-04T21:30:00+00:00",
         "calendar": "XNYS",
         "buffer_minutes": 30,
         "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
@@ -562,9 +587,14 @@
       "revision30_pct": 4.33991429,
       "collected_at": "2026-12-03T03:16:27.400721+00:00",
       "source_generated_at": "2026-12-03T03:20:49.646865+00:00",
-      "data_blocks": [],
+      "data_blocks": [
+        "actual_collection_unverified_or_stale",
+        "price_session_mismatch",
+        "source_expired_or_future"
+      ],
       "diligence_blocks": [
         "independent_value_missing",
+        "review_expired",
         "source_documents_or_fingerprint_unverified",
         "strict_checks_incomplete",
         "strict_not_approved"
@@ -643,22 +673,134 @@
       "research_score": 96
     },
     {
+      "symbol": "062040",
+      "name": "Sanil Electric Co., Ltd.",
+      "market": "KR",
+      "currency": "KRW",
+      "provider_symbol": "062040.KS",
+      "state": "data_wait",
+      "price": 140900.0,
+      "price_session": "2026-12-02",
+      "source_expected_session": "2026-12-02",
+      "expected_session": "2026-12-03",
+      "session_clock": {
+        "date": "2026-12-03",
+        "closed_at": "2026-12-03T06:30:00+00:00",
+        "next_session": "2026-12-04",
+        "next_open": "2026-12-04T00:00:00+00:00",
+        "recheck_at": "2026-12-04T07:00:00+00:00",
+        "calendar": "XKRX",
+        "buffer_minutes": 30,
+        "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
+      },
+      "forecast_eps": 9471.0,
+      "forecast_fiscal_end": "2027-12-31",
+      "forecast_period_basis": "inferred_next_fy_not_exact_close_date",
+      "revision30_pct": 6.69144981,
+      "collected_at": "2026-12-03T03:20:24.749240+00:00",
+      "source_generated_at": "2026-12-03T03:20:49.646865+00:00",
+      "data_blocks": [
+        "actual_collection_unverified_or_stale",
+        "price_session_mismatch",
+        "source_expired_or_future"
+      ],
+      "diligence_blocks": [
+        "independent_value_missing",
+        "review_expired",
+        "source_documents_or_fingerprint_unverified",
+        "strict_checks_incomplete",
+        "strict_not_approved"
+      ],
+      "timing_blocks": [
+        "extension20_wait",
+        "setup_confirmation_wait",
+        "trend_confirmation_wait"
+      ],
+      "entry_conditions_met": false,
+      "live_recommendation": false,
+      "execution_mode": "paper_only",
+      "strict_passed": false,
+      "document_revalidated": false,
+      "plan": {
+        "valid_until": "2026-12-03T21:20:49.646865+00:00",
+        "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
+        "entry_ceiling": null,
+        "trend_invalidation_close": null,
+        "next_session_max_gap_pct": 2,
+        "execution_conditions": [
+          "장 시작 후 새 호가·공시·EPS·검토 유효기간을 재확인",
+          "기준가 대비 2% 초과 갭 또는 진입 상한 초과 시 추격하지 않음",
+          "새 공시·정정·전망 변경 또는 만료 시 계획 취소"
+        ],
+        "not_an_order": true,
+        "invalidation_is_not_guaranteed_loss_limit": true
+      },
+      "tech": {
+        "blocks": [
+          "trend_confirmation_wait",
+          "extension20_wait",
+          "setup_confirmation_wait"
+        ],
+        "ma20": 115700.0,
+        "ma60": 166575.0,
+        "atr14": 10778.57142857,
+        "distance_sma20": 21.780466724286953,
+        "volume_ratio": 2.79685847,
+        "relative20_pp": -3.20388646,
+        "support10": 93900.0,
+        "prior_high20": 156100.0,
+        "setup": "early_rebound_watch",
+        "technical_only_not_investment_approval": true,
+        "near_earnings_dates": [],
+        "watch_conditions": [
+          {
+            "id": "breakout",
+            "price_reference": 156100.0,
+            "volume_ratio_required": 1.5,
+            "meaning": "직전 20일 고점 이상 확정 종가 + 거래량 확대 + 시장 대비 강세"
+          },
+          {
+            "id": "pullback",
+            "price_reference": 115700.0,
+            "max_extension_pct": 2,
+            "meaning": "20일·60일 추세 유지, 20일 평균 근처에서 확정 종가 확인"
+          },
+          {
+            "id": "rebound",
+            "price_reference": 166575.0,
+            "meaning": "20일 평균을 회복해도 60일 평균 아래면 초기 반등 관찰로 분리; 매수 승인 아님"
+          }
+        ],
+        "turnover20": 38811288645.0
+      },
+      "fundamental_fingerprint": "71ad133595cfb84d24603d60b863b14416922d780bab0fadffb052759ac5d8af",
+      "sources": {
+        "history": "https://finance.yahoo.com/quote/062040.KS/history/",
+        "estimates": "https://finance.yahoo.com/quote/062040.KS/analysis/",
+        "cashflow": "https://finance.yahoo.com/quote/062040.KS/cash-flow/",
+        "balance": "https://finance.yahoo.com/quote/062040.KS/balance-sheet/",
+        "official": "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Sanil%20Electric%20Co.%2C%20Ltd.",
+        "profile": "https://finance.yahoo.com/quote/062040.KS/profile/"
+      },
+      "research_score": 93
+    },
+    {
       "symbol": "STRL",
       "name": "Sterling Infrastructure, Inc.",
       "market": "US",
       "currency": "USD",
       "provider_symbol": "STRL",
-      "state": "diligence_wait",
+      "state": "data_wait",
       "price": 327.63000488,
       "price_session": "2026-12-02",
       "source_expected_session": "2026-12-02",
-      "expected_session": "2026-12-02",
+      "expected_session": "2026-12-03",
       "session_clock": {
-        "date": "2026-12-02",
-        "closed_at": "2026-12-02T21:00:00+00:00",
-        "next_session": "2026-12-03",
-        "next_open": "2026-12-03T14:30:00+00:00",
-        "recheck_at": "2026-12-03T21:30:00+00:00",
+        "date": "2026-12-03",
+        "closed_at": "2026-12-03T21:00:00+00:00",
+        "next_session": "2026-12-04",
+        "next_open": "2026-12-04T14:30:00+00:00",
+        "recheck_at": "2026-12-04T21:30:00+00:00",
         "calendar": "XNYS",
         "buffer_minutes": 30,
         "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
@@ -669,9 +811,14 @@
       "revision30_pct": 9.82561378,
       "collected_at": "2026-12-03T03:17:27.279404+00:00",
       "source_generated_at": "2026-12-03T03:20:49.646865+00:00",
-      "data_blocks": [],
+      "data_blocks": [
+        "actual_collection_unverified_or_stale",
+        "price_session_mismatch",
+        "source_expired_or_future"
+      ],
       "diligence_blocks": [
         "independent_value_missing",
+        "review_expired",
         "source_documents_or_fingerprint_unverified",
         "strict_checks_incomplete",
         "strict_not_approved"
@@ -748,118 +895,11 @@
         "profile": "https://finance.yahoo.com/quote/STRL/profile/"
       },
       "research_score": 89.9
-    },
-    {
-      "symbol": "AEIS",
-      "name": "Advanced Energy Industries, Inc.",
-      "market": "US",
-      "currency": "USD",
-      "provider_symbol": "AEIS",
-      "state": "diligence_wait",
-      "price": 227.36000061,
-      "price_session": "2026-12-02",
-      "source_expected_session": "2026-12-02",
-      "expected_session": "2026-12-02",
-      "session_clock": {
-        "date": "2026-12-02",
-        "closed_at": "2026-12-02T21:00:00+00:00",
-        "next_session": "2026-12-03",
-        "next_open": "2026-12-03T14:30:00+00:00",
-        "recheck_at": "2026-12-03T21:30:00+00:00",
-        "calendar": "XNYS",
-        "buffer_minutes": 30,
-        "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
-      },
-      "forecast_eps": 17.92847,
-      "forecast_fiscal_end": "2027-12-31",
-      "forecast_period_basis": "inferred_next_fy_not_exact_close_date",
-      "revision30_pct": 15.61362023,
-      "collected_at": "2026-12-03T03:17:46.775066+00:00",
-      "source_generated_at": "2026-12-03T03:20:49.646865+00:00",
-      "data_blocks": [],
-      "diligence_blocks": [
-        "independent_value_missing",
-        "source_documents_or_fingerprint_unverified",
-        "strict_checks_incomplete",
-        "strict_not_approved"
-      ],
-      "timing_blocks": [
-        "extension20_wait",
-        "setup_confirmation_wait",
-        "trend_confirmation_wait"
-      ],
-      "entry_conditions_met": false,
-      "live_recommendation": false,
-      "execution_mode": "paper_only",
-      "strict_passed": false,
-      "document_revalidated": false,
-      "plan": {
-        "valid_until": "2026-12-03T21:20:49.646865+00:00",
-        "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
-        "entry_ceiling": null,
-        "trend_invalidation_close": null,
-        "next_session_max_gap_pct": 2,
-        "execution_conditions": [
-          "장 시작 후 새 호가·공시·EPS·검토 유효기간을 재확인",
-          "기준가 대비 2% 초과 갭 또는 진입 상한 초과 시 추격하지 않음",
-          "새 공시·정정·전망 변경 또는 만료 시 계획 취소"
-        ],
-        "not_an_order": true,
-        "invalidation_is_not_guaranteed_loss_limit": true
-      },
-      "tech": {
-        "blocks": [
-          "trend_confirmation_wait",
-          "extension20_wait",
-          "setup_confirmation_wait"
-        ],
-        "ma20": 212.49549942,
-        "ma60": 245.53599854,
-        "atr14": 16.46642848,
-        "distance_sma20": 6.99520753642886,
-        "volume_ratio": 0.41988388,
-        "relative20_pp": -2.45728973,
-        "support10": 182.74000549,
-        "prior_high20": 244.77999878,
-        "setup": "early_rebound_watch",
-        "technical_only_not_investment_approval": true,
-        "near_earnings_dates": [],
-        "watch_conditions": [
-          {
-            "id": "breakout",
-            "price_reference": 244.77999878,
-            "volume_ratio_required": 1.5,
-            "meaning": "직전 20일 고점 이상 확정 종가 + 거래량 확대 + 시장 대비 강세"
-          },
-          {
-            "id": "pullback",
-            "price_reference": 212.49549942,
-            "max_extension_pct": 2,
-            "meaning": "20일·60일 추세 유지, 20일 평균 근처에서 확정 종가 확인"
-          },
-          {
-            "id": "rebound",
-            "price_reference": 245.53599854,
-            "meaning": "20일 평균을 회복해도 60일 평균 아래면 초기 반등 관찰로 분리; 매수 승인 아님"
-          }
-        ],
-        "turnover20": 146683256.36543274
-      },
-      "fundamental_fingerprint": "5fa775638d1babd46c06a880c021b90f201593736ada2ca113a31d5f26f79253",
-      "sources": {
-        "history": "https://finance.yahoo.com/quote/AEIS/history/",
-        "estimates": "https://finance.yahoo.com/quote/AEIS/analysis/",
-        "cashflow": "https://finance.yahoo.com/quote/AEIS/cash-flow/",
-        "balance": "https://finance.yahoo.com/quote/AEIS/balance-sheet/",
-        "official": "https://www.sec.gov/edgar/search/",
-        "profile": "https://finance.yahoo.com/quote/AEIS/profile/"
-      },
-      "research_score": 88.6
     }
   ],
   "market": {
-    "written_at": "2026-12-03T03:38:03.327758+00:00",
-    "macro_generated_at": "2026-12-03T03:28:49.133804+00:00",
+    "written_at": "2026-12-03T21:53:08.354268+00:00",
+    "macro_generated_at": "2026-12-03T21:48:34.276020+00:00",
     "indices": [
       {
         "index": "kospi",
@@ -925,9 +965,9 @@
       },
       {
         "index": "sp500",
-        "reference_session": "2026-12-02",
-        "reference_value": 7401.259765625,
-        "observed_change_pct": -0.039712995461160805,
+        "reference_session": "2026-12-03",
+        "reference_value": 7405.97998046875,
+        "observed_change_pct": 0.06377582996981435,
         "source_url": "https://finance.yahoo.com/quote/^GSPC",
         "is_prediction": false,
         "probability": null,
@@ -956,9 +996,9 @@
       },
       {
         "index": "nasdaq",
-        "reference_session": "2026-12-02",
-        "reference_value": 24689.01171875,
-        "observed_change_pct": -0.44773723844125923,
+        "reference_session": "2026-12-03",
+        "reference_value": 24773.01953125,
+        "observed_change_pct": 0.3402719121686548,
         "source_url": "https://finance.yahoo.com/quote/^IXIC",
         "is_prediction": false,
         "probability": null,
