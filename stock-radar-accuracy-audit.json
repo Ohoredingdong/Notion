@@ -4,10 +4,10 @@
     "learning_generated_at": "2026-12-03T15:48:51.155496+00:00",
     "forecasts_generated_at": "2026-12-03T15:48:51.155496+00:00",
     "opportunity_generated_at": "2026-12-03T03:20:49.646865+00:00",
-    "market_generated_at": "2026-12-03T03:28:49.133804+00:00",
+    "market_generated_at": "2026-12-03T21:48:34.276020+00:00",
     "chart_generated_at": "2026-12-03T03:21:03.619881+00:00",
     "chart_source_generated_at": "2026-12-03T03:20:49.646865+00:00",
-    "cases_generated_at": "2026-12-03T03:27:49.974889+00:00",
+    "cases_generated_at": "2026-12-03T21:47:34.979151+00:00",
     "entry_generated_at": "2026-12-03T03:38:03.327758+00:00"
   },
   "evaluation": {
@@ -105,13 +105,27 @@
     "date_order_and_price_values_valid": true,
     "note": "Consistent provider daily bars do not independently verify the exchange feed or current quote."
   },
-  "index_date_mismatch": [],
+  "index_date_mismatch": [
+    {
+      "market": "NASDAQ",
+      "index_snapshot": "2026-12-03",
+      "chart_history_through": "2026-12-02",
+      "policy": "display dates separately; do not claim history chart is current"
+    },
+    {
+      "market": "S&P 500",
+      "index_snapshot": "2026-12-03",
+      "chart_history_through": "2026-12-02",
+      "policy": "display dates separately; do not claim history chart is current"
+    }
+  ],
   "data_integrity": {
     "check_passed": true,
     "errors": [],
     "warnings": [
       "Paired Brier gain below configured policy threshold",
-      "No independently proven live trading profitability"
+      "No independently proven live trading profitability",
+      "Market index snapshots have dates different from sparkline histories"
     ],
     "note": "Passing data consistency checks never establishes predictive accuracy or investment suitability."
   }
