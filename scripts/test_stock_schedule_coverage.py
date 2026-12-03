@@ -1,8 +1,12 @@
 """Negative controls use synthetic run metadata, never prices or forecasts."""
 import unittest
+import io
+import json
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlparse
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from audit_stock_schedule_coverage import CRONS, NAME, audit, check_workflow, due, expected, utc, write_new_report
+from audit_stock_schedule_coverage import CRONS, NAME, audit, check_workflow, due, expected, utc, write_new_report, github_runs
 
 ASOF = utc("2026-11-03T15:30:00Z")
 START = utc("2026-11-03T12:30:00Z")
@@ -14,6 +18,47 @@ def event(when, *, name=NAME, trigger="schedule", result="success"):
 
 
 class LaunchCoverageNegativeControls(unittest.TestCase):
+    def test_exact_bounded_query_counts_all_rows(self):
+        row = event("2026-11-03T13:07:00Z")
+        with patch("urllib.request.urlopen", return_value=io.BytesIO(json.dumps(
+                {"total_count": 1, "workflow_runs": [row]}).encode())) as call:
+            self.assertEqual(github_runs(START, ASOF), ([row], True))
+            q = parse_qs(urlparse(call.call_args.args[0].full_url).query)
+            self.assertEqual(q["created"], ["2026-11-03T12:30:00Z..2026-11-03T15:30:00Z"])
+            self.assertEqual(q["event"], ["schedule"])
+
+    def test_exact_bounded_empty_window(self):
+        with patch("urllib.request.urlopen", return_value=io.BytesIO(
+                b'{"total_count":0,"workflow_runs":[]}')):
+            self.assertEqual(github_runs(START, ASOF), ([], True))
+
+    def test_incomplete_or_invalid_bounded_results_fail_closed(self):
+        row = event("2026-11-03T13:07:00Z")
+        for data in (
+            {"total_count": 2, "workflow_runs": [row]},
+            {"total_count": 2, "workflow_runs": [row, row]},
+            {"total_count": 1, "workflow_runs": [dict(row, event="push")]},
+            {"total_count": 1, "workflow_runs": [dict(row, created_at="2026-11-03T15:31:00Z")]},
+            {"total_count": 1, "workflow_runs": [dict(row, id=None)]},
+            {"total_count": 1000, "workflow_runs": []},
+            {"workflow_runs": [row]},
+        ):
+            with self.subTest(data=data):
+                with patch("urllib.request.urlopen", return_value=io.BytesIO(json.dumps(data).encode())):
+                    self.assertFalse(github_runs(START, ASOF)[1])
+
+    def test_page_limit_and_changing_count_fail_closed(self):
+        first = [dict(event("2026-11-03T13:07:00Z"), id=i+1) for i in range(100)]
+        last = [dict(event("2026-11-03T13:17:00Z"), id=101)]
+        def response(n, rows):
+            return io.BytesIO(json.dumps({"total_count": n, "workflow_runs": rows}).encode())
+        with patch("urllib.request.urlopen", return_value=response(101, first)):
+            self.assertFalse(github_runs(START, ASOF, max_pages=1)[1])
+        with patch("urllib.request.urlopen", side_effect=[response(101, first), response(102, last)]):
+            self.assertFalse(github_runs(START, ASOF)[1])
+        with patch("urllib.request.urlopen", side_effect=[response(101, first), response(101, last)]):
+            self.assertEqual(github_runs(START, ASOF), (first + last, True))
+
     def test_fixed_window_has_twelve_due_slots(self):
         x = expected(START, ASOF)
         self.assertEqual(len(x), 12)

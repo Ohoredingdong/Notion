@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import urllib.parse
 import urllib.request
 
 REPO = "Ohoredingdong/Notion"
@@ -116,6 +117,7 @@ def audit(runs, start, as_of, *, complete, grace=30):
         "observed_schedule_created_count": len(begun),
         "unattributed_count_gap": max(0, len(due_slots) - len(begun)) if complete else None,
         "latest_created_at": all_visible[-1][0].isoformat() if all_visible else None,
+        "latest_created_at_scope": "provided_rows_only",
         "conclusions_in_window": dict(Counter(
             str(r.get("conclusion") or r.get("status") or "unknown")
             for _, r in begun)),
@@ -134,11 +136,21 @@ def audit(runs, start, as_of, *, complete, grace=30):
     }
 
 
-def github_runs(start, max_pages=5):
+def github_runs(start, as_of, max_pages=5):
+    """Read the original bounded interval, never an unbounded recent-history scan."""
+    if start.tzinfo is None or as_of.tzinfo is None or as_of < start:
+        raise ValueError("invalid_window")
+    if type(max_pages) is not int or not 1 <= max_pages <= 5:
+        raise ValueError("invalid_page_budget")
     rows = []
+    total = None
+    seen = set()
+    window = (start.astimezone(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
+              + ".." + as_of.astimezone(UTC).isoformat(timespec="seconds").replace("+00:00", "Z"))
     for page in range(1, max_pages + 1):
-        url = ("https://api.github.com/repos/" + REPO
-               + "/actions/runs?event=schedule&per_page=100&page=" + str(page))
+        params = urllib.parse.urlencode({"event": "schedule", "created": window,
+                                         "per_page": 100, "page": page})
+        url = "https://api.github.com/repos/" + REPO + "/actions/runs?" + params
         headers = {"Accept": "application/vnd.github+json",
                    "User-Agent": "read-only-stock-schedule-research"}
         token = os.environ.get("GITHUB_TOKEN")
@@ -147,11 +159,32 @@ def github_runs(start, max_pages=5):
         with urllib.request.urlopen(urllib.request.Request(url, headers=headers),
                                     timeout=18) as response:
             data = json.load(response)
+        if not isinstance(data, dict):
+            raise ValueError("invalid_api_response")
         batch = data.get("workflow_runs")
+        count = data.get("total_count")
         if not isinstance(batch, list):
             raise ValueError("invalid_api_workflow_runs")
-        rows.extend(batch)
-        if len(batch) < 100 or min(utc(r["created_at"]) for r in batch) <= start:
+        if type(count) is not int or count < 0 or count >= 1000 or (total is not None and count != total):
+            return rows, False
+        total = count
+        if len(batch) != min(100, max(0, total - len(rows))):
+            return rows, False
+        for row in batch:
+            if not isinstance(row, dict):
+                return rows, False
+            run_id = row.get("id")
+            try:
+                created = utc(row["created_at"])
+            except (KeyError, TypeError, ValueError):
+                return rows, False
+            if (type(run_id) is not int or run_id <= 0 or run_id in seen
+                    or row.get("event") != "schedule" or not isinstance(row.get("name"), str)
+                    or not start <= created <= as_of):
+                return rows, False
+            seen.add(run_id)
+            rows.append(row)
+        if len(rows) == total:
             return rows, True
     return rows, False
 
@@ -177,7 +210,7 @@ def main():
         rows = record.get("workflow_runs", []) if isinstance(record, dict) else record
         complete = isinstance(record, dict) and record.get("history_complete") is True
     else:
-        rows, complete = github_runs(start)
+        rows, complete = github_runs(start, as_of)
     report = audit(rows, start, as_of, complete=complete, grace=args.grace)
     output = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     if args.output:
