@@ -1,13 +1,15 @@
 """Negative controls use synthetic run metadata, never prices or forecasts."""
 import unittest
-from audit_stock_schedule_coverage import CRONS, NAME, audit, check_workflow, due, expected, utc
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from audit_stock_schedule_coverage import CRONS, NAME, audit, check_workflow, due, expected, utc, write_new_report
 
 ASOF = utc("2026-11-03T15:30:00Z")
 START = utc("2026-11-03T12:30:00Z")
 
 
 def event(when, *, name=NAME, trigger="schedule", result="success"):
-    return {"name": name, "event": trigger, "created_at": when,
+    return {"id": int(utc(when).timestamp()), "name": name, "event": trigger, "created_at": when,
             "conclusion": result, "status": "completed"}
 
 
@@ -43,6 +45,54 @@ class LaunchCoverageNegativeControls(unittest.TestCase):
         self.assertEqual(report["observed_schedule_created_count"], 2)
         self.assertEqual(report["conclusions_in_window"], {"success": 1, "failure": 1})
         self.assertFalse(report["timing_utility_proven"])
+
+    def test_duplicate_id_cannot_manufacture_coverage(self):
+        a = event("2026-12-03T00:07:00Z")
+        b = dict(a)
+        report = audit([a, b], utc("2026-12-03T00:00:00Z"),
+                       utc("2026-12-03T00:50:00Z"), complete=True)
+        self.assertEqual(report["due_slots_count"], 2)
+        self.assertEqual(report["observed_schedule_created_count"], 1)
+        self.assertEqual(report["duplicate_run_ids"], [a["id"]])
+        self.assertEqual(report["duplicate_run_rows"], 1)
+        self.assertEqual(report["status"], "history_incomplete")
+        self.assertIsNone(report["unattributed_count_gap"])
+
+    def test_conflicting_duplicate_ids_and_invalid_ids_fail_closed(self):
+        a = event("2026-12-03T00:07:00Z")
+        b = event("2026-12-03T00:17:00Z")
+        b["id"] = a["id"]
+        for bad in (None, True, 0, -1, "42"):
+            c = dict(a, id=bad)
+            report = audit([a, b, c], utc("2026-12-03T00:00:00Z"),
+                           utc("2026-12-03T00:50:00Z"), complete=True)
+            self.assertEqual(report["status"], "history_incomplete")
+            self.assertEqual(report["duplicate_run_rows"], 1)
+            self.assertEqual(report["invalid_identity_rows"], 1)
+            self.assertIsNone(report["unattributed_count_gap"])
+
+    def test_report_never_overwrites_existing_file_or_alias(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            original = root / "evidence.jsonl"
+            original.write_bytes(b"original evidence")
+            hard = root / "hard"
+            hard.hardlink_to(original)
+            sym = root / "sym"
+            sym.symlink_to(original)
+            dangling = root / "dangling"
+            absent = root / "absent"
+            dangling.symlink_to(absent)
+            for output in (original, hard, sym, dangling):
+                with self.assertRaises(FileExistsError):
+                    write_new_report(output, "derived")
+            self.assertEqual(original.read_bytes(), b"original evidence")
+            self.assertFalse(absent.exists())
+            fresh = root / "report.json"
+            write_new_report(fresh, "derived")
+            self.assertEqual(fresh.read_text(), "derived")
+            with self.assertRaises(FileExistsError):
+                write_new_report(fresh, "replacement")
 
     def test_failure_still_counts_creation_but_not_success(self):
         rows = [event("2026-11-03T13:30:00Z", result="failure")]

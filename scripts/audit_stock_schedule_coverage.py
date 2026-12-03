@@ -72,8 +72,26 @@ def check_workflow(source):
 
 def audit(runs, start, as_of, *, complete, grace=30):
     due_slots = expected(start, as_of, grace)
+    # Pagination can repeat IDs. Never let repeated or unidentified rows
+    # manufacture launch coverage; retain the first distinct observed row
+    # for diagnostics but fail closed on the completeness claim.
+    seen = set()
+    unique = []
+    duplicate_ids = []
+    invalid_identity_rows = 0
+    for row in runs:
+        run_id = row.get("id")
+        if type(run_id) is not int or run_id <= 0:
+            invalid_identity_rows += 1
+            continue
+        if run_id in seen:
+            duplicate_ids.append(run_id)
+            continue
+        seen.add(run_id)
+        unique.append(row)
+    complete = bool(complete and not duplicate_ids and not invalid_identity_rows)
     all_visible = [
-        (utc(r["created_at"]), r) for r in runs
+        (utc(r["created_at"]), r) for r in unique
         if r.get("name") == NAME and r.get("event") == "schedule"
         and utc(r["created_at"]) <= as_of
     ]
@@ -102,6 +120,9 @@ def audit(runs, start, as_of, *, complete, grace=30):
             str(r.get("conclusion") or r.get("status") or "unknown")
             for _, r in begun)),
         "history_complete": bool(complete),
+        "duplicate_run_ids": sorted(set(duplicate_ids)),
+        "duplicate_run_rows": len(duplicate_ids),
+        "invalid_identity_rows": invalid_identity_rows,
         "limitations": [
             "GitHub run created_at does not establish original scheduled cron slot",
             "Unobserved scheduled launches may be delayed or dropped; cause unresolved",
@@ -135,6 +156,12 @@ def github_runs(start, max_pages=5):
     return rows, False
 
 
+def write_new_report(path, output):
+    """Create a fresh report only; refuse existing inputs, files and aliases."""
+    with Path(path).open("x", encoding="utf-8") as stream:
+        stream.write(output)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--as-of", required=True)
@@ -154,7 +181,7 @@ def main():
     report = audit(rows, start, as_of, complete=complete, grace=args.grace)
     output = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     if args.output:
-        Path(args.output).write_text(output)
+        write_new_report(args.output, output)
     print(output)
     return 2 if report["status"] == "history_incomplete" else 0
 
