@@ -1784,4 +1784,37 @@ function settle123(){if(finishText||st.phase!=='reveal')return;let {op,my,theirs
 function next123(){if(finishText||st.phase!=='result')return;st.phase='choose';st.duel=null;n123Tick();render()}
 function trade123(mode='swap'){if(!n123Live())return;let o=st.opp,h=st.hands[0],b=st.hands[o];if(!b||o<1||o>12)return;let mine=h.includes(st.card),theirs=b.includes(st.want);if(mode==='swap'&&!mine||mode==='give'&&!mine)return;let ok=false;if(mode==='swap'&&theirs&&Math.random()<(st.card>=st.want?.8:.45)){n123Remove(0,st.card);n123Remove(o,st.want);h.push(st.want);b.push(st.card);ok=true}else if(mode==='give'&&(b.length>0||st.points[o]===0)&&Math.random()<(st.card===3?.85:.5)){n123Remove(0,st.card);b.push(st.card);ok=true}else if(mode==='take'&&theirs&&Math.random()<(st.want===1?.65:.2)){n123Remove(o,st.want);h.push(st.want);ok=true}st.last=`AI ${o} ${mode==='swap'?'교환':mode==='give'?'양도':'카드 요청'} ${ok?'수락':'거절'}`;logit(st.last);n123Tick();render()}
 function draw123(){let live=n123Live(),d=st.duel,opts=st.people.slice(1).map((p,i)=>`<option value="${i+1}" ${st.opp===i+1?'selected':''}>${p} · ${st.hands[i+1].length}장</option>`).join(''),sel=st.hands[0].includes(st.card),target=st.hands[st.opp]?.length>0;let html=`<div class="toolbar"><span class="counter">가상 시간 ${st.clock}/90분</span><span class="counter">남은 카드 ${n123Total()}/117장</span></div>${scores(['내 승점','내 카드'],[st.points[0],st.hands[0].length])}<div class="info">${st.last||'대결·교환·양도로 카드를 소진하세요.'} · 종료 시 카드가 남으면 0점.</div>`;if(live){html+=`<div class="label">내 카드</div><div class="row">${[1,2,3].map(n=>`<button class="tile ${st.card===n?'selected':''}" ${st.hands[0].includes(n)?'':'disabled'} onclick="st.card=${n};render()">${n} <small>×${st.hands[0].filter(x=>x===n).length}</small></button>`).join('')}</div><div class="toolbar"><select class="inp" aria-label="상대" onchange="st.opp=Number(this.value);render()">${opts}</select>${action('카드 제출','move123()',!sel||!target)}</div><div class="toolbar"><select class="inp" aria-label="요청 숫자" onchange="st.want=Number(this.value)">${[1,2,3].map(n=>`<option value="${n}" ${st.want===n?'selected':''}>요청 ${n}</option>`).join('')}</select>${action('맞교환',"trade123('swap')",!sel||!target,'alt')}${action('내 카드 양도',"trade123('give')",!sel,'alt')}${action('카드 요청',"trade123('take')",!target,'alt')}</div><div class="toolbar">${action('1분 대기','n123Wait()',false,'alt')}${!st.hands[0].length?action('남은 시간 관전','n123Watch()',false,'alt'):''}</div>`}else if(d){html+=`<div class="row"><div class="tile white">${st.phase==='sealed'?'?':d.my}</div><div class="tile white">${st.phase==='sealed'?'?':d.theirs}</div></div><div class="toolbar">${st.phase==='sealed'?action('동시 공개','reveal123()'):st.phase==='reveal'?action('승점 정산','settle123()'):st.phase==='result'?action('다음 행동','next123()'):''}</div>`}html+='<div class="small">행동 1회=가상 1분. AI끼리도 대결합니다. 117장은 홀수이므로 최소 한 장이 반드시 남습니다.</div>';let list=st.people.map((p,i)=>`<div>${p} · ${st.hands[i].length}장 · ${st.ranking?st.ranking[i]:st.points[i]}점${st.ranking&&st.hands[i].length?' (잔여 0점)':''}</div>`).join('');stage(html,`<h3>13인 현황</h3><div class="log" style="max-height:450px">${list}</div>`)}
+
+/* blind-gomoku-20261205: chosen colour, mirrored reply, terminal reveal */
+(function(){
+  const colors=['#c65359','#e08c43','#e4c35a','#65a77c','#588bc9','#9171c5','#d88caf'];
+  const names=['빨강','주황','노랑','초록','파랑','보라','분홍'];
+  const rule='15×15 판에서 도전자가 흑(선공), AI가 백(후공)입니다. 원하는 색의 돌을 고르면 AI도 같은 색으로 응수합니다. 돌의 소유자는 종료 전까지 표시되지 않습니다. 5목 이상 승리, 3·3과 4·4 금수 없음. 단판 연습 모드입니다.';
+  supported['블라인드 오목']=rule; extensionDetails['블라인드 오목'].rule=rule;
+  const init=gmInit;
+  gmInit=function(){init();st.color=0;st.gmOutcome=null};
+  window.gmChoose=function(c){if(current!=='블라인드 오목'||finishText||st.turn!==0||!Number.isInteger(c)||c<0||c>=colors.length)return;st.color=c;render()};
+  function end(win,msg){st.gmOutcome=win===null?'draw':win?'win':'loss';st.turn=2;finish(win,msg);render()}
+  gmMove=function(i){
+    if(current!=='블라인드 오목'||finishText||st.turn!==0||!Number.isInteger(i)||i<0||i>=225||st.board[i]!==null)return;
+    const game=st,c=game.color;game.board[i]={owner:0,color:c};game.moves.push({i,owner:0});game.last=i;
+    if(gmWin(game.board,i,0))return end(true,'흑돌 5목 이상 연결');
+    if(game.moves.length===225)return end(null,'빈 교차점 없음');
+    game.turn=1;render();
+    setTimeout(()=>{
+      if(current!=='블라인드 오목'||st!==game||finishText||game.turn!==1)return;
+      const j=gmPickAI();if(!Number.isInteger(j)||j<0||j>=225||game.board[j]!==null){game.turn=0;render();return;}
+      game.board[j]={owner:1,color:c};game.moves.push({i:j,owner:1});game.last=j;
+      if(gmWin(game.board,j,1))return end(false,'백돌 5목 이상 연결');
+      if(game.moves.length===225)return end(null,'빈 교차점 없음');
+      game.turn=0;render();
+    },650);
+  };
+  gmDraw=function(){
+    const done=st.gmOutcome!==null, locked=done||st.turn!==0;
+    const palette=colors.map((c,k)=>`<button class="btn alt" style="min-width:0;padding:5px 8px;${st.color===k?'outline:2px solid #edc87c;outline-offset:1px':''}" aria-label="${names[k]} 선택" aria-pressed="${st.color===k}" onclick="gmChoose(${k})" ${locked?'disabled':''}><span aria-hidden="true" style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${c};vertical-align:middle;border:1px solid #fff6"></span></button>`).join('');
+    const board=exBoard(15,i=>{const p=st.board[i],coord=String.fromCharCode(65+i%15)+(Math.floor(i/15)+1);return `<button class="ex-cell gm-cell ${!done&&st.last===i?'last':''}" aria-label="${coord}${p?(done?(p.owner?' 백돌':' 흑돌'):' '+names[p.color]+' 돌'):' 빈칸'}" onclick="gmMove(${i})" ${p||locked?'disabled':''}>${p?`<span class="gm-stone" style="background:${done?(p.owner?'#f1e9db':'#17151a'):colors[p.color]}"></span>`:''}</button>`});
+    stage(`${exBar(['15 × 15',done?'경기 종료':st.turn===0?'내 차례 · 흑':'AI 생각 중…',`착수 ${st.moves.length}수`])}<div class="info">${done?'흑백 소유권을 공개했습니다.':locked?'AI가 같은 색으로 응수합니다.':'돌 색을 선택하고 빈 교차점에 착수하세요.'}</div>${board}<div class="toolbar" style="gap:6px;flex-wrap:wrap;justify-content:center" aria-label="돌 색 선택">${palette}</div><p class="small">${done?'검정 = 나 · 흰색 = AI':'선택 색: '+names[st.color]+' · 색만으로 소유자를 구분할 수 없습니다.'}</p>`,`<p class="muted">AI는 원작의 오목 엔진처럼 실제 흑백 위치를 바탕으로 착수합니다. 현재 AI는 즉시 승리·방어 우선입니다. 피스 보상 및 탈락은 연습판에 연동하지 않습니다.</p>`);
+  };
+})();
 </script></body></html>
