@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-05T20:50:59.515909+09:00
+- 계산일: 2026-12-06T06:19:25.159649+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -10,33 +10,33 @@
 
 | 종목 | 매출 성장률 | 영업이익률 | FCF | 연간 PER | 검증 상태 |
 |---|---:|---:|---|---:|---|
-| Apple (AAPL) | 15.1% | 33.0% | 양수 | 미확인배 | warning |
-| Microsoft (MSFT) | 17.8% | 46.8% | 양수 | 미확인배 | warning |
-| NVIDIA (NVDA) | 65.5% | 60.4% | 양수 | 미확인배 | warning |
+| Apple (AAPL) | 15.1% | 33.0% | 양수 | 38.5배 | warning |
+| Microsoft (MSFT) | 17.8% | 46.8% | 양수 | 25.1배 | warning |
+| NVIDIA (NVDA) | 65.5% | 60.4% | 양수 | 28.3배 | warning |
 | SK하이닉스 (000660) | 46.8% | 48.6% | 미확인 | 미확인배 | warning |
 | 삼성바이오로직스 (207940) | 30.3% | 45.4% | 미확인 | 미확인배 | warning |
-| Amazon (AMZN) | 12.4% | 11.2% | 양수 | 미확인배 | warning |
+| Amazon (AMZN) | 12.4% | 11.2% | 양수 | 35.5배 | warning |
 | NAVER (035420) | 12.1% | 18.4% | 미확인 | 미확인배 | warning |
 | 삼성전자 (005930) | 10.9% | 13.1% | 미확인 | 미확인배 | warning |
 | 현대자동차 (005380) | 6.3% | 6.2% | 미확인 | 미확인배 | warning |
-| Tesla (TSLA) | -2.9% | 5.1% | 양수 | 미확인배 | warning |
+| Tesla (TSLA) | -2.9% | 5.1% | 양수 | 380.2배 | warning |
 
 ## 데이터 이상·제약
-- AAPL: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
-- MSFT: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
-- NVDA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
+- AAPL: 비공식 보조 재무자료 — 공시와 교차검증 필요
+- MSFT: 비공식 보조 재무자료 — 공시와 교차검증 필요
+- NVDA: 비공식 보조 재무자료 — 공시와 교차검증 필요
 - 000660: 필수 재무항목 누락; DART 공식 검증 미완료
 - 207940: 필수 재무항목 누락; DART 공식 검증 미완료
-- AMZN: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
+- AMZN: 비공식 보조 재무자료 — 공시와 교차검증 필요
 - 035420: 필수 재무항목 누락; DART 공식 검증 미완료
 - 005930: 필수 재무항목 누락; DART 공식 검증 미완료
 - 005380: 필수 재무항목 누락; DART 공식 검증 미완료
-- TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
+- TSLA: 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
+- ["코스피 상승은 일시적 반등…내년 상반기 증시 다시 조정받을 수도" - 뉴시스](https://news.google.com/rss/articles/CBMieEFVX3lxTE55THNlSktSdEcwTmVZblA4YWR3Skt5MnJUSktFal9ZUkpUdDdjc0tOamk2YkVfMTBFb2k4YVlfWmhCbWpselc4LUxPaFQ4RVBjUkhEbjhFMFh2S2pLZmFuNzZ4WHBaanI0NDhOWW8wUnp5YURUNzI4NNIBeEFVX3lxTE55THNlSktSdEcwTmVZblA4YWR3Skt5MnJUSktFal9ZUkpUdDdjc0tOamk2YkVfMTBFb2k4YVlfWmhCbWpselc4LUxPaFQ4RVBjUkhEbjhFMFh2S2pLZmFuNzZ4WHBaanI0NDhOWW8wUnp5YURUNzI4NA?oc=5)
 - [(12월 첫째 주 세계경제동향 브리핑) 코스피 5,200선 회복…비트코인은 18.89% 폭락 - 기호일보](https://news.google.com/rss/articles/CBMib0FVX3lxTE8xWTlqTDh4MzN0Vjh3cGVvWmZENTJ5TGRtZnRPcUJOLWlpVThYTEVSR0tNUTVSUC1NZ0x1Y3Jzbl9vNUtmc0hxQVZjUHk4MUlqR21aRDdpYndPa3hpOGdneUdlQ2dPYTJOci1oaXNINA?oc=5)
-- [트럼프 “금리 올리면 경제 죽어”…블랙아웃 기간에 워시 통화 폭로 - 서울경제](https://news.google.com/rss/articles/CBMiUkFVX3lxTFBkeXdWUm45TWEtaGhCWEpFS2RKa3NtYUZRN1dPbnZoWTBkWjRSWS1VSnZNUmFiMUhrdUI1SlpCaDBEaURLcHRCUE91NVN6MU1pYVHSAVNBVV95cUxONkp0MTVaNFBRWXBhR1JXRi1zclliVFdnZVk1TEhKT2xjb0wyZU9tQUY1Z1d5bEdiNTN6Y29VeWVUeFFySnBDbllMVEthVUViZTFQZw?oc=5)
-- [흔들리는 엔비디아 지배구조와 ‘젠슨 황 리스크’…K-반도체 HBM 공급망 초긴장 - 한국안전뉴스](https://news.google.com/rss/articles/CBMiXEFVX3lxTE1hSmIzdHZjb0FiNjJtbG1Oc2ppNFJiaUYxQWlrbVhxcHE4R2tXM0pKRjFWbkFVbktROVl0N3M4czY3MlNnQ0YxSy0wbmRjejNPQXlYZ3cybWxfQnp5?oc=5)
+- [(엔비디아發 투자 파장) 젠슨 황 복귀, 안심 못하는 삼전닉스…AI 투자 지속성 관건 : 네이버 블로그 - Naver Blog](https://news.google.com/rss/articles/CBMijwFBVV95cUxPelZQVTRNRDh0Q2xDYU9oSXU1S3d0WWx4UjExUkQ4bHU2ZVVUR0xwbk9YdjV0SjJWZnRwTHRNbXhVNjY2Q2hzSWtDelJYdm53dERZLXVaYnNhckk0ZHBCN1VtLTRSVm9iUWVuYi1PM0R4ZURWUE9LRFNyOHpGa2pBRFd6TU9LNjhPOFFGTUxDYw?oc=5)
 - [엔비디아 넘어 빅테크 자체 AI칩 확산…삼성·하이닉스 HBM 전략 바뀐다 - 월요신문](https://news.google.com/rss/articles/CBMiakFVX3lxTFBBY25vX2cyRVRpX3AybWRlRWZCWmc0eF9Kam5Od2gyTTNQMU5tZ203MWRfejVjcHFYQWxNbTc5YXhOVXRoZXVTdV9rT3VadmFJaEdJNWxHdThRTVdFZmVSa3ExZ1VneklYSUE?oc=5)
 
 ## 계산과 검증 한계
