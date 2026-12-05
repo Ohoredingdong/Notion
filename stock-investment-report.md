@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-05T06:28:51.796709+09:00
+- 계산일: 2026-12-05T20:50:59.515909+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,10 +34,10 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [엔비디아 8% 급락…AI 수익성 우려에 뉴욕증시 급락 (월가 업&다운) - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE0yXzNYWktpLVJKZFRHQWJKUW1GMDhFeERVbjZEcGxDamZldXBuc21yR2VaVUFHTW1BYzRucnhpQkEySGhrRnR5d1VkeTBrWlRpQUtadTlTa2VYQQ?oc=5)
-- [11월 미국 비농업 취업자 6천 명 감소…연준 금리 경로와 한국 경제에 던지는 파장 - 얼리어답터뉴스](https://news.google.com/rss/articles/CBMiSkFVX3lxTE9jS1hBdk5iZzZTTkRZV3kyaktFY2xldno1ZEs1OUpBNWpHZEJQclNjTlVoVmxDdEVBQkQxZXpfYmpHMnRYQ1Nzb2pR?oc=5)
+- [(12월 첫째 주 세계경제동향 브리핑) 코스피 5,200선 회복…비트코인은 18.89% 폭락 - 기호일보](https://news.google.com/rss/articles/CBMib0FVX3lxTE8xWTlqTDh4MzN0Vjh3cGVvWmZENTJ5TGRtZnRPcUJOLWlpVThYTEVSR0tNUTVSUC1NZ0x1Y3Jzbl9vNUtmc0hxQVZjUHk4MUlqR21aRDdpYndPa3hpOGdneUdlQ2dPYTJOci1oaXNINA?oc=5)
+- [트럼프 “금리 올리면 경제 죽어”…블랙아웃 기간에 워시 통화 폭로 - 서울경제](https://news.google.com/rss/articles/CBMiUkFVX3lxTFBkeXdWUm45TWEtaGhCWEpFS2RKa3NtYUZRN1dPbnZoWTBkWjRSWS1VSnZNUmFiMUhrdUI1SlpCaDBEaURLcHRCUE91NVN6MU1pYVHSAVNBVV95cUxONkp0MTVaNFBRWXBhR1JXRi1zclliVFdnZVk1TEhKT2xjb0wyZU9tQUY1Z1d5bEdiNTN6Y29VeWVUeFFySnBDbllMVEthVUViZTFQZw?oc=5)
 - [흔들리는 엔비디아 지배구조와 ‘젠슨 황 리스크’…K-반도체 HBM 공급망 초긴장 - 한국안전뉴스](https://news.google.com/rss/articles/CBMiXEFVX3lxTE1hSmIzdHZjb0FiNjJtbG1Oc2ppNFJiaUYxQWlrbVhxcHE4R2tXM0pKRjFWbkFVbktROVl0N3M4czY3MlNnQ0YxSy0wbmRjejNPQXlYZ3cybWxfQnp5?oc=5)
-- [엔비디아 막힌 中, 年26조원 ‘자국산 반도체’로…삼성·SK하이닉스에도 새 경쟁 변수 - 세계일보](https://news.google.com/rss/articles/CBMiWEFVX3lxTE9BV05TWEpQb2k5cFZDZTZ1VjJjdzVPSzNZcHR3akJaTVJkLWRiS0VubmFLOXRNVFRoMXRreWVBM05ENVJHS1p2VVNiMERBekdMeFRWTTFHNVTSAVRBVV95cUxNMzJfaDYtSDhHTTFzS1NNMGxoOEFucWp2aTBId3FrSWV6U2R3VjNKTjg0UjNfT19FTEhZYnBPeHNDakNDcHB5ZXI5ZlMtUnF0am40aVU?oc=5)
+- [엔비디아 넘어 빅테크 자체 AI칩 확산…삼성·하이닉스 HBM 전략 바뀐다 - 월요신문](https://news.google.com/rss/articles/CBMiakFVX3lxTFBBY25vX2cyRVRpX3AybWRlRWZCWmc0eF9Kam5Od2gyTTNQMU5tZ203MWRfejVjcHFYQWxNbTc5YXhOVXRoZXVTdV9rT3VadmFJaEdJNWxHdThRTVdFZmVSa3ExZ1VneklYSUE?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
