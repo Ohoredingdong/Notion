@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-06T06:19:25.159649+09:00
+- 계산일: 2026-12-06T20:47:57.320366+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,10 +34,10 @@
 - TSLA: 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- ["코스피 상승은 일시적 반등…내년 상반기 증시 다시 조정받을 수도" - 뉴시스](https://news.google.com/rss/articles/CBMieEFVX3lxTE55THNlSktSdEcwTmVZblA4YWR3Skt5MnJUSktFal9ZUkpUdDdjc0tOamk2YkVfMTBFb2k4YVlfWmhCbWpselc4LUxPaFQ4RVBjUkhEbjhFMFh2S2pLZmFuNzZ4WHBaanI0NDhOWW8wUnp5YURUNzI4NNIBeEFVX3lxTE55THNlSktSdEcwTmVZblA4YWR3Skt5MnJUSktFal9ZUkpUdDdjc0tOamk2YkVfMTBFb2k4YVlfWmhCbWpselc4LUxPaFQ4RVBjUkhEbjhFMFh2S2pLZmFuNzZ4WHBaanI0NDhOWW8wUnp5YURUNzI4NA?oc=5)
-- [(12월 첫째 주 세계경제동향 브리핑) 코스피 5,200선 회복…비트코인은 18.89% 폭락 - 기호일보](https://news.google.com/rss/articles/CBMib0FVX3lxTE8xWTlqTDh4MzN0Vjh3cGVvWmZENTJ5TGRtZnRPcUJOLWlpVThYTEVSR0tNUTVSUC1NZ0x1Y3Jzbl9vNUtmc0hxQVZjUHk4MUlqR21aRDdpYndPa3hpOGdneUdlQ2dPYTJOci1oaXNINA?oc=5)
+- [美 올해 마지막 금리 결정…中 수출·물가에 쏠린 눈 - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE9yT1o4bUhIeVUzbmdsR0pNN3hkc2VWVDJkVk52aE9uYlVyVmJFYVE5TGZYcGExZHZmR21pM1lJMnBXLVFFUkNYRFZaWGFGa3JaZ2NxQ3k2YmJrUQ?oc=5)
+- [(클로징 벨 위클리) 코스피 주간 6.63% 상승, 금요일엔 5.01% 급락 - www.standingout.kr](https://news.google.com/rss/articles/CBMia0FVX3lxTFBfWmxMRGZVVk5oUXdXNTloaDJKUlFrY0k5alQwcktuV3FubEEyUEJfTm1PSHpBOFA2aFgwUE42NjJEZzZaZGt2QVVsTVdxVjlZbnVRQXFzZGo2U0I4NFJYdE53UmU2Rk02c1Qw?oc=5)
+- [SK하이닉스·TSMC, 엔비디아 의존 줄이기…젠슨 황 사태 여파 - 이데일리](https://news.google.com/rss/articles/CBMigAFBVV95cUxOMElfdHN1WS0tSVB6TUhtNzFEMHp2V0h3dldLX0NiMDVlcVZ0MWVXUi14akdUU1NPV2JaOVVnRkFrbnhjT0UxYXFHV0ZxOTc4MVJkWlhDSWxEMXNEd2NmUlNrM0VVNmxsMVhwLWM0eUxORFl0eWVZVTVwb1NqT2NMaQ?oc=5)
 - [(엔비디아發 투자 파장) 젠슨 황 복귀, 안심 못하는 삼전닉스…AI 투자 지속성 관건 : 네이버 블로그 - Naver Blog](https://news.google.com/rss/articles/CBMijwFBVV95cUxPelZQVTRNRDh0Q2xDYU9oSXU1S3d0WWx4UjExUkQ4bHU2ZVVUR0xwbk9YdjV0SjJWZnRwTHRNbXhVNjY2Q2hzSWtDelJYdm53dERZLXVaYnNhckk0ZHBCN1VtLTRSVm9iUWVuYi1PM0R4ZURWUE9LRFNyOHpGa2pBRFd6TU9LNjhPOFFGTUxDYw?oc=5)
-- [엔비디아 넘어 빅테크 자체 AI칩 확산…삼성·하이닉스 HBM 전략 바뀐다 - 월요신문](https://news.google.com/rss/articles/CBMiakFVX3lxTFBBY25vX2cyRVRpX3AybWRlRWZCWmc0eF9Kam5Od2gyTTNQMU5tZ203MWRfejVjcHFYQWxNbTc5YXhOVXRoZXVTdV9rT3VadmFJaEdJNWxHdThRTVdFZmVSa3ExZ1VneklYSUE?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
