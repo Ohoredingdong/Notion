@@ -1,0 +1,58 @@
+name: Research Catalog Drift Diagnostic Verification
+on:
+  push:
+    branches: [research/forecast-catalog-drift-20261206]
+    paths: [.github/workflows/research-catalog-drift-verification.yml]
+permissions:
+  contents: read
+jobs:
+  diagnostic-only:
+    if: github.ref == 'refs/heads/research/forecast-catalog-drift-20261206'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify pinned original evidence bytes
+        run: |
+          python - <<'PY'
+          import subprocess
+          expected = {
+              'stock-universe-catalog.json': 'af662fb2190c4ac82449b609bc5e788c614b9c57',
+              'stock-extended-direction-forecast.json': '2e9c76b780c7281ed00a35cdac95bb4f17771975',
+              'stock-forecast-ledger.jsonl': '499628fb9f39b2f54b65f38f31bbfb028742b374',
+              'stock-forecast-outcomes.jsonl': '6f9948d3778c690f5753f7241a32061059a6bca3',
+              'stock-forecast-deliveries.jsonl': '02418a7a96380431f75f4c31275a20303a552931',
+              'stock-forecast-learning-state.json': 'e5ca1f0846216cbe966399859a3a8a2575ded056',
+              'stock-forecast-learning-events.jsonl': '4c34d79bfb11678a9b0fd51a39b53652c39f3ccb',
+              'stock-forecast-attempts.jsonl': '8f40d948a11a6514bea38e816cf79995dba121ee',
+          }
+          for p, sha in expected.items():
+              assert subprocess.check_output(['git','hash-object',p],text=True).strip()==sha,p
+          print('Pinned original evidence verified:',len(expected))
+          PY
+      - name: Execute persisted diagnostic in Node
+        run: node scripts/test_research_forecast_catalog_drift.cjs
+      - name: Independently reproduce identity mismatch with Python standard library
+        run: |
+          python - <<'PY'
+          import json
+          from collections import Counter
+          a=json.load(open('stock-universe-catalog.json'))['items']
+          b=json.load(open('stock-extended-direction-forecast.json'))['records']
+          ca=Counter((r['country'],r['symbol']) for r in a)
+          cb=Counter((r['market'],r['catalog_symbol']) for r in b)
+          assert (len(a),len(b),len(ca.keys() & cb.keys()))==(8567,8566,8565)
+          assert ca.keys()-cb.keys()=={('US','FBLLU'),('US','OPRA')}
+          assert cb.keys()-ca.keys()=={('US','AHT')}
+          assert max(ca.values())==max(cb.values())==1
+          print('Original mismatch reproduced; NOT repaired; no performance claim.')
+          PY
+      - name: Existing UI coverage and independent audit regressions
+        run: |
+          node scripts/test_stock_forecast_coverage.cjs
+          node scripts/test_stock_forecast_wiring.cjs
+          python scripts/audit_stock_forecast_independent.py --self-test
+      - name: Ensure tests did not edit any tracked files
+        run: git diff --exit-code
