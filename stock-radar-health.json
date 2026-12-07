@@ -1,86 +1,84 @@
 {
   "version": "canonical-radar-health-v2",
-  "checked_at": "2026-12-07T20:48:32.263828+00:00",
+  "checked_at": "2026-12-07T21:02:12.976377+00:00",
   "status": "error",
-  "consecutive_failures": 58,
+  "consecutive_failures": 59,
   "notification_required": true,
   "data_ages": {
     "opportunity": {
       "file": "stock-opportunity-data.json",
       "generated_at": "2026-12-07T14:20:35.876881+00:00",
-      "age_hours": 6.47
+      "age_hours": 6.69
     },
     "cases": {
       "file": "stock-investment-cases-summary.json",
-      "generated_at": "2026-12-07T14:27:37.603505+00:00",
-      "age_hours": 6.35
+      "generated_at": "2026-12-07T21:00:37.363408+00:00",
+      "age_hours": 0.03
     },
     "entry": {
       "file": "stock-entry-plan-summary.json",
       "generated_at": "2026-12-07T14:37:14.429651+00:00",
-      "age_hours": 6.19
+      "age_hours": 6.42
     },
     "charts": {
       "file": "stock-radar-chart-data.json",
       "generated_at": "2026-12-07T14:20:48.101692+00:00",
-      "age_hours": 6.46
+      "age_hours": 6.69
     },
     "forecast": {
       "file": "stock-direction-forecast.json",
       "generated_at": "2026-12-07T07:49:49.885898+00:00",
-      "age_hours": 12.98,
-      "max_hours": 2
+      "age_hours": 13.21
     },
     "learning": {
       "file": "stock-forecast-learning.json",
       "generated_at": "2026-12-07T07:49:49.885898+00:00",
-      "age_hours": 12.98
+      "age_hours": 13.21
     },
     "accuracy": {
       "file": "stock-radar-accuracy-audit.json",
       "generated_at": "2026-12-07T07:49:49.885898+00:00",
-      "age_hours": 12.98
+      "age_hours": 13.21
     },
     "market": {
       "file": "stock-market-context.json",
-      "generated_at": "2026-12-07T14:28:37.239405+00:00",
-      "age_hours": 6.33
+      "generated_at": "2026-12-07T21:01:34.369641+00:00",
+      "age_hours": 0.01
     },
     "news": {
       "file": "news-link-data.json",
       "generated_at": "2026-12-07T10:29:45.580585+00:00",
-      "age_hours": 10.31,
+      "age_hours": 10.54,
       "max_hours": 6
     },
     "calendar": {
       "file": "market-events-data.json",
       "generated_at": "2026-12-07T13:20:44.528393+00:00",
-      "age_hours": 7.46,
+      "age_hours": 7.69,
       "max_hours": 18
     },
     "events": {
       "file": "stock-event-outlook.json",
       "generated_at": "2026-12-07T13:20:53.200539+00:00",
-      "age_hours": 7.46,
+      "age_hours": 7.69,
       "max_hours": 18
     },
     "catalog": {
       "file": "stock-universe-catalog.json",
       "generated_at": "2026-12-05T04:16:32.524812+00:00",
-      "age_hours": 64.53,
+      "age_hours": 64.76,
       "max_hours": 168
     },
     "financial": {
       "file": "stock-financial-coverage.json",
       "generated_at": "2026-12-05T04:16:38.884673+00:00",
-      "age_hours": 64.53,
+      "age_hours": 64.76,
       "max_hours": 48
     },
     "extended_forecast": {
       "file": "stock-extended-direction-forecast.json",
       "generated_at": "2026-12-04T16:07:03.129758+00:00",
-      "age_hours": 76.69,
-      "max_hours": 2
+      "age_hours": 76.92
     }
   },
   "session_clocks": {
@@ -109,7 +107,7 @@
       "next_session": "2026-12-07",
       "next_open": "2026-12-07T14:30:00+00:00",
       "next_close": "2026-12-07T21:00:00+00:00",
-      "market_open": true,
+      "market_open": false,
       "calendar_note": "거래소 일정 라이브러리 기준; 임시휴장은 거래소 원문 확인 필요"
     }
   },
@@ -1394,14 +1392,16 @@
       {
         "symbol": "kospi",
         "market": "KR",
-        "session": "2026-12-07",
-        "expected_session": "2026-12-07"
+        "session": "2026-12-04",
+        "expected_session": "2026-12-07",
+        "problem": "stale_source_session"
       },
       {
         "symbol": "kosdaq",
         "market": "KR",
-        "session": "2026-12-07",
-        "expected_session": "2026-12-07"
+        "session": "2026-12-04",
+        "expected_session": "2026-12-07",
+        "problem": "stale_source_session"
       },
       {
         "symbol": "sp500",
@@ -1483,16 +1483,15 @@
   },
   "issues": [
     "extended_forecast: 전체 명부 일간 계약 확인 실패 (full_universe_catalog_record_count_mismatch)",
-    "forecast: 13.0시간 동안 갱신되지 않았습니다. (허용 2시간)",
-    "news: 10.3시간 동안 갱신되지 않았습니다. (허용 6시간)",
-    "financial: 64.5시간 동안 갱신되지 않았습니다. (허용 48시간)",
-    "extended_forecast: 76.7시간 동안 갱신되지 않았습니다. (허용 2시간)",
+    "news: 10.5시간 동안 갱신되지 않았습니다. (허용 6시간)",
+    "financial: 64.8시간 동안 갱신되지 않았습니다. (허용 48시간)",
+    "market: 2/4개 가격의 완료 세션·원자료 확인 실패 (stale_source_session)",
     "accuracy: 현재 자료와 감사 시점 불일치 (opportunity_generated_at)",
     "accuracy: 현재 자료와 감사 시점 불일치 (chart_generated_at)",
     "accuracy: 현재 자료와 감사 시점 불일치 (market_generated_at)"
   ],
   "warnings": [
-    "market: 거시지표 수집 오류 2건; 누락값을 최신값으로 취급하지 않습니다.",
+    "market: 거시지표 수집 오류 4건; 누락값을 최신값으로 취급하지 않습니다.",
     "financial US: 이번 수집에 차단/부분 성공이 있습니다. 누적 보유량은 최신 수집 성공 건수가 아닙니다.",
     "전체 명부 수와 재무 확인 수·유효한 AI 예측 수는 서로 다른 범위입니다.",
     "제공처 지연 자료와 연구 예측입니다. 감시 통과는 거래소 실시간 검증·예측력·수익성의 증거가 아닙니다."
@@ -1501,7 +1500,7 @@
   "repair_url": "https://github.com/Ohoredingdong/Notion/actions/workflows/update-stock-opportunities.yml",
   "verification_url": "https://github.com/Ohoredingdong/Notion/actions/workflows/monitor-stock-value-radar.yml",
   "source_snapshot": {
-    "commit": "da0a1a82404bdb3db66ff9260bf1971338fcabcb",
+    "commit": "361167fb7646ed157bc9123e40b7497a3cf60ea3",
     "inputs": {
       "market-events-data.json": {
         "exists": true,
@@ -1553,11 +1552,11 @@
       },
       "stock-investment-cases-summary.json": {
         "exists": true,
-        "sha256": "c8ced610a5c51cca147fba510aef154c90808844ec3fe25d0fa690182833b2bc"
+        "sha256": "76303c4943a70415c500fa6c8602f95da507b35a2660b9f6588fbc771f1417ca"
       },
       "stock-market-context.json": {
         "exists": true,
-        "sha256": "1f7bd64269770e6e678167f7e02ffc13ad554455e4d3ea2b655855b4f87c69b2"
+        "sha256": "000ff58f1b44b3daef58d9c15d2a8ec3fbb493eab9bc704098416644b23634ee"
       },
       "stock-opportunity-data.json": {
         "exists": true,
@@ -1580,6 +1579,6 @@
         "sha256": "07a7e0590da3546ca64bb5cdcdc2209728e66daa5ea6d8bac533c1c875e3358c"
       }
     },
-    "previous_health_sha256": "d14180bcc086cdba01386117e9a8694f699be490c0c91bb8c80e88a22f5d491c"
+    "previous_health_sha256": "3c23d766e7ad051d9a89f93439ad565093d215f2762dea094390d1eeeb37ce98"
   }
 }
