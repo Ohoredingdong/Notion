@@ -1,74 +1,74 @@
 {
   "version": "radar-accuracy-audit-v1",
   "source": {
-    "learning_generated_at": "2026-12-07T07:49:49.885898+00:00",
-    "forecasts_generated_at": "2026-12-07T07:49:49.885898+00:00",
-    "opportunity_generated_at": "2026-12-06T21:40:33.263544+00:00",
-    "market_generated_at": "2026-12-06T21:48:41.594175+00:00",
-    "chart_generated_at": "2026-12-06T21:40:46.075858+00:00",
-    "chart_source_generated_at": "2026-12-06T21:40:33.263544+00:00",
-    "cases_generated_at": "2026-12-06T21:47:43.334796+00:00",
-    "entry_generated_at": "2026-12-07T04:33:18.505458+00:00"
+    "learning_generated_at": "2026-12-07T21:05:02.340045+00:00",
+    "forecasts_generated_at": "2026-12-07T21:05:02.340045+00:00",
+    "opportunity_generated_at": "2026-12-07T14:20:35.876881+00:00",
+    "market_generated_at": "2026-12-07T21:01:34.369641+00:00",
+    "chart_generated_at": "2026-12-07T14:20:48.101692+00:00",
+    "chart_source_generated_at": "2026-12-07T14:20:35.876881+00:00",
+    "cases_generated_at": "2026-12-07T21:00:37.363408+00:00",
+    "entry_generated_at": "2026-12-07T14:37:14.429651+00:00"
   },
   "evaluation": {
     "status": "forward_validation_in_progress",
-    "samples": 1031,
-    "correct": 413,
-    "accuracy": 0.4005819592628516,
+    "samples": 1043,
+    "correct": 419,
+    "accuracy": 0.40172579098753597,
     "independent_calendar_days": 28,
     "confidence_interval_95_wilson": [
-      0.3710934069991747,
-      0.4308086155254949
+      0.372386538244942,
+      0.43178629206028857
     ],
-    "balanced_accuracy": 0.34141622034598623,
+    "balanced_accuracy": 0.340864107499896,
     "recall": {
-      "down": 0.1301775147928994,
-      "flat": 0.7636363636363637,
-      "up": 0.13043478260869565
+      "down": 0.12979351032448377,
+      "flat": 0.7594654788418709,
+      "up": 0.13333333333333333
     },
     "actual_class_counts": {
-      "down": 338,
-      "flat": 440,
-      "up": 253
+      "down": 339,
+      "flat": 449,
+      "up": 255
     },
     "confusion_matrix": [
       [
         44,
-        229,
+        230,
         65
       ],
       [
-        53,
-        336,
-        51
+        55,
+        341,
+        53
       ],
       [
         23,
-        197,
-        33
+        198,
+        34
       ]
     ],
-    "calibration_error": 0.05711522452017248,
-    "brier_loss": 0.6567400363963569,
-    "log_loss": 1.0916177170451984
+    "calibration_error": 0.055300196278315034,
+    "brier_loss": 0.6560745510608321,
+    "log_loss": 1.090550832288594
   },
   "raw_ledger": {
-    "observed_events": 1148,
-    "public_before_target_verified": 1072,
-    "observed_correct": 457,
-    "raw_observed_accuracy_not_independent": 0.3980836236933798,
+    "observed_events": 1160,
+    "public_before_target_verified": 1084,
+    "observed_correct": 463,
+    "raw_observed_accuracy_not_independent": 0.39913793103448275,
     "note": "Raw ledger includes overlaps not present in the independent scored evaluation."
   },
   "paired_baseline": {
-    "samples": 1019,
-    "model_correct": 409,
-    "baseline_correct": 420,
-    "model_accuracy": 0.4013738959764475,
-    "baseline_accuracy": 0.41216879293424924,
-    "difference_percentage_points": -1.0794896957801725,
-    "brier_improvement": -0.006422761636491359,
+    "samples": 1031,
+    "model_correct": 415,
+    "baseline_correct": 424,
+    "model_accuracy": 0.40252182347235693,
+    "baseline_accuracy": 0.41125121241513096,
+    "difference_percentage_points": -0.872938894277403,
+    "brier_improvement": -0.00579432613717934,
     "minimum_brier_improvement": 0.01,
-    "log_loss_improvement": -0.0156510966381036,
+    "log_loss_improvement": -0.014671551694461105,
     "minimum_log_loss_improvement": 0.005,
     "paired_baseline_comparison_is_not_proof": true
   },
@@ -92,8 +92,8 @@
   },
   "forecast_records": {
     "status_counts": {
-      "research_prediction": 20,
-      "no_call": 20
+      "no_call": 28,
+      "research_prediction": 12
     },
     "invalid_research_records": [],
     "no_real_time_connection": true
@@ -105,13 +105,27 @@
     "date_order_and_price_values_valid": true,
     "note": "Consistent provider daily bars do not independently verify the exchange feed or current quote."
   },
-  "index_date_mismatch": [],
+  "index_date_mismatch": [
+    {
+      "market": "KOSPI",
+      "index_snapshot": "2026-12-04",
+      "chart_history_through": "2026-12-07",
+      "policy": "display dates separately; do not claim history chart is current"
+    },
+    {
+      "market": "KOSDAQ",
+      "index_snapshot": "2026-12-04",
+      "chart_history_through": "2026-12-07",
+      "policy": "display dates separately; do not claim history chart is current"
+    }
+  ],
   "data_integrity": {
     "check_passed": true,
     "errors": [],
     "warnings": [
       "Paired Brier gain below configured policy threshold",
-      "No independently proven live trading profitability"
+      "No independently proven live trading profitability",
+      "Market index snapshots have dates different from sparkline histories"
     ],
     "note": "Passing data consistency checks never establishes predictive accuracy or investment suitability."
   }
