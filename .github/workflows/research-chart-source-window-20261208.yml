@@ -1,0 +1,70 @@
+name: Research chart source window pair 20261208
+on:
+  push:
+    branches: [research/forecast-publish-chart-diagnostics-20261208]
+    paths: [.github/workflows/research-chart-source-window-20261208.yml]
+permissions:
+  contents: read
+concurrency:
+  group: research-chart-source-window-20261208-one-pair
+  cancel-in-progress: false
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/research/forecast-publish-chart-diagnostics-20261208' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: db8da0cb9521bd60d33d72aa2a9100cb583f26e9
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'yfinance==0.2.66' 'exchange-calendars==4.13.1'
+      - name: One paired read-only source diagnostic, no model fit or publication
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python - <<'PY'
+          import datetime as dt, json, math, tempfile
+          import yfinance as yf
+          from stock_price_evidence import response_identity, _latest_close
+          from stock_exchange_calendar import get_calendar
+          cutoff='2026-12-08'
+          cal=get_calendar('XKRX',start='2025-01-01',end='2027-12-31')
+          yf.set_tz_cache_location(tempfile.mkdtemp(prefix='research-chart-window-'))
+          UTC=dt.timezone.utc
+          known={'provider_history_symbol_mismatch','provider_history_instrument_mismatch','provider_history_currency_mismatch','provider_history_timezone_mismatch','provider_history_exchange_mismatch','insufficient_dated_closes'}
+          rows=[]
+          for period in ('6mo','1y'):
+              row={'period':period,'symbol':'471800.KQ','cutoff':cutoff,'request_started_at':dt.datetime.now(UTC).isoformat()}
+              try:
+                  t=yf.Ticker('471800.KQ')
+                  frame=t.history(period=period,interval='1d',auto_adjust=False,actions=True,repair=False,prepost=False,timeout=12,raise_errors=True)
+                  row['response_received_at']=dt.datetime.now(UTC).isoformat()
+                  meta=dict(getattr(getattr(t,'_price_history',None),'_history_metadata',None) or {})
+                  identity=response_identity(meta,'471800.KQ','KR','KRW',None)
+                  row['identity_verified']=identity.get('source_identity_verified') is True
+                  row['latest_completed_session']=_latest_close(frame,cutoff,cal)
+                  valid=[]
+                  for stamp,v in frame.iterrows():
+                      day=stamp.date().isoformat()
+                      close=float(v.get('Close',float('nan')))
+                      if day<=cutoff and math.isfinite(close) and close>0 and cal.is_session(day):
+                          valid.append(day)
+                  row['valid_dates']=len(set(valid))
+                  row['first_date']=min(valid) if valid else None
+                  row['last_date']=max(valid) if valid else None
+                  if len(set(valid))<2: raise ValueError('insufficient_dated_closes')
+                  row['status']='current_verified' if row['identity_verified'] and row['latest_completed_session']==cutoff else 'not_current'
+              except Exception as exc:
+                  row['status']='failed'
+                  row['error_type']=type(exc).__name__
+                  row['safe_reason']=str(exc) if str(exc) in known else 'unclassified'
+              row['finished_at']=dt.datetime.now(UTC).isoformat()
+              rows.append(row)
+          assert len(rows)==2 and [x['period'] for x in rows]==['6mo','1y']
+          print('SOURCE_WINDOW_PAIR',json.dumps(rows,sort_keys=True))
+          print('Only two application-level history calls; no wrapper retry, no result-driven tuning, no original data writes. Client internal network behavior not counted. New responses do not reconstruct the original failure or certify exchange prices.')
+          PY
