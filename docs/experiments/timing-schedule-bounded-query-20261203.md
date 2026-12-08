@@ -1,0 +1,3 @@
+# Bounded schedule history lookup — 2026-12-03
+
+Preregistered PR106 comment 7369917864; base 26dda9e51e3e904afecc5ee02641c927016f8e00. Prior actual run 47041933304 failed because newest-first five pages could not reach unchanged Nov 3 interval. Exact date query returned 9/9 scheduled rows, no forecast producer. Change only read-only research auditor and tests; same cron, 30-minute grace, historical interval and five-page budget. Require exact count, unique IDs, correct event and timestamp, stable page counts; fail closed on incomplete or capped result. `latest_created_at` is limited to provided rows, not global. No model trial, forecast evidence write or operational integration. Actual CI still required. timing_utility=not_proven.
