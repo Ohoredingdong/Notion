@@ -43,7 +43,16 @@ def build(root=Path('.'), now=None):
             split_by={event['date']:event['split'] for event in events}
             change=daily_change([{**b,'split':split_by.get(b['date'],0)} for b in bars],r['market'],r['provider'],r['currency'],price_source,calendar=calendars[r['market']])
             return r['symbol'],{**r,'status':'ok' if bars[-1]['date']==cutoff[r['market']] else 'stale','collected_at':dt.datetime.now(UTC).isoformat(),'price_session':bars[-1]['date'],'expected_session':cutoff[r['market']],'source_url':'https://finance.yahoo.com/quote/'+r['provider'],'bars':bars,'corporate_actions':events,'price_source':price_source,'daily_change':change}
-        except Exception as e:return r['symbol'],{**r,'status':'unavailable','bars':[],'error':type(e).__name__}
+        except Exception as e:
+            failure={**r,'status':'unavailable','bars':[],'error':type(e).__name__}
+            # Retain only static internal reason codes, never arbitrary provider text.
+            safe_reasons={'insufficient_dated_closes','unsupported_bounded_history_period',
+                          'provider_history_symbol_mismatch','provider_history_instrument_mismatch',
+                          'provider_history_currency_mismatch','provider_history_timezone_mismatch',
+                          'provider_history_exchange_mismatch'}
+            if type(e) is ValueError and len(e.args)==1 and type(e.args[0]) is str and e.args[0] in safe_reasons:
+                failure['error_reason']=e.args[0]
+            return r['symbol'],failure
     series={}
     with ThreadPoolExecutor(max_workers=3) as pool:
         for f in as_completed([pool.submit(collect,r) for r in specs]):
