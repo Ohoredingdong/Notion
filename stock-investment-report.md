@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-08T12:02:41.038645+09:00
+- 계산일: 2026-12-08T23:17:38.591539+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,10 +34,10 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [경제학자 84% "美연준 이번주 금리 인상"…증시 불안 가중 - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTFBKQlM1ZjQzT1VpY0JOdFI3bnhIRlp1bU5nbG84dUlYWjRhUDZ4ZDdhMlBvSjdCQkp3RlJXMlViSmxJa1duTlhpd1pydTAtQmVKc3g0dUVUM3JVZw?oc=5)
-- [12월 FOMC, 금리 0.25%p 인상 유력 - 스트레이트뉴스](https://news.google.com/rss/articles/CBMid0FVX3lxTE5LZ3daYUxRbF9vV1Y2dEhkeHN6NmFtSE9wMWNUZVdwSDgwcUd4cGFfdGRzbXpKOGlsWjlIMVN2akVaNXRZeDZVQ0N6RUNMdHhXOHdBVGVxN0Jjd0JtbGk0dXpkbzJsYTFFa2hCeXZzVnI4S0RoQ2M00gF3QVVfeXFMTktnd1phTFFsX29XVjZ0SGR4c3o2YW1IT3AxY1RlV3BIODBxR3hwYV90ZHNteko4aWxaOUgxU3ZqRVo1dFl4NlVDQ3pFQ0x0eFc4d0FUZXE3QmN3Qm1saTR1emRvMmxhMUVraEJ5dnNWcjhLRGhDYzQ?oc=5)
-- [HBM 큰손 '엔비디아'서 '빅테크'로…삼전닉스에 새 기회 - 머니투데이](https://news.google.com/rss/articles/CBMibEFVX3lxTFAtS2pQVlJ6WVR4VWtURHFYbGtvc3l2NWdNc2dIeUxaR3l1bTNpalVqMFhYLWpxelBsQ3daMkUzWUVVbjNBRC0zelptMS1wVkh3d1hNaGQ2bERXYTZIcVlNVExaUDFaSVJNczBjSdIBckFVX3lxTE81eG1qQmFVNy1GWnc1dV9pSXZDZ3Bramp2R3g5TDBmR1NFR0VoekRqM3JHVm95VktyZ1huREJlM3FsSVcycWxoSW5McGhMS1FYUnNaZzMwaS1jX1g3d3o1YVZxWTE2VU5UbUFIVDJ1SnJ6QQ?oc=5)
-- [“엔비디아 칩 밀수 인정에 삼성·SK하이닉스 비상”…美 수출통제 칼날, 한국 반도체 향하나 - 데일리25](https://news.google.com/rss/articles/CBMibEFVX3lxTE5vX1lfMFIwM0VCMXJLZFFfemk2YWNGclV1VVh0cFBsWF9UVzhuS0NmeFZjcUtEUGlIMlZYOVd0a1gwcnZtb2RPQlkydDhraGlsM2V5dTZkVTJsbXdqRnd4YmpwZEVLY0oxMGFkMA?oc=5)
+- [FOMC 개막…점도표에 따른 채권 투자 전략은 - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTFBjZFpxNGhZcHhvR2VZdUlWdWtuZTFwczZucUdHRkphcnk5U0JqMmNiNDIxNGxvRmxqTzJiZ0RibVZQdWhSNXRpMFZfc3lvNUh6TDcySnNacU1sZw?oc=5)
+- [채권｜증시 흔들리자 국채선물 강세…FOMC 앞둔 자본시장 - OBC 뉴스](https://news.google.com/rss/articles/CBMiakFVX3lxTFBZZ3FkcjBwNEdaN3JYbENUdmZHbjI0OHlQM2VXZ0RqaGt1RWcwYWVvdG9TcDhPRUFWRUJtcUNtMUZXcXlyWng4YTZtR1JfN2dsVk0waC1ZN1BuVXdRQWNxMnRlSkVRZ1ZfX1E?oc=5)
+- [SK하이닉스, 아마존 차세대 AI 칩 HBM 공급 협상…엔비디아 넘어 고객사 다변화 시동 - 제민일보](https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBOa25Pb01SZUNrRl9sVUhvWk5pZWVGQ2toZEVva0dqTzliZVNaOHo2M3ZDeUxOWHZfRGpPUFEwS0xobXVXU2NLbndKV3JGbENfeUVNUW5VQlpzZUN0QjNmcWdDNWNqenM?oc=5)
+- [SK하이닉스·TSMC, 엔비디아 의존 탈피 과제 부상 - 팩트인뉴스](https://news.google.com/rss/articles/CBMicEFVX3lxTE42eGtremJwMi1QNlhFWTl4MHBFRXA1aHdvZDNyYmY1aFZacUdiOVpDNEN3a2syS2lrOFBXT2NzVEkzRFFvSEtMcmVDRm1fbDZkZHRhcWZHU0NwZ0c4MHJkQ3hfaXVmTkVocUNjTjhuay3SAXRBVV95cUxONXgyeGlCa2RWNU1GNlNyYWw0MGlKaTJqUDhZTFFoVGo4QmpqaGFGTlJuRGpxcTZYT1J6QXdHakdlbWhPOEl4RkQ0MTRMNjlDLVAxdnNyNTY2NXA3anZvMThXTm1KUmZoclp6YnZuYjgzN1JpVg?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
