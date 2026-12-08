@@ -29,6 +29,30 @@ def merged_lines(old,new):
             seen[key]=r;result.append(json.dumps(r,ensure_ascii=False,allow_nan=False,separators=(',',':')))
     return '\n'.join(result)+'\n' if result else ''
 
+def require_accuracy_audit(audit):
+    integrity = audit['data_integrity']
+    if integrity['check_passed']:
+        return
+    message = 'forecast_bundle_accuracy_audit_failed: ' + '; '.join(integrity['errors'])
+    if 'Invalid stored daily price series' in integrity['errors']:
+        allowed = {'missing bars', 'invalid daily bar', 'nonpositive or missing close',
+                   'duplicate or unordered date', 'negative volume',
+                   'price session and daily bar endpoint differ'}
+        invalid = audit.get('chart_integrity', {}).get('invalid_series', [])
+        details = []
+        for row in invalid[:20]:
+            symbol = row.get('symbol')
+            issue = row.get('issue')
+            if (isinstance(symbol, str) and 0 < len(symbol) <= 24
+                    and all(c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.^=_-' for c in symbol)
+                    and isinstance(issue, str) and issue in allowed):
+                details.append(f'{symbol}: {issue}')
+        if details:
+            message += '; chart_series_invalid: ' + ', '.join(details)
+        if len(invalid) > 20:
+            message += f'; {len(invalid) - 20} additional chart issues'
+    raise RuntimeError(message)
+
 def publish(root=Path('.')):
     root=root.resolve();payload={p:(root/p).read_text() for p in FILES}
     data=json.loads(payload[FILES[0]]);state=json.loads(payload[STATE_FILE])
@@ -68,8 +92,7 @@ def publish(root=Path('.')):
                 # bundle being committed, plus the latest main's other feeds.
                 # Bot-created pushes do not trigger another push workflow.
                 audit=accuracy_report(work)
-                if not audit['data_integrity']['check_passed']:
-                    raise RuntimeError('forecast_bundle_accuracy_audit_failed: '+ '; '.join(audit['data_integrity']['errors']))
+                require_accuracy_audit(audit)
                 (work/AUDIT).write_text(json.dumps(audit,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
                 for name in HTML:
                     path=work/name
