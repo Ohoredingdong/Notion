@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-08T23:17:38.591539+09:00
+- 계산일: 2026-12-10T01:30:44.903434+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,10 +34,10 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [FOMC 개막…점도표에 따른 채권 투자 전략은 - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTFBjZFpxNGhZcHhvR2VZdUlWdWtuZTFwczZucUdHRkphcnk5U0JqMmNiNDIxNGxvRmxqTzJiZ0RibVZQdWhSNXRpMFZfc3lvNUh6TDcySnNacU1sZw?oc=5)
-- [채권｜증시 흔들리자 국채선물 강세…FOMC 앞둔 자본시장 - OBC 뉴스](https://news.google.com/rss/articles/CBMiakFVX3lxTFBZZ3FkcjBwNEdaN3JYbENUdmZHbjI0OHlQM2VXZ0RqaGt1RWcwYWVvdG9TcDhPRUFWRUJtcUNtMUZXcXlyWng4YTZtR1JfN2dsVk0waC1ZN1BuVXdRQWNxMnRlSkVRZ1ZfX1E?oc=5)
-- [SK하이닉스, 아마존 차세대 AI 칩 HBM 공급 협상…엔비디아 넘어 고객사 다변화 시동 - 제민일보](https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBOa25Pb01SZUNrRl9sVUhvWk5pZWVGQ2toZEVva0dqTzliZVNaOHo2M3ZDeUxOWHZfRGpPUFEwS0xobXVXU2NLbndKV3JGbENfeUVNUW5VQlpzZUN0QjNmcWdDNWNqenM?oc=5)
-- [SK하이닉스·TSMC, 엔비디아 의존 탈피 과제 부상 - 팩트인뉴스](https://news.google.com/rss/articles/CBMicEFVX3lxTE42eGtremJwMi1QNlhFWTl4MHBFRXA1aHdvZDNyYmY1aFZacUdiOVpDNEN3a2syS2lrOFBXT2NzVEkzRFFvSEtMcmVDRm1fbDZkZHRhcWZHU0NwZ0c4MHJkQ3hfaXVmTkVocUNjTjhuay3SAXRBVV95cUxONXgyeGlCa2RWNU1GNlNyYWw0MGlKaTJqUDhZTFFoVGo4QmpqaGFGTlJuRGpxcTZYT1J6QXdHakdlbWhPOEl4RkQ0MTRMNjlDLVAxdnNyNTY2NXA3anZvMThXTm1KUmZoclp6YnZuYjgzN1JpVg?oc=5)
+- [美 연준 12월 금리 인상 전망 우세…국내 증시·한은 통화정책 영향은 - 한양경제](https://news.google.com/rss/articles/CBMickFVX3lxTFAxVGxlZFB3eWZZNmRhUG55eFp2MFdMcHhoMDBXaUhfUGJLZ1BMTk41dFRLMTg3XzloQzNNTHlEM3BnSWVjbDVMUTJzamxqUmY4UVFIS3hSYVpidWRiSlk0a1hwb09yT3JWYzNkanNVYUtCdw?oc=5)
+- [증시 운명 가를 12월 FOMC - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE4tcWpNZXRQcUpEbzB6Nk03OVd4RG9jWnU5Nk51c1oyZmE5XzRzVk4waFJKYXNUTFNmdElHeXVrOGxWLVdQOTYwdkhNdUpyMXI4UGRBYmtnNXp2dw?oc=5)
+- [빅테크도 'HBM 큰손'… 삼전닉스 미소 - 머니투데이](https://news.google.com/rss/articles/CBMibEFVX3lxTE1kaURkNjliV3VMeXFTNzU5MWdsWG44akdHVlFSaE02VjBCbTVCcVBXTmh2Rmc5bkFsbTZUeGg1Y3hmajNhNGlMRnFoME9DWTV0UjFvOEtGWmJRSTNzRmxTVHB2YUpkb0NsQUVIdtIBckFVX3lxTE4tSERudlQ2bjVfekJvOTBsNnZjQ0c4ZzI5dWtrckFyblFMSEVKemsyUkcxdWN6UVFzS1VzUzVLcmdZREJOZDV3dlZBTmJjZGhTRHN6RFlrY0dicDJXb1hRcjdIYjBGRF9QVEQ0STNZeTQ4Zw?oc=5)
+- [진단｜삼전·하이닉스 반토막…메모리 슈퍼사이클에 금이 갔다 - OBC 뉴스](https://news.google.com/rss/articles/CBMiakFVX3lxTFA3SlN0TFlCN3NLWGtGa3Q1OWswaW1uVlpjbktta1F0ZE0zS3pkWUVKbXNoMjJsbjhNblJXZnBfSEp1blN1N2RlQWZ0U2JzbHMyWUgxNk9aWElzOHNlOHBIczFnTEZSSFhpSVE?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
