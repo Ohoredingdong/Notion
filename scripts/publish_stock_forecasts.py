@@ -1,5 +1,6 @@
 """Publish one verified forecast bundle; preserve immutable evidence and state CAS."""
 import json
+import hashlib,os
 from pathlib import Path
 import subprocess,tempfile,time
 from stock_forecast_model import digest
@@ -28,6 +29,32 @@ def merged_lines(old,new):
         if key not in seen:
             seen[key]=r;result.append(json.dumps(r,ensure_ascii=False,allow_nan=False,separators=(',',':')))
     return '\n'.join(result)+'\n' if result else ''
+
+REJECTION_AUDIT='stock-forecast-rejected-publication-audit.json'
+AUDIT_INPUTS=('stock-forecast-learning.json','stock-direction-forecast.json',
+              'stock-market-context.json','stock-radar-chart-data.json',
+              'stock-opportunity-summary.json','stock-investment-cases-summary.json',
+              'stock-entry-plan-summary.json','stock-forecast-outcomes.jsonl')
+
+def preserve_rejected_audit(root,work,audit):
+    # Research evidence only: never replace the canonical public audit or stage this sidecar.
+    if audit['data_integrity']['check_passed']:
+        raise ValueError('rejection_evidence_requires_failed_gate')
+    evidence={
+        'version':'rejected-publication-audit-1.0',
+        'publication_status':'rejected_not_published',
+        'public_or_human_delivery_proven':False,
+        'run_id':json.loads((work/'stock-forecast-autopilot.json').read_text()).get('run_id'),
+        'run_attempt':os.environ.get('GITHUB_RUN_ATTEMPT'),
+        'merged_base_commit':git(work,'rev-parse','HEAD').stdout.strip(),
+        'input_sha256':{name:hashlib.sha256((work/name).read_bytes()).hexdigest()
+                        for name in AUDIT_INPUTS},
+        'audit':audit,
+    }
+    encoded=json.dumps(evidence,ensure_ascii=False,indent=2,allow_nan=False)+'\n'
+    # Exclusive creation protects prior evidence, including a symlink at the destination.
+    with (root/REJECTION_AUDIT).open('x',encoding='utf-8') as f:
+        f.write(encoded)
 
 def publish(root=Path('.')):
     root=root.resolve();payload={p:(root/p).read_text() for p in FILES}
@@ -69,6 +96,7 @@ def publish(root=Path('.')):
                 # Bot-created pushes do not trigger another push workflow.
                 audit=accuracy_report(work)
                 if not audit['data_integrity']['check_passed']:
+                    preserve_rejected_audit(root,work,audit)
                     raise RuntimeError('forecast_bundle_accuracy_audit_failed: '+ '; '.join(audit['data_integrity']['errors']))
                 (work/AUDIT).write_text(json.dumps(audit,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
                 for name in HTML:
