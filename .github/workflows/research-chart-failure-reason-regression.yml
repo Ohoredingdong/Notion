@@ -1,0 +1,76 @@
+name: Research Chart Failure Reason Regression
+# Follow-up to preregistration 67b1fe73ac584a04ca7d3c2a7684581ff210edff.
+# Engineering hypothesis: retaining allowlisted error reasons changes no forecast,
+# acceptance, or source integrity behavior. One test execution; zero model recipes.
+# Pinned evidence base 63197994335bf87d2ff34001d4bfc3d5f325aac4.
+# No live collection, new market observations, training, publication or deployment.
+on:
+  push:
+    branches: [research/chart-failure-reason-20261209]
+    paths: [.github/workflows/research-chart-failure-reason-regression.yml]
+permissions:
+  contents: read
+jobs:
+  regression:
+    if: github.ref == 'refs/heads/research/chart-failure-reason-20261209'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: scripts
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      AUDIT_CUTOFF: '2026-12-08T22:31:25Z'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact reviewed collector and immutable baseline inputs
+        run: |
+          test "$(git hash-object scripts/build_stock_radar_chart_cache.py)" = cab1e7573fd0124c09e8dd9eaa1b4131199a50a5
+          test "$(git hash-object stock-forecast-ledger.jsonl)" = 772997e626f93f3b61f9d175dafb896cfe714e47
+          test "$(git hash-object stock-forecast-outcomes.jsonl)" = 6639521d9a2adf27f4dfbebc3c417b4fde5460fa
+          test "$(git hash-object stock-forecast-deliveries.jsonl)" = b6e0bd04eae4ed33cb2f8b494caceb5ae82b718e
+          test "$(git hash-object stock-forecast-learning-events.jsonl)" = ba61549030d51bf11cff0acf496f02b7c98c38d6
+          test "$(git hash-object stock-forecast-attempts.jsonl)" = 31e67864d78bd20af82a5f9b307d3a69e2602cc1
+      - name: Install the existing production test dependencies
+        run: pip install 'yfinance==0.2.66' 'exchange-calendars==4.13.1' 'scikit-learn==1.8.0' 'numpy>=2,<3' 'pandas>=2.2,<3' 'scipy>=1.11,<2'
+      - name: Run diagnostic fixture and original regression suites
+        run: |
+          python scripts/test_chart_failure_reason_research.py -v
+          python -m unittest test_stock_forecasts test_stock_forecast_learning test_stock_forecast_learning_display test_stock_forecast_directions test_stock_autopilot test_stock_forecast_paper test_stock_data_pipeline -v
+          python -m unittest discover -s scripts -p 'test_stock_timing_*.py' -v
+          python scripts/audit_stock_forecast_independent.py --self-test
+          python scripts/audit_stock_learning_evidence.py --self-test
+          node scripts/test_stock_forecast_ui.cjs
+          node scripts/stock_autopilot_recovery.cjs
+      - name: Independently recompute unchanged frozen evidence
+        run: |
+          mkdir -p "$RUNNER_TEMP/chart-regression"
+          python scripts/audit_stock_forecast_independent.py --cutoff "$AUDIT_CUTOFF" --output "$RUNNER_TEMP/chart-regression/independent.json"
+          python scripts/audit_stock_forecast_census.py --audit "$RUNNER_TEMP/chart-regression/independent.json" --output "$RUNNER_TEMP/chart-regression/census.json"
+          python scripts/audit_stock_learning_evidence.py --cutoff "$AUDIT_CUTOFF" --output "$RUNNER_TEMP/chart-regression/learning.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'chart-regression'
+          r=json.loads((root/'independent.json').read_text())
+          c=json.loads((root/'census.json').read_text())
+          assert r['scored']==1051 and r['correct']==423 and not r['errors'], r.get('errors')
+          assert c['groups_meeting_minimal_sample_gate']==0 and not c['errors']
+          assert r['directions']['up']['hits']==38 and r['directions']['down']['hits']==44
+          print('UNCHANGED_FROZEN_SCORE',r['scored'],r['correct'],r['directions'])
+          PY
+      - name: Verify tracked files remain unchanged even on failure
+        if: always()
+        run: git diff --exit-code HEAD --
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-chart-regression-frozen-evidence
+          path: ${{ runner.temp }}/chart-regression
+          retention-days: 7
+          if-no-files-found: ignore
