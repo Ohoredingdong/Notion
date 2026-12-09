@@ -1,0 +1,38 @@
+name: Research rejected publication audit provenance
+on:
+  push:
+    branches: [research/forecast-rejection-audit-provenance-20261210]
+    paths: [.github/workflows/research-forecast-rejection-audit-20261210.yml]
+permissions:
+  contents: read
+jobs:
+  isolated:
+    if: github.ref == 'refs/heads/research/forecast-rejection-audit-provenance-20261210'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify original rejection and new evidence sidecar in isolated synthetic worktrees
+        run: |
+          python scripts/test_stock_forecast_rejected_audit.py
+          python -m py_compile scripts/publish_stock_forecasts.py
+          git diff --exit-code 2123e96c23c3983dc7d8f8fc2ed7cac6ee1af261 -- 'stock-forecast*' 'stock-direction-forecast.json' 'stock-radar-accuracy-audit.json' 'docs/stock-*'
+      - name: Install original pinned test dependencies
+        run: pip install 'yfinance==0.2.66' 'exchange-calendars==4.13.1' 'scikit-learn==1.8.0' 'numpy>=2,<3' 'pandas>=2.2,<3' 'scipy>=1.11,<2'
+      - name: Existing model and evidence regression tests only
+        env:
+          PYTHONPATH: scripts
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          python -m unittest test_stock_forecasts test_stock_forecast_learning test_stock_forecast_learning_display test_stock_forecast_directions test_stock_autopilot test_stock_forecast_paper test_stock_data_pipeline
+          python scripts/audit_stock_forecast_independent.py --self-test
+          node scripts/test_stock_forecast_ui.cjs
+          node scripts/stock_autopilot_recovery.cjs
+          git diff --exit-code
