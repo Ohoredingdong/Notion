@@ -1,0 +1,97 @@
+name: Research direct accuracy audit evidence 48411503289
+on:
+  push:
+    branches: [research/direct-accuracy-audit-evidence-48411503289]
+    paths: [.github/workflows/research-direct-accuracy-audit-evidence.yml]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    if: github.ref == 'refs/heads/research/direct-accuracy-audit-evidence-48411503289'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reproduce actual original failure and verify separate new evidence
+        run: |
+          mkdir -p /tmp/direct-audit-proof
+          python - <<'PY'
+          import hashlib,json,subprocess,os
+          from pathlib import Path
+          from research_direct_accuracy_audit_evidence import capture, INPUTS
+          root=Path.cwd()
+          out=Path('/tmp/direct-audit-proof')
+          paths=['stock-radar-accuracy-audit.json','stock-display-number-audit.json',*INPUTS,'stock-forecast-ledger.jsonl','stock-forecast-deliveries.jsonl','stock-forecast-learning-events.jsonl']
+          before={p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in paths}
+          original=subprocess.run(['python','scripts/audit_stock_radar_accuracy.py'],capture_output=True,text=True)
+          assert original.returncode!=0 and 'Invalid stored daily price series' in original.stderr,original.stderr
+          assert json.loads((root/paths[0]).read_text())['data_integrity']['check_passed'] is True
+          assert capture(root,out/'fresh-rejection.json',os.environ['GITHUB_RUN_ID'])==1
+          result=json.loads((out/'fresh-rejection.json').read_text())
+          assert result['status']=='computed_rejection' and not result['report']['data_integrity']['check_passed']
+          assert result['source_sha256']=={p:before[p] for p in INPUTS}
+          assert result['report']['evaluation']['samples']==1051 and result['report']['evaluation']['correct']==423
+          assert capture(root,out/'synthetic-pass.json','synthetic-control',lambda _: {'data_integrity':{'check_passed':True}})==0
+          def broken(_): raise ValueError('synthetic control')
+          assert capture(root,out/'synthetic-exception.json','synthetic-control',broken)==1
+          assert json.loads((out/'synthetic-exception.json').read_text())['report'] is None
+          try: capture(root,out/'fresh-rejection.json','synthetic-overwrite')
+          except FileExistsError: pass
+          else: raise AssertionError('existing output accepted')
+          try: capture(root,root/'stock-radar-accuracy-audit.json','synthetic-alias')
+          except ValueError: pass
+          else: raise AssertionError('canonical output accepted')
+          after={p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in paths}
+          assert before==after
+          (out/'preservation.json').write_text(json.dumps(before,indent=2))
+          print('ORIGINAL_CLI_REJECTED_WITH_OLD_SUCCESS_PRESERVED')
+          print('NEW_REPORT',json.dumps({'status':result['status'],'chart_integrity':result['report']['chart_integrity'],'errors':result['report']['data_integrity']['errors'],'source':result['report']['source']},ensure_ascii=False))
+          print('SYNTHETIC_PASS_EXCEPTION_OVERWRITE_CANONICAL_CONTROLS_PASSED')
+          PY
+          node <<'JS'
+          const fs=require('fs'), crypto=require('crypto'), assert=require('assert');
+          const e=JSON.parse(fs.readFileSync('/tmp/direct-audit-proof/fresh-rejection.json'));
+          const chart=JSON.parse(fs.readFileSync('stock-radar-chart-data.json'));
+          const issues=[];let ok=0;
+          for(const [symbol,s] of Object.entries(chart.series)){
+            if(s.status==='ok')ok++;
+            const bars=s.bars||[];
+            if(!bars.length){issues.push({symbol,issue:'missing bars'});continue}
+            let prev=null;
+            for(const b of bars){
+              if(!b||typeof b.date!=='string'){issues.push({symbol,issue:'invalid daily bar'});break}
+              if(typeof b.close!=='number'||!Number.isFinite(b.close)||b.close<=0){issues.push({symbol,issue:'nonpositive or missing close'});break}
+              if(prev!==null&&b.date<=prev){issues.push({symbol,issue:'duplicate or unordered date'});break}
+              if(typeof b.volume==='number'&&Number.isFinite(b.volume)&&b.volume<0){issues.push({symbol,issue:'negative volume'});break}
+              prev=b.date;
+            }
+            if(s.price_session!==bars.at(-1).date)issues.push({symbol,issue:'price session and daily bar endpoint differ'});
+          }
+          assert.deepStrictEqual(issues,e.report.chart_integrity.invalid_series);
+          assert.strictEqual(ok,e.report.chart_integrity.provider_status_ok);
+          for(const [name,digest] of Object.entries(e.source_sha256))assert.strictEqual(crypto.createHash('sha256').update(fs.readFileSync(name)).digest('hex'),digest);
+          console.log('INDEPENDENT_JS_MATCH',JSON.stringify({issues,ok,checked:Object.keys(chart.series).length,inputs:Object.keys(e.source_sha256).length}));
+          JS
+          git diff --exit-code
+      - name: Original regression and independent contract checks
+        run: |
+          pip install 'yfinance==0.2.66' 'exchange-calendars==4.13.1' 'scikit-learn==1.8.0' 'numpy>=2,<3' 'pandas>=2.2,<3' 'scipy>=1.11,<2'
+          python -m unittest test_stock_forecasts test_stock_forecast_learning test_stock_forecast_learning_display test_stock_forecast_directions test_stock_autopilot test_stock_forecast_paper test_stock_data_pipeline -v
+          python -m unittest scripts.test_stock_audit_publication scripts.test_stock_display_number_audit -v
+          python scripts/audit_stock_forecast_independent.py --self-test
+          node scripts/test_stock_forecast_ui.cjs
+          node scripts/stock_autopilot_recovery.cjs
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-direct-audit-evidence-only
+          path: /tmp/direct-audit-proof
+          retention-days: 30
