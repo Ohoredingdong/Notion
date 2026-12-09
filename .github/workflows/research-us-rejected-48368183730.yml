@@ -1,0 +1,159 @@
+name: Research rejected US target maturity 48368183730
+# Fixed before requesting prices: all twelve staged US intraday targets only.
+# One invocation of the existing history reader per symbol, no model fitting,
+# no alternate provider selection, no production publication, no new learning.
+# Exact six completed regular-session 5m candles; same-provider arithmetic only.
+on:
+  push:
+    branches: [research/us-rejected-48368183730-matured]
+    paths: [.github/workflows/research-kr-rejected-48368183730.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'yfinance==0.2.66' 'exchange-calendars==4.13.1' 'scikit-learn==1.8.0' 'numpy>=2,<3' 'pandas>=2.2,<3' 'scipy>=1.11,<2'
+      - name: Acquire exact rejected archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/16317265067/zip > /tmp/rejected.zip
+          echo '59eccdb5c2b573a7305d70209d7b415e130053d5065486efa06cf190fe3031ec  /tmp/rejected.zip' | sha256sum -c -
+      - name: Fixed-cohort research-only outcome audit
+        env:
+          PYTHONPATH: scripts
+        run: |
+          mkdir -p /tmp/us-audit
+          python - <<'PY'
+          import json, zipfile, math, hashlib
+          from datetime import datetime, timezone, timedelta
+          from decimal import Decimal
+          from pathlib import Path
+          from collections import Counter
+          from stock_forecast_sources import history
+          from stock_forecast_model import normalise_history, score_prediction
+          from run_stock_forecasts import complete_target
+          UTC=timezone.utc
+          stamp=lambda t: datetime.fromisoformat(str(t).replace('Z','+00:00')).astimezone(UTC)
+          start=stamp('2026-12-09T18:25:00Z')
+          end=stamp('2026-12-09T19:00:00Z')
+          assert datetime.now(UTC)>end+timedelta(seconds=5)
+          with zipfile.ZipFile('/tmp/rejected.zip') as z:
+              assert z.testzip() is None
+              matches=[n for n in z.namelist() if n.split('/')[-1]=='stock-forecast-ledger.jsonl']
+              assert len(matches)==1
+              original=z.read(matches[0])
+          assert len(original.splitlines())==1238
+          prefix=b''.join(original.splitlines(keepends=True)[:1226])
+          assert hashlib.sha1(b'blob '+str(len(prefix)).encode()+b'\0'+prefix).hexdigest()=='772997e626f93f3b61f9d175dafb896cfe714e47'
+          rows=[json.loads(s) for s in original.splitlines()[1226:]]
+          rows=[r for r in rows if r['market']=='US' and r['mode']=='intraday']
+          universe={'^GSPC','^IXIC','AAPL','MSFT','NVDA','ON','FN','DOCS','EXLS','AMZN','TSLA','META'}
+          assert len(rows)==12 and {r['symbol'] for r in rows}==universe
+          assert len({r['id'] for r in rows})==12
+          for r in rows:
+              assert stamp(r['target']['start'])==start+(timedelta(minutes=0) if r['symbol'].startswith('^') else timedelta(minutes=5))
+              assert stamp(r['target']['end'])==stamp(r['target']['start'])+timedelta(minutes=30)
+              assert stamp(r['observed_until'])<=stamp(r['received_at'])<=stamp(r['issued_at'])<start
+              p=r['probabilities']
+              assert set(p)=={'up','down','flat'} and abs(sum(p.values())-1)<1e-8 and min(p.values())>=0
+              assert p[r['direction']]==max(p.values())
+          result=[]
+          expected=[start+timedelta(minutes=5*i) for i in range(6)]
+          for r in sorted(rows,key=lambda r:r['symbol']):
+              start=stamp(r['target']['start'])
+              expected=[start+timedelta(minutes=5*i) for i in range(6)]
+              out={'id':r['id'],'symbol':r['symbol'],'predicted':r['direction'],'probabilities':r['probabilities'],'band_pct':r['neutral_band_pct'],'target':r['target'],'issued_at':r['issued_at'],'public_before_target_verified':False,'human_receipt':False}
+              out['vectors']={'active':r['probabilities'],'frequency':r['frozen_baseline_probabilities'],'adaptive':r['online_learning']['challenger_probabilities'],**{k:v['probabilities'] for k,v in r['directional_specialists']['candidates'].items()}}
+              assert set(out['vectors'])=={'active','frequency','adaptive','movement_then_direction','balanced_linear','balanced_nonlinear'}
+              for p in out['vectors'].values():
+                  assert set(p)=={'up','down','flat'} and abs(sum(p.values())-1)<1e-8 and min(p.values())>=0
+              out['request_at']=datetime.now(UTC).isoformat()
+              try:
+                  raw=history(r['symbol'],'intraday')
+                  received=datetime.now(UTC)
+                  out['received_at']=received.isoformat()
+                  # Independent raw-index check, no use of model normalization for oracle.
+                  seen={}
+                  for idx,row in raw.iterrows():
+                      t=stamp(idx.isoformat())
+                      if t not in expected: continue
+                      assert t not in seen
+                      v={k:float(row[k]) for k in ('Open','High','Low','Close')}
+                      if all(math.isfinite(q) and q>0 for q in v.values()) and v['High']>=max(v['Open'],v['Close']) and v['Low']<=min(v['Open'],v['Close']):
+                          seen[t]=v
+                  out['raw_bars']=[{'start':t.isoformat(),**seen[t]} for t in expected if t in seen]
+                  bars=normalise_history(raw,'US','intraday',received)
+                  complete=complete_target(r,bars)
+                  assert complete==(set(seen)==set(expected))
+                  if not complete:
+                      out['status']='missing_complete_target'
+                  else:
+                      o=Decimal(str(seen[start]['Open']))
+                      c=Decimal(str(seen[expected[-1]]['Close']))
+                      pct=(c/o-1)*100
+                      band=Decimal(str(r['neutral_band_pct']))
+                      actual='up' if pct>band else 'down' if pct<-band else 'flat'
+                      q=score_prediction(r,bars,received)
+                      assert q['actual']==actual and abs(q['return_pct']-float(pct))<1e-9
+                      assert q['target_open']==float(o) and q['target_close']==float(c)
+                      out.update(status='research_observed',actual=actual,correct=r['direction']==actual,return_pct=float(pct),target_open=float(o),target_close=float(c),brier=sum((r['probabilities'][k]-(k==actual))**2 for k in ('up','down','flat')))
+              except Exception as exc:
+                  out.update(status='unverified',error_type=type(exc).__name__)
+              result.append(out)
+          scored=[v for v in result if v['status']=='research_observed']
+          report={'source':'same unofficial Yahoo source, not exchange or execution proof','source_archive':16317265067,'requested':12,'scored':len(scored),'correct':sum(v['correct'] for v in scored),'missing':12-len(scored),'directions':{},'rows':result,'no_learning':True,'no_publication':True}
+          for k in ('up','down','flat'):
+              actual=sum(v['actual']==k for v in scored)
+              calls=sum(v['predicted']==k for v in scored)
+              hits=sum(v['actual']==k and v['predicted']==k for v in scored)
+              report['directions'][k]={'actual':actual,'scored_calls':calls,'all_frozen_calls':sum(v['predicted']==k for v in result),'hits':hits,'missed':actual-hits,'false':calls-hits,'recall':hits/actual if actual else None,'precision':hits/calls if calls else None}
+          report['eligible_groups']=40
+          report['no_call']=28
+          report['public_verified_new']=0
+          report['paired']={}
+          for name in ('active','frequency','adaptive','movement_then_direction','balanced_linear','balanced_nonlinear'):
+              cm={k:{j:0 for j in ('down','flat','up')} for k in ('down','flat','up')}
+              brier=logloss=0
+              for v in scored:
+                  p=v['vectors'][name]
+                  call=max(('down','flat','up'),key=lambda k:p[k])
+                  cm[v['actual']][call]+=1
+                  brier+=sum((p[k]-(k==v['actual']))**2 for k in p)
+                  logloss-=math.log(max(p[v['actual']],1e-15))
+              report['paired'][name]={'cm':cm,'correct':sum(cm[k][k] for k in cm),'brier':brier/len(scored) if scored else None,'logloss':logloss/len(scored) if scored else None,'directions':{k:{'actual':sum(cm[k].values()),'calls':sum(cm[j][k] for j in cm),'hits':cm[k][k],'missed':sum(cm[k].values())-cm[k][k],'false':sum(cm[j][k] for j in cm)-cm[k][k],'recall':cm[k][k]/sum(cm[k].values()) if sum(cm[k].values()) else None,'precision':cm[k][k]/sum(cm[j][k] for j in cm) if sum(cm[j][k] for j in cm) else None} for k in cm}}
+          Path('/tmp/us-audit/report.json').write_text(json.dumps(report,indent=2,allow_nan=False))
+          print(json.dumps(report,allow_nan=False))
+          PY
+          node - <<'JS'
+          const fs=require('fs'),assert=require('assert/strict');
+          const report=JSON.parse(fs.readFileSync('/tmp/us-audit/report.json','utf8'));
+          const keys=['down','flat','up'],rows=report.rows.filter(r=>r.status==='research_observed');
+          for(const [name,m] of Object.entries(report.paired)){
+            const cm=Object.fromEntries(keys.map(k=>[k,Object.fromEntries(keys.map(j=>[j,0]))]));let b=0,l=0;
+            for(const r of rows){
+              assert.equal(r.raw_bars.length,6);
+              const pct=100*(r.raw_bars[5].Close/r.raw_bars[0].Open-1);
+              const a=pct>r.band_pct?'up':pct< -r.band_pct?'down':'flat';
+              assert.equal(a,r.actual); const p=r.vectors[name],c=keys.reduce((x,y)=>p[y]>p[x]?y:x);
+              cm[a][c]++;b+=keys.reduce((s,k)=>s+(p[k]-Number(k===a))**2,0);l-=Math.log(Math.max(p[a],1e-15));
+            }
+            assert.deepEqual(cm,m.cm);
+            if(rows.length){assert(Math.abs(b/rows.length-m.brier)<1e-12);assert(Math.abs(l/rows.length-m.logloss)<1e-12);}
+          }
+          console.log('Independent JS paired recomputation passed for '+rows.length+' rows');
+          JS
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rejected-us-48368183730-maturity-audit
+          path: /tmp/us-audit/report.json
+          retention-days: 30
