@@ -1,0 +1,44 @@
+name: Research preserve exact recent daily proof
+on:
+  push:
+    branches: [research/preserve-recent-daily-proof-20261209]
+    paths: [.github/workflows/research-preserve-recent-daily-proof.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  preserve:
+    if: github.repository == 'Ohoredingdong/Notion' && github.ref == 'refs/heads/research/preserve-recent-daily-proof-20261209'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preserve original archive before expiry, verify exact digest and append only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dest=docs/experiments/evidence/recent-daily-model-20261110-artifact-13750188846.zip
+          test ! -e "$dest"
+          mkdir -p "$(dirname "$dest")"
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/13750188846/zip > /tmp/original.zip
+          echo 'f8f4592b3437a368377418d926797b519cc6bf943c238dd2ffdf6e13ff176077  /tmp/original.zip' | sha256sum -c -
+          python - <<'PY'
+          import zipfile,json,re
+          with zipfile.ZipFile('/tmp/original.zip') as z:
+              assert len(z.namelist())==32 and z.testzip() is None
+              groups=[json.loads(z.read(n)) for n in z.namelist() if n.startswith('experiment/') and n.endswith('.json') and n not in ('experiment/report.json','experiment/independent-check.json')]
+              assert len(groups)==20 and sum(len(g['diagnostic_rows']) for g in groups)==2520
+              assert all(g['fresh_shadow']['status']=='shadow_prediction' for g in groups)
+              for n in z.namelist():
+                  s=z.read(n).decode('utf-8')
+                  assert not re.search(r'github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}',s)
+              print('ARCHIVE_INTEGRITY_OK 32 members; 2520 used diagnostic targets; 20 previously scored shadows')
+          PY
+          cp /tmp/original.zip "$dest"
+          git add -- "$dest"
+          test "$(git diff --cached --name-only)" = "$dest"
+          git -c user.name='research-evidence[bot]' -c user.email='research-evidence[bot]@users.noreply.github.com' commit -m 'Preserve exact expiring original research evidence; no model change'
+          git push origin HEAD:refs/heads/research/preserve-recent-daily-proof-20261209
+          git rev-parse HEAD
+          sha256sum "$dest"
