@@ -1,0 +1,92 @@
+name: Research Chart Source Single Probe
+# Preregistered: one diagnostic attempt, fixed 471800.KQ / KR / KRW / 2026-12-08.
+# Hypothesis: insufficient distinct completed dates vs an identity/fetch error.
+# Use the existing bounded fetch (max two windows), no fallback, no model or
+# operation changes. No new model trial; preserve the prior consumed samples.
+# Stop after one invocation; only safe metadata and completed-date counts.
+on:
+  push:
+    branches: [research/chart-failure-reason-20261209]
+    paths: [.github/workflows/research-chart-source-single-probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'yfinance==0.2.66' 'exchange-calendars==4.13.1' 'pandas>=2.2,<3'
+      - name: One bounded real provider probe with independent completed-date census
+        env:
+          PYTHONPATH: scripts
+        run: |
+          mkdir -p /tmp/chart-single-probe
+          python - <<'PY'
+          import json, math, tempfile, hashlib, subprocess
+          from datetime import datetime, timezone
+          from pathlib import Path
+          import yfinance as yf
+          from stock_price_evidence import fetch_daily_history
+          from stock_exchange_calendar import get_calendar
+          from market_data_utils import session_date
+          cutoff='2026-12-08'
+          cal=get_calendar('XKRX',start='2025-01-01',end='2027-12-31')
+          yf.set_tz_cache_location(tempfile.mkdtemp())
+          t=yf.Ticker('471800.KQ')
+          result={'symbol':'471800.KQ','cutoff':cutoff,'started_at':datetime.now(timezone.utc).isoformat(),'requests':[],'new_model_trials':0,'official_exchange_data':False,'production_write':False}
+          known={'insufficient_dated_closes','unsupported_bounded_history_period','provider_history_symbol_mismatch','provider_history_instrument_mismatch','provider_history_currency_mismatch','provider_history_timezone_mismatch','provider_history_exchange_mismatch'}
+          def err(e):
+              return {'type':type(e).__name__,'reason':e.args[0] if type(e) is ValueError and len(e.args)==1 and type(e.args[0]) is str and e.args[0] in known else None}
+          def census(f):
+              dates=set(); invalid=0; non_session=0; beyond=0
+              for stamp,row in f.iterrows():
+                  day=stamp.date().isoformat()
+                  if day>cutoff: beyond+=1; continue
+                  if not cal.is_session(day): non_session+=1; continue
+                  try: close=float(row.get('Close'))
+                  except (ValueError,TypeError): invalid+=1; continue
+                  if not math.isfinite(close) or close<=0: invalid+=1;continue
+                  dates.add(day)
+              return {'rows':len(f),'completed_unique_dates':len(dates),'earliest':min(dates) if dates else None,'latest':max(dates) if dates else None,'expected_present':cutoff in dates,'prior_session_present':session_date(cal.previous_session(cutoff)) in dates,'invalid_close_rows':invalid,'non_session_rows':non_session,'beyond_cutoff_rows':beyond}
+          class Probe:
+              @property
+              def _price_history(self): return t._price_history
+              def history(self,**kwargs):
+                  rec={'window':{k:kwargs[k] for k in ('period','start','end') if k in kwargs}}
+                  result['requests'].append(rec)
+                  try:
+                      frame=t.history(**kwargs)
+                      m=dict(getattr(getattr(t,'_price_history',None),'_history_metadata',None) or {})
+                      # Only expected public identity fields; redact unexpected strings.
+                      allowed={'symbol':{'471800.KQ'},'exchangeName':{'KOE','KOSDAQ'},'exchangeTimezoneName':{'Asia/Seoul'},'currency':{'KRW'},'instrumentType':{'EQUITY'}}
+                      rec['identity']={k:'missing' if m.get(k) is None else 'matches' if m.get(k) in v else 'mismatch' for k,v in allowed.items()}
+                      rec['census']=census(frame)
+                      return frame
+                  except Exception as e: rec['error']=err(e);raise
+          try:
+              frame,source=fetch_daily_history(Probe(),'471800.KQ','KR',cutoff,currency='KRW',period='6mo',calendar=cal)
+              c=census(frame)
+              result['selected_attempt']=source['selected_attempt']
+              result['selected_census']=c
+              result['independent_latest_matches']=c['latest']==source['latest_completed_session']
+              result['collector_equivalent_status']='unavailable_insufficient_dates' if c['completed_unique_dates']<2 else 'ok' if c['expected_present'] else 'stale'
+          except Exception as e: result['failure']=err(e)
+          result['finished_at']=datetime.now(timezone.utc).isoformat()
+          assert len(result['requests'])<=2
+          result['tracked_changes']=subprocess.check_output(['git','diff','--name-only'],text=True).splitlines()
+          assert not result['tracked_changes']
+          Path('/tmp/chart-single-probe/report.json').write_text(json.dumps(result,indent=2))
+          print('SINGLE_PROBE_RESULT',json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chart-source-single-probe
+          path: /tmp/chart-single-probe
+          retention-days: 30
