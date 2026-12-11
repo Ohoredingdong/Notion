@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-11T03:02:18.716113+09:00
+- 계산일: 2026-12-12T04:25:15.151595+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,10 +34,10 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [美 연준 12월 금리 인상 전망 우세…국내 증시·한은 통화정책 영향은 - 한양경제](https://news.google.com/rss/articles/CBMickFVX3lxTFAxVGxlZFB3eWZZNmRhUG55eFp2MFdMcHhoMDBXaUhfUGJLZ1BMTk41dFRLMTg3XzloQzNNTHlEM3BnSWVjbDVMUTJzamxqUmY4UVFIS3hSYVpidWRiSlk0a1hwb09yT3JWYzNkanNVYUtCdw?oc=5)
-- [증시 운명 가를 12월 FOMC - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE4tcWpNZXRQcUpEbzB6Nk03OVd4RG9jWnU5Nk51c1oyZmE5XzRzVk4waFJKYXNUTFNmdElHeXVrOGxWLVdQOTYwdkhNdUpyMXI4UGRBYmtnNXp2dw?oc=5)
-- [브로드컴, 4분기 AI 반도체 매출 245% 급증 - 조선일보](https://news.google.com/rss/articles/CBMigwFBVV95cUxOcXVvTkVDa0M0M3lMN19KaUxJbURSWGxLOVl5UXFHd21yWkNHS1pkd3VuUlJhV1J2UGZnUXFfa0NNTUJkcE4zZEIxTUt4S1NnYXYyNEpKd0hDT2NYQXU4bkd1UDJSOHlkR2t6ZUotNElWeE1aTHlRSmFzM0hEeS13VzltZw?oc=5)
-- [(2026 IT결산③) 젠슨황 ‘역대급 불륜’ 후폭풍···삼성전자·SK하이닉스도 ‘촉각’ - 시사저널e](https://news.google.com/rss/articles/CBMickFVX3lxTE0zSmZ4eXJZQTFuWWFSZXdjc0kzTnktYmY5YmtvWGl3S2hILTl0cTRJeUhXZ0YwUmJOUjRvaDZXRFk0MlN5NU1iUmFPRG95a0xBSTVfRTFHMWFZSG1JaUZXazBIVzhSV09DSXBWb25ZUk5QZ9IBdkFVX3lxTE00QkpHVk9IbEtxTHJPMFIyeDllNmVseWg5TW8tZ2JraVB6QTU4cHNxWW9QOVVtOUxHMjBXVEVyVFRhRVk1VndaM0lkczVIdHRXNmFQMnlpMHpQcmxKNzBSN0JFWUdlcFBOTmtHVERfTzVFWmRIdlE?oc=5)
+- [(포커스) 미국 금리 또 인상…한국, 금리·환율·증시 삼중 부담 - 대한데일리](https://news.google.com/rss/articles/CBMia0FVX3lxTE9aa0l4akhfT21oc0MwRXFieEppUkRlYXRNS3RPQ3p1cE01ekRlTm9RWVpBWXdtazVCa3VRVUNvQ1dMc3U2OWl6QXZSLWZGWElFX3hIODYyUktQYjViLUxTS2FZcF94VFBHQ2VR?oc=5)
+- [(경제 포커스) 달러 강세 21개월 만에 최고… 고금리·고성장에 美 투자 급증 - Chosunbiz](https://news.google.com/rss/articles/CBMihgFBVV95cUxOTjV4ZHVKWW1uVmpTWEh4bXhoUmN0aFhEbUxXcXd0aGFWcVYwTF9zTm9kWks0ckFBUGlUZi1wMFRMWVVKX0c1ekxsLUhYWU9lZDlXckliQ0k5N3NDVl9NN3FuX202Mm5ScjBkOGR5d0pYelV4WXpyd043OXlIeFdRYWtjTEFsQdIBmgFBVV95cUxQMy1LYlpCYVhxTVFUbTJVbGtqX0k2VFBCbXdTa3Jhb19keWh5NGxBMURJZVdHWERxOHg1eG0zQ3JYTUFqbFRmUDY5Z19KVTlicGNBRExoYnJtODRrVmcwTklHMTBrRWwtNWlSNjlWTUk1OS0xQjFqU21hY19mblVxNjVtWGd4YWc5ZWFFRVhhX2prMUItWmt3SnVB?oc=5)
+- [(삼성 메모리 조직 해부) SK는 개발통, 삼성은 영업통…미주 수장 '엇갈린 선택' : 네이버 블로그 - Naver Blog](https://news.google.com/rss/articles/CBMijwFBVV95cUxQUVhJM0VXajBSMGZFY2hIRHZnci1Zc0dyM1pzOFBfRkFyTTVKX2w0U1BhSVNyS0Z6UjRpYVBGQmc0WUJYd2RYWUN3X2drR1NVbnZuTGxWXzRjcW1xbVc0dnEtOENaekswU2ZIU0xvaWRLN2o3RXUzT0JodFByeFdzVjNhR3hkYlowSkpoT09ZYw?oc=5)
+- [엔비디아 AI칩 판매 대신 임대…공급망 대격변 - 엠에스투데이](https://news.google.com/rss/articles/CBMibEFVX3lxTFBPck9fMlRSalRTTm04bF9seHZjb18yOVlBMkhvTjk0MkY4MDdLR2N3N1lGelU2aFQzQkdNLUd4M2tWdmN1Y2pWdXZTc3B3dU1heGtSbmgwSEVSMVgwcjMtdFl3c1dDSTNzTFRLLdIBcEFVX3lxTE5zVFU1cVJ6RHNhRzdlb0FBNTlHYXkyRzlieDRmNU1DSzBiUko0MElmZDdsYmVlbGNGV0FYMW1IRkk4aW54c3MtLTVJeTNTWVZSMjNVLU11RTdaWEllNmdNVk5OczBDY1VZbWE1cDh3VEc?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
