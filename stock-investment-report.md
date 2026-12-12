@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-12T04:25:15.151595+09:00
+- 계산일: 2026-12-13T03:02:08.779548+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,8 +34,8 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [(포커스) 미국 금리 또 인상…한국, 금리·환율·증시 삼중 부담 - 대한데일리](https://news.google.com/rss/articles/CBMia0FVX3lxTE9aa0l4akhfT21oc0MwRXFieEppUkRlYXRNS3RPQ3p1cE01ekRlTm9RWVpBWXdtazVCa3VRVUNvQ1dMc3U2OWl6QXZSLWZGWElFX3hIODYyUktQYjViLUxTS2FZcF94VFBHQ2VR?oc=5)
-- [(경제 포커스) 달러 강세 21개월 만에 최고… 고금리·고성장에 美 투자 급증 - Chosunbiz](https://news.google.com/rss/articles/CBMihgFBVV95cUxOTjV4ZHVKWW1uVmpTWEh4bXhoUmN0aFhEbUxXcXd0aGFWcVYwTF9zTm9kWks0ckFBUGlUZi1wMFRMWVVKX0c1ekxsLUhYWU9lZDlXckliQ0k5N3NDVl9NN3FuX202Mm5ScjBkOGR5d0pYelV4WXpyd043OXlIeFdRYWtjTEFsQdIBmgFBVV95cUxQMy1LYlpCYVhxTVFUbTJVbGtqX0k2VFBCbXdTa3Jhb19keWh5NGxBMURJZVdHWERxOHg1eG0zQ3JYTUFqbFRmUDY5Z19KVTlicGNBRExoYnJtODRrVmcwTklHMTBrRWwtNWlSNjlWTUk1OS0xQjFqU21hY19mblVxNjVtWGd4YWc5ZWFFRVhhX2prMUItWmt3SnVB?oc=5)
+- [(12월 둘째 주 세계경제동향 브리핑) 코스피 5,000선 위협…美 증시 동반 하락·국제유가 7%대 급락 - 기호일보](https://news.google.com/rss/articles/CBMib0FVX3lxTFBYY3NFMDVyWUpEckVUX056dDBYSG9kTHNZNTRxa1Z3bUEzRDA0ZU4xdE9zamVGM2ZTaXpxaEpva1IybW1CZW41NmM5Y2JhY2M5Ty1ESUExQzVQakdlYTh0bDZZTThESkIwbXpkeHBNNA?oc=5)
+- [미국 증시 ‘2018년 데자뷔’ 논쟁…AI가 떠받친 경제성장과 통화긴축의 새로운 위험 - 시사프리즘](https://news.google.com/rss/articles/CBMiaEFVX3lxTE1hRjd6WG1HWHhPbUFXZHd4ZFNxZ0VZNjBOWXA5Q0lqRFhSTzVLakk1LThlUXNHX0NqMjhLZGJFUk13VXNRSEF0WVNHd0ppaEVRdDA1ZHRCNFQ5U0dZSUR3VlI1N25HTTM1?oc=5)
 - [(삼성 메모리 조직 해부) SK는 개발통, 삼성은 영업통…미주 수장 '엇갈린 선택' : 네이버 블로그 - Naver Blog](https://news.google.com/rss/articles/CBMijwFBVV95cUxQUVhJM0VXajBSMGZFY2hIRHZnci1Zc0dyM1pzOFBfRkFyTTVKX2w0U1BhSVNyS0Z6UjRpYVBGQmc0WUJYd2RYWUN3X2drR1NVbnZuTGxWXzRjcW1xbVc0dnEtOENaekswU2ZIU0xvaWRLN2o3RXUzT0JodFByeFdzVjNhR3hkYlowSkpoT09ZYw?oc=5)
 - [엔비디아 AI칩 판매 대신 임대…공급망 대격변 - 엠에스투데이](https://news.google.com/rss/articles/CBMibEFVX3lxTFBPck9fMlRSalRTTm04bF9seHZjb18yOVlBMkhvTjk0MkY4MDdLR2N3N1lGelU2aFQzQkdNLUd4M2tWdmN1Y2pWdXZTc3B3dU1heGtSbmgwSEVSMVgwcjMtdFl3c1dDSTNzTFRLLdIBcEFVX3lxTE5zVFU1cVJ6RHNhRzdlb0FBNTlHYXkyRzlieDRmNU1DSzBiUko0MElmZDdsYmVlbGNGV0FYMW1IRkk4aW54c3MtLTVJeTNTWVZSMjNVLU11RTdaWEllNmdNVk5OczBDY1VZbWE1cDh3VEc?oc=5)
 
