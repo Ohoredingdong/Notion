@@ -1,0 +1,94 @@
+name: Research chart-window diagnosis 20261212
+on:
+  push:
+    branches: [research/chart-window-diagnosis-20261212]
+    paths: [.github/workflows/research-chart-window-diagnosis-20261212.yml]
+permissions:
+  contents: read
+concurrency:
+  group: research-chart-window-diagnosis-20261212
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c7a1e00a7ef723c016a94a0e7f41309a4702bb92
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'yfinance==0.2.66' 'exchange-calendars==4.13.1' 'numpy>=2,<3' 'pandas>=2.2,<3'
+      - name: Observe two fixed source windows only, preserve every outcome
+        env:
+          PYTHONPATH: scripts
+        run: |
+          mkdir -p /tmp/window-diagnosis
+          python - <<'PY'
+          import json,math,tempfile,datetime as dt
+          from pathlib import Path
+          import yfinance as yf
+          from stock_price_evidence import fetch_daily_history
+          from stock_exchange_calendar import get_calendar
+          yf.set_tz_cache_location(tempfile.mkdtemp())
+          cal=get_calendar('XKRX',start='2025-01-01',end='2027-12-31')
+          cutoff='2026-12-11'
+          allowed={'provider_history_symbol_mismatch','provider_history_instrument_mismatch','provider_history_currency_mismatch','provider_history_timezone_mismatch','provider_history_exchange_mismatch','unsupported_bounded_history_period'}
+          report={'symbol':'471800.KQ','cutoff':cutoff,'windows':{},'prior_provider_close':18850,'research_only':True}
+          for window in ('6mo','1y'):
+              row={'started_at':dt.datetime.now(dt.timezone.utc).isoformat()}
+              try:
+                  frame,proof=fetch_daily_history(yf.Ticker('471800.KQ'),'471800.KQ','KR',cutoff,currency='KRW',period=window,calendar=cal)
+                  rows=[]
+                  for stamp,bar in frame.iterrows():
+                      day=stamp.date().isoformat()
+                      if day>cutoff or not cal.is_session(day):continue
+                      vals={}
+                      for k in ('Open','High','Low','Close','Volume'):
+                          try:
+                              x=float(bar[k]); vals[k]=x if math.isfinite(x) else None
+                          except (ValueError,TypeError,KeyError):
+                              vals[k]=None
+                      rows.append({'date':day,**vals})
+                  row.update(status='received',proof={k:proof[k] for k in ('provider_symbol','market','currency','source_identity_verified','source_metadata','expected_session','latest_completed_session','collection_attempts','selected_attempt')},rows=rows)
+              except Exception as exc:
+                  row.update(status='failed',exception=type(exc).__name__,reason=str(exc) if str(exc) in allowed else 'unclassified_provider_or_processing_exception')
+              row['finished_at']=dt.datetime.now(dt.timezone.utc).isoformat()
+              report['windows'][window]=row
+          Path('/tmp/window-diagnosis/probe.json').write_text(json.dumps(report,allow_nan=False,indent=2))
+          print('WINDOW_PROBE',json.dumps({k:{x:y for x,y in v.items() if x!='rows'} for k,v in report['windows'].items()}))
+          PY
+      - name: Independently recompute eligible bars from the two recorded frames
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          p=Path('/tmp/window-diagnosis')
+          a=json.loads((p/'probe.json').read_text())
+          results={}; maps={}
+          for window,row in a['windows'].items():
+              bars=row.get('rows',[])
+              keep=[b for b in bars if '2026-06-11'<=b['date']<=a['cutoff']]
+              invalid=[b['date'] for b in keep if any(b[k] is None for k in ('Open','High','Low','Close','Volume')) or min(b[k] for k in ('Open','High','Low','Close'))<=0 or b['High']<max(b['Open'],b['Close'],b['Low']) or b['Low']>min(b['Open'],b['Close'],b['High']) or b['Volume']<0]
+              dates=[b['date'] for b in keep]
+              endpoint=keep[-1] if keep else None
+              identity=row.get('proof',{}).get('source_metadata',{})
+              valid_identity=identity.get('symbol')=='471800.KQ' and identity.get('instrumentType')=='EQUITY' and identity.get('currency')=='KRW' and identity.get('exchangeTimezoneName')=='Asia/Seoul' and identity.get('exchangeName') in ('KOE','KOSDAQ')
+              eligible=bool(valid_identity and endpoint and endpoint['date']==a['cutoff'] and len(keep)>=2 and not invalid and dates==sorted(set(dates)))
+              results[window]={'eligible':eligible,'rows':len(keep),'invalid_dates':invalid,'endpoint':endpoint,'matches_prior_provider_close':bool(endpoint and endpoint['Close']==a['prior_provider_close'])}
+              maps[window]={b['date']:b for b in keep}
+          overlap=set(maps['6mo'])&set(maps['1y'])
+          disagreements=sorted(d for d in overlap if maps['6mo'][d]!=maps['1y'][d])
+          result={'window_results':results,'overlap':len(overlap),'disagreements':disagreements,'hypothesis_reproduced':not results['6mo']['eligible'] and results['1y']['eligible'] and not disagreements and results['1y']['matches_prior_provider_close'],'integration_approved':False,'exchange_verified':False}
+          (p/'independent.json').write_text(json.dumps(result,indent=2,allow_nan=False))
+          print('WINDOW_INDEPENDENT',json.dumps(result))
+          PY
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-chart-window-proof
+          path: /tmp/window-diagnosis/
+          retention-days: 14
