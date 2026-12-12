@@ -1,0 +1,92 @@
+name: Research chart absolute window 20261212
+on:
+  push:
+    branches: [research/chart-absolute-window-20261212]
+    paths: [.github/workflows/research-chart-absolute-window-20261212.yml]
+permissions:
+  contents: read
+concurrency:
+  group: research-chart-absolute-window-20261212
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fdf8c64df17e89a8741336adce90f68eabb914cf
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'yfinance==0.2.66' 'exchange-calendars==4.13.1' 'numpy>=2,<3' 'pandas>=2.2,<3'
+      - name: One fixed absolute-date history request
+        env:
+          PYTHONPATH: scripts
+        run: |
+          mkdir -p /tmp/absolute-window
+          python - <<'PY'
+          import datetime as dt,json,math,tempfile
+          from pathlib import Path
+          import yfinance as yf
+          from stock_price_evidence import response_identity
+          from stock_exchange_calendar import get_calendar
+          p=Path('/tmp/absolute-window')
+          cal=get_calendar('XKRX',start='2025-01-01',end='2027-12-31')
+          days=[d.date().isoformat() for d in cal.sessions_in_range('2026-11-18','2026-12-11')]
+          (p/'sessions.json').write_text(json.dumps(days))
+          yf.set_tz_cache_location(tempfile.mkdtemp())
+          req=dict(start='2026-06-05',end='2026-12-12',interval='1d',auto_adjust=False,actions=True,repair=False,prepost=False,timeout=12,raise_errors=True)
+          row={'symbol':'471800.KQ','request':req,'started_at':dt.datetime.now(dt.timezone.utc).isoformat(),'rows':[]}
+          t=yf.Ticker('471800.KQ')
+          try:
+              frame=t.history(**req)
+              row['received_at']=dt.datetime.now(dt.timezone.utc).isoformat()
+              metadata=dict(getattr(getattr(t,'_price_history',None),'_history_metadata',None) or {})
+              row['metadata']={k:metadata.get(k) for k in ('symbol','exchangeName','exchangeTimezoneName','currency','instrumentType')}
+              for stamp,bar in frame.iterrows():
+                  vals={}
+                  for k in ('Open','High','Low','Close','Volume'):
+                      try:
+                          x=float(bar[k]);vals[k]=x if math.isfinite(x) else None
+                      except (ValueError,TypeError,KeyError):
+                          vals[k]=None
+                  row['rows'].append({'date':stamp.date().isoformat(),'stamp':stamp.isoformat(),**vals})
+              row['identity']=response_identity(metadata,'471800.KQ','KR','KRW')
+              row['status']='received'
+          except Exception as exc:
+              row.update(status='failed',exception=type(exc).__name__)
+          row['finished_at']=dt.datetime.now(dt.timezone.utc).isoformat()
+          (p/'probe.json').write_text(json.dumps(row,indent=2,allow_nan=False))
+          print('ABSOLUTE_PROBE',json.dumps(row,allow_nan=False))
+          PY
+      - name: Independent standard library evaluation of frozen response
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          p=Path('/tmp/absolute-window')
+          a=json.loads((p/'probe.json').read_text())
+          expected=json.loads((p/'sessions.json').read_text())
+          rows=a['rows'];dates=[b['date'] for b in rows]
+          bad=[]
+          for b in rows:
+              if any(not isinstance(b[k],(int,float)) or not math.isfinite(b[k]) for k in ('Open','High','Low','Close','Volume')) or min(b[k] for k in ('Open','High','Low','Close'))<=0 or b['Volume']<0 or b['High']<max(b['Open'],b['Low'],b['Close']) or b['Low']>min(b['Open'],b['High'],b['Close']):
+                  bad.append(b['date'])
+          m=a.get('metadata',{})
+          identity=m.get('symbol')=='471800.KQ' and m.get('exchangeName') in ('KOE','KOSDAQ') and m.get('exchangeTimezoneName')=='Asia/Seoul' and m.get('currency')=='KRW' and m.get('instrumentType')=='EQUITY'
+          prior={'Open':18910,'High':20750,'Low':18330,'Close':18850,'Volume':2367465}
+          endpoint=rows[-1] if rows else {}
+          match=endpoint.get('date')=='2026-12-11' and all(endpoint.get(k)==v for k,v in prior.items())
+          result={'rows':len(rows),'expected_sessions':len(expected),'missing':sorted(set(expected)-set(dates)),'unexpected':sorted(set(dates)-set(expected)),'unique_ordered':dates==sorted(set(dates)),'invalid':bad,'identity':identity,'endpoint_match':match,'eligible':bool(a['status']=='received' and identity and match and len(rows)>=2 and not bad and dates==expected),'integration_approved':False,'exchange_verified':False}
+          (p/'independent.json').write_text(json.dumps(result,indent=2))
+          print('ABSOLUTE_INDEPENDENT',json.dumps(result))
+          PY
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-chart-absolute-window-proof
+          path: /tmp/absolute-window/
+          retention-days: 14
