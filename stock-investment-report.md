@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-13T03:02:08.779548+09:00
+- 계산일: 2026-12-14T02:34:27.949770+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,10 +34,10 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [(12월 둘째 주 세계경제동향 브리핑) 코스피 5,000선 위협…美 증시 동반 하락·국제유가 7%대 급락 - 기호일보](https://news.google.com/rss/articles/CBMib0FVX3lxTFBYY3NFMDVyWUpEckVUX056dDBYSG9kTHNZNTRxa1Z3bUEzRDA0ZU4xdE9zamVGM2ZTaXpxaEpva1IybW1CZW41NmM5Y2JhY2M5Ty1ESUExQzVQakdlYTh0bDZZTThESkIwbXpkeHBNNA?oc=5)
 - [미국 증시 ‘2018년 데자뷔’ 논쟁…AI가 떠받친 경제성장과 통화긴축의 새로운 위험 - 시사프리즘](https://news.google.com/rss/articles/CBMiaEFVX3lxTE1hRjd6WG1HWHhPbUFXZHd4ZFNxZ0VZNjBOWXA5Q0lqRFhSTzVLakk1LThlUXNHX0NqMjhLZGJFUk13VXNRSEF0WVNHd0ppaEVRdDA1ZHRCNFQ5U0dZSUR3VlI1N25HTTM1?oc=5)
-- [(삼성 메모리 조직 해부) SK는 개발통, 삼성은 영업통…미주 수장 '엇갈린 선택' : 네이버 블로그 - Naver Blog](https://news.google.com/rss/articles/CBMijwFBVV95cUxQUVhJM0VXajBSMGZFY2hIRHZnci1Zc0dyM1pzOFBfRkFyTTVKX2w0U1BhSVNyS0Z6UjRpYVBGQmc0WUJYd2RYWUN3X2drR1NVbnZuTGxWXzRjcW1xbVc0dnEtOENaekswU2ZIU0xvaWRLN2o3RXUzT0JodFByeFdzVjNhR3hkYlowSkpoT09ZYw?oc=5)
-- [엔비디아 AI칩 판매 대신 임대…공급망 대격변 - 엠에스투데이](https://news.google.com/rss/articles/CBMibEFVX3lxTFBPck9fMlRSalRTTm04bF9seHZjb18yOVlBMkhvTjk0MkY4MDdLR2N3N1lGelU2aFQzQkdNLUd4M2tWdmN1Y2pWdXZTc3B3dU1heGtSbmgwSEVSMVgwcjMtdFl3c1dDSTNzTFRLLdIBcEFVX3lxTE5zVFU1cVJ6RHNhRzdlb0FBNTlHYXkyRzlieDRmNU1DSzBiUko0MElmZDdsYmVlbGNGV0FYMW1IRkk4aW54c3MtLTVJeTNTWVZSMjNVLU11RTdaWEllNmdNVk5OczBDY1VZbWE1cDh3VEc?oc=5)
+- [뉴욕증시 3% 하락, 원인은 엔스케일의 데이터센터 공사 중단 - 네이버페이 머니스토리](https://news.google.com/rss/articles/CBMiUkFVX3lxTE9ZMmVoRmNWdklRdmh1THRyWE1rdWF0S0IzR3gycTdqUnE3clVpNlpuRmIzM2F4eUxiTlQyc015YmtqSVg2UTNDX0FGYUZjM1lDbHc?oc=5)
+- [SK하이닉스·삼성전자 HBM 점유율 격차 한자릿수로…HBM4에 시장 판도 변화 - 조선일보](https://news.google.com/rss/articles/CBMigwFBVV95cUxQRzlWeElRVEk3Y0VQejNJN0xORmtaR1M2cXByaFlaU05ES0NMUXE2LU4wZFNndHE2endiT1kwOW5VVTJ5RHFSdEhWZENPRTFHMlAtVUxpeGdTWk9mWFNfZ25BNkJJLXhMX1ZTYzJxa2pjcW04NXZkM180M1QwUXM5Vzg5UQ?oc=5)
+- [삼성전자, SK하이닉스 맹추격…HBM 점유율 격차 9%p - 월요신문](https://news.google.com/rss/articles/CBMiakFVX3lxTE9GcUNNZ3JMOHBtQnBsdWE2ZTN1WW5DTWhXOTRKVnhsYm9ZUTRjVDNGWmVkUXk5WWZFZ09CZWZ1UUdBVmNUQzFfR211dFJPYlV6YTM2ZHVXdTJ3RHRhWDlMajBEX09aMXFMV1E?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
