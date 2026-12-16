@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-16T07:58:06.614006+09:00
+- 계산일: 2026-12-16T23:19:45.308582+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,10 +34,10 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [외국인 12조 매도보다 더 무섭다…증시서 포착된 '위험 신호' - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTFByNzI1SmVOZHVCWXVqeHNiZm04SU5tbkNjbko5OFIzdUF6YkxuZmtmdkpZWUpkVGdURlN0TjRFS0VhRUFoWm8wcnc5Y3d6LVZJSmFkbDQ0NDZXUQ?oc=5)
-- [(증시 레이더) 코스피 2.36% 급락⋯금융주 추락에 5천선 턱걸이 - 포커스온경제](https://news.google.com/rss/articles/CBMiYEFVX3lxTE83UVhNdzdRYjcwajRkRlgxNmg2aVEtQnByLXNlV2ZWNnl4S2tVakZNLWlaRG5pUFVjRUU0WnAtUlNnd3hJNFRSQlF3dW9HNmxDLWNYbzl4Mk96ejFFcDVNcw?oc=5)
-- [SK하이닉스·삼성전자 HBM 점유율 격차 한자릿수로…HBM4에 시장 판도 변화 - 조선일보](https://news.google.com/rss/articles/CBMigwFBVV95cUxQRzlWeElRVEk3Y0VQejNJN0xORmtaR1M2cXByaFlaU05ES0NMUXE2LU4wZFNndHE2endiT1kwOW5VVTJ5RHFSdEhWZENPRTFHMlAtVUxpeGdTWk9mWFNfZ25BNkJJLXhMX1ZTYzJxa2pjcW04NXZkM180M1QwUXM5Vzg5UQ?oc=5)
-- [엔비디아가 HBM을 아끼면, 삼성전자·SK하이닉스는? - 스마트투데이](https://news.google.com/rss/articles/CBMiX0FVX3lxTE54bWgwaVlmWjdQM1dpTXA4a1p1UFZLc2dEdGZVQ3JIRVdkQkJZQTZ0SVFrQWJmRllvWHU5X3JvTEpoMXE3UTllU09rcW83ekhQNVItVWQ4R3A0djBjVjc0?oc=5)
+- [문남중 “내년 상반기 증시 우상향… 한국 증시 낙폭 과도” - 천지일보](https://news.google.com/rss/articles/CBMiakFVX3lxTFBxZE16eGdoWjhYeFh5N2I1dTBEc19HbGZCWDNCV0ZCRWR3T2NRQ1dpY21rSDdJaTA3MVoyNlhaMFRpTm9CWGs5Xy1VS3V1Y3lnSkFNeVVnV05HV1FXZUw4RFhxX05LUFdNcUE?oc=5)
+- [금값·은값 다 떨어지는데…전 세계 돈 몰리는 '자산 피난처' - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTFBBMlBjbWt4bnRjazE2T2tucVFwRW5Lb1VBSGk3UFc3OHNvemJ2c2t4aVZQckdXdWRjVkM1Rl9jTUVjdHlZTG9nMGc3bjc4VFpuSmVIYUpHOUd1Zw?oc=5)
+- [엔비디아 향한 美 규제 칼날, 삼성전자·SK하이닉스로 번지나…HBM 공급망 긴장 - 데일리25](https://news.google.com/rss/articles/CBMibkFVX3lxTFAtX0E4djBLU1Q1MUtZVWZzakswMmowNE1iYTFVMVZXRmMyTkRQRUVWUDlGbWo4OGNIcXI0QVdwbjFDVmg0clpvdjVUZ1pNTERZZUFlcklKQlNIb0ZoZmJCQnE2OVY5WjU5c1lIcGp3?oc=5)
+- [삼전닉스에 닥친 새로운 변수…엔비디아 옥죄더니 '불똥' - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE02UjAzNGctd2VBdk1Jc2t0YzNhakhHeFdqUGk4Nkt2SWF5S2U2dnBXOXo0WW03SmRkX3laWkF4ZGZjbjNGOU1iSDVVWDROVzRScnVGbVMtVUFVdw?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
