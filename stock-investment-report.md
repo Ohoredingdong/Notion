@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-18T03:28:17.974807+09:00
+- 계산일: 2026-12-18T18:33:02.937902+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,10 +34,10 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [(경제쏙) 헤지펀드, 엔비디아 상승에 베팅‥AI 거품론 사라질까? - MBC 뉴스](https://news.google.com/rss/articles/CBMiekFVX3lxTE9pY1pqSWl3UlFWdUgwcVdCUVlwSTBHNzFVRFpXdmdUMVViSWI5YnM2aUlqeXA1RHlNSEluVUtkQllBYmFxU0UyNzk3SVJUTDRzNDNNRGpwTk83WWRzdk9mZERQMXBJdkpQdEFuTDh1MmRacjR6UTNvamp30gF6QVVfeXFMT2hweUlQX1gyb3EwUXFxdkw0ZHlkbnZmQmRIamh5a2JhQ1AzbGJnaDAtMDFhQUVqZjBJdGJKV0ZLQlNsUVd3YXFGeUtEancxTVRzb2ZENlMzYlJ1NTAydW9nS1FOcUtFV3FDd09EYjhVZzh6a09XN1BhdUE?oc=5)
-- [美 재무장관 "Fed, 백미러만 본다"…과잉 긴축 경계 목소리 - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTFBkakd6SWUtZ1FRTEFoNXBLZC1lZE85RkE2cmR4MHVyUjFTdVRjenJrclcyR2I3ZGhmUWNIVElNYUZTblREN0FVT3JCbHhIMXRwNlB1dTB1YmxzUQ?oc=5)
-- [삼성전자 'HBM 두뇌' 베이스다이 시장서 TSMC에 싸움 걸었다, 전영현 엔비디아·AMD 고객 영입 총력 - 비즈니스포스트](https://news.google.com/rss/articles/CBMic0FVX3lxTFBPSWoxSjkzeW54bWxtVGliUFl0Y0RjUVU4MEQ2amhtdlA5MHphM3hSLWN5WUM1dFVKQXU0cXpPQ1BLckRnaGZRbXpJWWVhRmZPLVJlUGMxZ0ZFSGd6ajNMLXQ1QkRheG5TYUY1WTd2M09nNWM?oc=5)
-- [엔비디아 향한 美 규제 칼날, 삼성전자·SK하이닉스로 번지나…HBM 공급망 긴장 - 데일리25](https://news.google.com/rss/articles/CBMibkFVX3lxTFAtX0E4djBLU1Q1MUtZVWZzakswMmowNE1iYTFVMVZXRmMyTkRQRUVWUDlGbWo4OGNIcXI0QVdwbjFDVmg0clpvdjVUZ1pNTERZZUFlcklKQlNIb0ZoZmJCQnE2OVY5WjU5c1lIcGp3?oc=5)
+- [미국 나스닥 4.1% 급등에도 코스피 하락…한국 증시는 왜 힘을 못 쓰나 - 강릉뉴스](https://news.google.com/rss/articles/CBMib0FVX3lxTE4yemdSc1NWbkNtNFk1dThrcHNaUTI2RXlQNVVvZ2ZVUlJUYnppVnVaUlJ4WG9MT2ZkZjBpejdmbGxvVjhlcEV0aGloVFFGcnBuNXdUYV94NWtWaDdHMHN4T0FXSExTV1JKalBwOHZMMA?oc=5)
+- [엔비디아 웃고 마이크론 울고 … 아직 환호도 실망도 이르다 - 매일경제](https://news.google.com/rss/articles/CBMiUkFVX3lxTE92TVJtYXhnTHVqbnVXQUppVWNOZ2drQUNHUHlVbVJ6RXdHR24ySlpPSzRxbG5ZM3JaUjFfZDNIckoyNmJQZnF0RmIxNzg3eHhFWFE?oc=5)
+- [中 출하 멈춘 엔비디아, 주가는 12% 급등…왜 - 딜사이트](https://news.google.com/rss/articles/CBMiT0FVX3lxTE1zbnNNczgyeUpTZmFJTzZUMHd1Tm12S3lFTmRITjR0TGZUM3pqTGVfc3V6NGFQVUU3cDc2eW9QTEF1SjNOSzNVVkRMbVVkUms?oc=5)
+- [엔비디아 11.7% 폭등…AI 반도체 랠리 다시 불붙나 - 일간투데이](https://news.google.com/rss/articles/CBMia0FVX3lxTE13R2ZFbFlmMVJGNk9HNlE3YUdCZzNzbi1Vei1aZU51SGhjcnNPY2lOTWxHcS0wQlZkTVJSbDdzQ1BZdDBaaklybnZ6S2puUHRiZDJaVHpkc3RGX0tHQTM4eENCVmk0WHBxWF84?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
