@@ -1,0 +1,21 @@
+# Third displayed source: five-session volume reconciliation — 2026-12-19 02:48 KST
+
+Pinned main a1a04159a39b9a7ca3ff569d47c6e145a91c6fcf. Read three acceptance contracts, PR146 (merged), PR147 (open/unpromoted), both preregistration and results, and previous five-session two-provider note (blob 4b17cae8bced6306cbee9d64db0c0ee56fc9192c). Main vs 290d00eda: three commits/six unrelated sentiment/event/bond files, no core forecast/learning changes. Original 2520 historical targets already used; Actions 42790476451 artifact list now empty; earlier documented preserved archive/score not reprocessed.
+
+New source-quality question, not model trial: Does a third publicly displayed KRX-labelled delayed price table agree with either previously observed volume series on the same five completed dates? Fixed comparison Dec14–18, 471800, exact displayed integer volumes, all five dates, no substitution of production values. Sources retrieved this run:
+A https://alphasquare.co.kr/home/stock-summary?code=471800 (Dec18 explicitly after-hours closing-price session)
+B https://stock.mk.co.kr/price/foreigner/KR7471800003 (Dec18 regular-close snapshot corroborated by https://mbnmoney.mbn.co.kr/stock/item?code=471800)
+C https://todaystk.kr/stock/471800/price (provider labels KRX, header Koscom 20-minute delay, Dec18 16:20; no authenticated underlying trades or session aggregation methodology verified).
+
+Exact displayed data, date, close (all three), A volume, B volume, C volume:
+2026-12-14,20400,1665656,1661633,1665656
+2026-12-15,23600,4237145,4225094,4228623
+2026-12-16,20900,3684143,3680984,3684143
+2026-12-17,22050,2759505,2754261,2759199
+2026-12-18,25000,3816291,3811704,3816291
+
+Independent Python Decimal and JS integer arithmetic agree. A-C differences 0,8522,0,306,0: two mismatches, sum 8828 shares. C-B differences 4023,3529,3159,4938,4587: five mismatches, sum 20236 shares. Three closes match on five dates; volume does not. Even two displayed delayed/aggregate series with identical Dec18 volume disagree on earlier dates; do not equate public KRX label, matching close or one matching day's volume with authenticated session-consistent OHLCV. Underlying aggregation, revisions and exact upstream ValueError remain unknown; no qualified replacement source, no change to validator or chart values. This is a post-hoc source-quality check, not a preregistered model hypothesis or predictive result.
+
+US 50324741694 target remains unscored: further free source checks https://marketparquet.com/data/stocks/aapl (file table ends Dec17), https://finzdata.com/samples (Dec16 regular-open samples, not the target), https://stockdataarchive.com/free-intraday-data/ (other dates), https://marilux.dev/en/data/AAPL (advertised update Dec11) yield no Dec18 10:45–11:15 EST exact 5-minute boundaries. No account/API auth or paid contract. Yahoo daily rows are in-progress at current as-of time and not usable as intraday or completed daily targets. US daily regular close still future, KR Dec21 not started. No new result or learning.
+
+Actual Actions jobs: 50324741694/155236550832 research and screens passed, atomic publication failed Invalid stored daily price series; 50325144436/155237971364 skipped; 50325144561/155237966878 retry:false needs_diagnosis_not_blind_rerun. Latest successful independent audit located 50312713714/155194802694 verified 423/1051, down hits 44/339 actual and 44/122 calls, up 38/263 actual and 38/156 calls; 1051 learning events. No promotion. 6744 attempts / 4049 no-call; raw attempt call rate is not opportunity coverage. Published autopilot/source/learning/direction JSON still Dec8. Pinned core blob identities unchanged, sampled ledger/outcomes/deliveries/learning/events/attempt rows and policy. No full ledger or ZIP recomputation this run; two repository workflow-run listing pages, not exhaustive; per-workflow collection endpoint refused. No authenticated raw prices/quotes, user receipt, cost-after-risk comparison or untouched confirmation. New model trials zero, reused windows zero, new learning zero, operating changes zero. Prior mistakes remain. No usefulness acceptance.
