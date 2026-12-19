@@ -1,0 +1,24 @@
+# Rejected run 49450729328: new intraday freeze, not a new accepted score
+
+Cutoff 2026-12-15T03:48:23Z (12:48:23 KST). Pinned main da30fe6ec0e2eeae35bea324b7f44dd4d44266e9. Read all three acceptance policies, PR146 merged, PR147 unmerged, original preregistration and results, previous US sensitivity/source-integrity notes. Main core ledger and outcome blob IDs unchanged (772997e626f93f3b61f9d175dafb896cfe714e47, 6639521d9a2adf27f4dfbebc3c417b4fde5460fa); prior 2520 historical targets remain consumed. Original Nov 10 artifact listing empty; no repeated historical trial or prior shadow evaluation.
+
+## Actual new workflow and frozen evidence
+- https://github.com/Ohoredingdong/Notion/actions/runs/49450729328 (head 74e8f7813164d3561cb64454822d3b7497a00a72, job 152223232876): 40 groups collected, 20 trial predictions and 20 trial learning updates, screen checks passed; atomic publication rejected with Invalid stored daily price series; public verification skipped.
+- https://github.com/Ohoredingdong/Notion/actions/runs/49451088881 (job 152224451759): recovery correctly returned retry=false, needs_diagnosis_not_blind_rerun.
+- https://github.com/Ohoredingdong/Notion/actions/runs/49451088894 independent audit skipped; prior independent run 49250243586 confirmed 423/1051 and 0/40 minimum sample gates.
+- Downloaded archive artifact 16836539768, 6652733 bytes, SHA256 4b2859bbf6ded9094118091ddc2bd6144f5d57228545464cdf21ae28d420ae21 matched Actions metadata, ZIP CRC check passed. Original archive retained in Actions, currently not expired; do not claim permanent ZIP retention. Archive ledger 1246 rows, outcomes 1188; prefix Git blob hashes match unchanged main's 1226 and 1168 original rows. Delivery blob b6e0bd04eae4ed33cb2f8b494caceb5ae82b718e unchanged. Exact appended ledger rows SHA256 ba8129d41016a91492e67270331559a3cd0e891096b9a2ddb85d1ce73e3c7511; appended outcome rows SHA256 a39e837c8bcb71fdea4259829420efa55b646e8dc3b11bc7967f8b7e010b0c6c.
+
+Twenty distinct frozen research predictions: 12 US daily for Dec 15 14:30–21:00 UTC (pending); 8 KR intraday for Dec 15 03:10–03:40 UTC (12:10–12:40 KST, matured, no actual target prices or timely publication). All issued at 02:57:14 UTC, KR observed through 02:40 UTC, US observed through Dec 14 21:00 UTC. No user receipt; not public or production forecasts. Preserve original exact probabilities, target times and bands from archive, no substitute current-price returns. New KR target IDs:
+- 000660.KS b1b08a59dc818fbeda6dc676029c00b612b58e080f23a006772e20f2c9b073d3
+- 005380.KS d2af69e0c4d7cd069f44c04cb808e23a5118ae9ab1d8cce2184713719bb4e468
+- 005930.KS 328308e7e933bca99e8f06c3e2d79e6909ed058789f6ee7d2e843388bd58637d
+- 035420.KS dbed35f5e7f4de45e6fd91c7ce6356a12f0fad9ed5b41c4ab0826dbf5241440f
+- 207940.KS da23ad31c737efbd3e9d525bd99c93d9463b0268bc60938d1d22d7a799b8315a
+- 403870.KQ 0f18c7fc2adeaf1c10f1e183371762d751c0de7a497d22179742d630c0b6ef64
+- ^KQ11 5ff1681fb25136d3a85dfbee0f9147af8212514044c34dbef87cf97ad65a49aa
+- ^KS11 c627aa585db47b1dc782dde0e59f1b48f37085349ff23e95e91daccc818ce0d9
+
+## Independent arithmetic and disposition
+Executed archive's separate standard-library auditor locally with fixed cutoff: 434/1071 (40.5228758%), wrong 637, no arithmetic errors. Down 44/340 recall, 44/128 precision; up 40/270 recall, 40/159 precision; flat 350/461 recall, 350/784 precision. New 20 stored outcomes are Dec 8 US / Dec 9 KR, not the 20 fresh forecasts; a separate Python ratio calculation reproduces every direction using original bands and yields increment matrix (actual rows down/flat/up, predicted columns down/flat/up) [[0,1,0],[2,9,1],[4,1,2]], 11 hits/20. These are the previously seen 20 staged outcomes, not new accepted learning. Do not double count. The arithmetic audit at this cutoff records 21 duplicate issues, 22 overlaps, 36 missing outcomes, 84 untimely-public, 12 future targets. The eight fresh matured KR targets are not timely public. Official main remains 423/1051, 628 wrong; no operational change. Neither the archive nor calculation proves exchange-authenticated prices or predictive usefulness.
+
+Public research on Dec 15 returned only other timestamps / previous-close-based percentages / delayed snapshots, not exact 12:10 open and 12:40 close for these eight targets: https://www.yna.co.kr/view/AKR20261215070800008 and https://markets.hankyung.com/?m=2035&p=1714&v=2450 . Do not use these as target outcome prices. EXLS sources remain divergent, as already documented: https://quantellect.ai/us/stocks/nasdaq/exls/price-history/2026-12 and https://chartexchange.com/symbol/nasdaq-exls/historical . No new independent price confirmation, no new source root-cause evidence; avoid rerunning failed supplier probes. No new model hypothesis/trial, accepted learning, production change, lowered thresholds or duplicate prior performance record. No order or payment. No utility approval.
