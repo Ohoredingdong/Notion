@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-19T03:08:47.421345+09:00
+- 계산일: 2026-12-19T18:06:20.868317+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,9 +34,9 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [日 금리 두 배 뛰었는데…코스피 ＇엔캐리 공포＇ 잠잠한 이유 - 한국경제TV](https://news.google.com/rss/articles/CBMid0FVX3lxTE1ka3pGLXhDdlRyb01DTlQ1Z3p0S3JKTHQ2eEpTaGRmalVEVmg3M1c2eWhkSmlPc2haOVZWbjhXN1daYmVHNXhOLVN4SjFoQmplS3ZrLW01V2ZZbnRneHF0UkMyc0lwMG96N2xFRHJoeVBpeXVRLWhn?oc=5)
-- [(증시분석) 미국 나스닥 4.1% 급등에도 코스피 하락…한국 증시는 왜 힘을 못 쓰나 - 강릉뉴스](https://news.google.com/rss/articles/CBMib0FVX3lxTE4yemdSc1NWbkNtNFk1dThrcHNaUTI2RXlQNVVvZ2ZVUlJUYnppVnVaUlJ4WG9MT2ZkZjBpejdmbGxvVjhlcEV0aGloVFFGcnBuNXdUYV94NWtWaDdHMHN4T0FXSExTV1JKalBwOHZMMA?oc=5)
-- [中 대만 침공에 TSMC 멈추면…삼성·SK하이닉스도 웃을 수 없다 - OBC 뉴스](https://news.google.com/rss/articles/CBMiakFVX3lxTFBRMGVqU1hPVzBkV19FU3FlVHV0Sk1jandfZjk5QzFaWElxaWRKZ1VOOUVkeHhVYjdvRkJmV3VNcDRFd3VmQ3NoQUo4cUJNQ3JGekhTd0wzeDNUNDd2NXR6Y18zOHprSkg1SXc?oc=5)
+- [AI발 물가 영향에 연준·백악관 시각차···韓 경제 ‘수출 호재·긴축 부담’ 다면화 - 시사저널e](https://news.google.com/rss/articles/CBMickFVX3lxTE44Rlg5RWlaY0pXTmFmMmZGTW1IU2ppRjNHNWw0LTl4bW5SQVVwXzdyeHpmdl9CUjRxaUdIT3pvRzhjWkloN25BVllrdU0wZi1jZnJJZGRqNERublA5MmwzZlNYeHgtcEtuSzdMVENwZWVxd9IBdkFVX3lxTFBZU3c5eDlQYTNPWlNqNUdBbEVZZGRiMkNYOVBOUURGbmd6ckxwWEpJWUVoZ3pmSDFyUHhVdjdqQnQ5RmotS1Z6SElUNk5sOHlzLWVibFVTY2psSDBCSnlBbE5waWlUQ0o2Z3M4SnV2S2lZU01tMkE?oc=5)
+- [(주간증시분석) 코스피 4,800선 추락에서 5,150선 회복…산타랠리의 조건은? - 강릉뉴스](https://news.google.com/rss/articles/CBMib0FVX3lxTFBSQkUzdkFSMWVjYkZMdW41cXN5ZXdYVm44dFFvRE5XVi0zVVczZDR4VXNlTnc5cjhkN0E1djdqTzgyWElWOE4xV2l5MXdCejNSVWJjVTFFQjd0Z2lKN2dTN2ZmYXBKdzN0akFkSEhwdw?oc=5)
+- [(반도체포커스) 삼성·SK하이닉스, HBM4 증산 고삐…핵심 소재 조달 '급증' - 이코노미트리뷴](https://news.google.com/rss/articles/CBMid0FVX3lxTE14Xy1wU0ktbFR4YlBwVThQX3Q5cVdDQXFxeW5wZ0ZDbEstRXhEREtuVnVGRlVLWlMwSzR1TTdFZU9jRXdzblVILWZDLWZBeGxkMmlIWmIzMnFHc1JrSHVSclZocG5OMFJzN0NLY0o2NEdQTGpWR2J3?oc=5)
 - [中 출하 멈춘 엔비디아, 주가는 12% 급등…왜 - 딜사이트](https://news.google.com/rss/articles/CBMiT0FVX3lxTE1zbnNNczgyeUpTZmFJTzZUMHd1Tm12S3lFTmRITjR0TGZUM3pqTGVfc3V6NGFQVUU3cDc2eW9QTEF1SjNOSzNVVkRMbVVkUms?oc=5)
 
 ## 계산과 검증 한계
