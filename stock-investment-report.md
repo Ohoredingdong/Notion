@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-19T18:06:20.868317+09:00
+- 계산일: 2026-12-20T02:39:40.605428+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -36,8 +36,8 @@
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
 - [AI발 물가 영향에 연준·백악관 시각차···韓 경제 ‘수출 호재·긴축 부담’ 다면화 - 시사저널e](https://news.google.com/rss/articles/CBMickFVX3lxTE44Rlg5RWlaY0pXTmFmMmZGTW1IU2ppRjNHNWw0LTl4bW5SQVVwXzdyeHpmdl9CUjRxaUdIT3pvRzhjWkloN25BVllrdU0wZi1jZnJJZGRqNERublA5MmwzZlNYeHgtcEtuSzdMVENwZWVxd9IBdkFVX3lxTFBZU3c5eDlQYTNPWlNqNUdBbEVZZGRiMkNYOVBOUURGbmd6ckxwWEpJWUVoZ3pmSDFyUHhVdjdqQnQ5RmotS1Z6SElUNk5sOHlzLWVibFVTY2psSDBCSnlBbE5waWlUQ0o2Z3M4SnV2S2lZU01tMkE?oc=5)
 - [(주간증시분석) 코스피 4,800선 추락에서 5,150선 회복…산타랠리의 조건은? - 강릉뉴스](https://news.google.com/rss/articles/CBMib0FVX3lxTFBSQkUzdkFSMWVjYkZMdW41cXN5ZXdYVm44dFFvRE5XVi0zVVczZDR4VXNlTnc5cjhkN0E1djdqTzgyWElWOE4xV2l5MXdCejNSVWJjVTFFQjd0Z2lKN2dTN2ZmYXBKdzN0akFkSEhwdw?oc=5)
+- [中 출하 멈춘 엔비디아, 주가는 12% 급등…왜 : 네이버 블로그 - Naver Blog](https://news.google.com/rss/articles/CBMijwFBVV95cUxQdVM4b1N0Qk54eklIOUZvSnhORGJfTlZ1bXNBcThTSUFIN0hrZjNselpZbFZibTRkMEVXTkFjYkVYWl9HZEZ4UnJNRGc5Vy1UenNUUDVHNDJtWnZhT3o3SG9IbkcxNGVRTDJpWkRXcTV0NFA2Y3k1eUU3a0VkNWNtaEVnT3QtenlrUDMyS1RCMA?oc=5)
 - [(반도체포커스) 삼성·SK하이닉스, HBM4 증산 고삐…핵심 소재 조달 '급증' - 이코노미트리뷴](https://news.google.com/rss/articles/CBMid0FVX3lxTE14Xy1wU0ktbFR4YlBwVThQX3Q5cVdDQXFxeW5wZ0ZDbEstRXhEREtuVnVGRlVLWlMwSzR1TTdFZU9jRXdzblVILWZDLWZBeGxkMmlIWmIzMnFHc1JrSHVSclZocG5OMFJzN0NLY0o2NEdQTGpWR2J3?oc=5)
-- [中 출하 멈춘 엔비디아, 주가는 12% 급등…왜 - 딜사이트](https://news.google.com/rss/articles/CBMiT0FVX3lxTE1zbnNNczgyeUpTZmFJTzZUMHd1Tm12S3lFTmRITjR0TGZUM3pqTGVfc3V6NGFQVUU3cDc2eW9QTEF1SjNOSzNVVkRMbVVkUms?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
