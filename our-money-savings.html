@@ -293,9 +293,9 @@ textarea{min-height:74px;resize:vertical}
 (function(){
 const K='ourmoney-dashboard-v1', GOAL=100000000;
 const defaults={
-  jobs:6,pay:120000,hisPay:null,myIncome:4000000,myAssets:60000000,myFixed:425130,myPersonal:600000,mySave:2000000,
-  hisIncome:2150000,hisAssets:10000000,hisFixed:0,hisPersonal:450000,hisSave:1000000,
-  expenses:[['월세',938000],['KB캐피탈',300497],['전기',123615],['도시가스',127567],['수도',17758],['LG 가전 구독 4건',184200],['LG 구독 추가 (오빠 결제)',28500],['인터넷',64000]],
+  jobs:0,pay:0,hisPay:null,myIncome:0,myAssets:0,myFixed:0,myPersonal:0,mySave:0,
+  hisIncome:0,hisAssets:0,hisFixed:0,hisPersonal:0,hisSave:0,
+  expenses:[],
   records:{},transactions:[],budgetPlan:null,jointGoal:null
 };
 let d;try{d=Object.assign({},defaults,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){d=Object.assign({},defaults)}
@@ -303,8 +303,8 @@ if(!Array.isArray(d.expenses))d.expenses=defaults.expenses.slice();
 if(!d.records)d.records={};if(!Array.isArray(d.transactions))d.transactions=[];
 if(!d.budgetPlan){
   d.budgetPlan=[
-    {name:'월세',budget:938000},{name:'식비',budget:500000},{name:'차량비',budget:300497},
-    {name:'전기·가스·수도',budget:268940},{name:'생활·기타',budget:212700}
+    {name:'월세',budget:0},{name:'식비',budget:0},{name:'차량비',budget:0},
+    {name:'전기·가스·수도',budget:0},{name:'생활·기타',budget:0}
   ];
 }
 if(!d.jointGoal)d.jointGoal={name:'공동 목표',target:0,current:0,monthly:0};
