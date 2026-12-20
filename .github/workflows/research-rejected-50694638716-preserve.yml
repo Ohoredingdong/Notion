@@ -1,0 +1,83 @@
+name: Research preserve rejected 50694638716 freeze
+on:
+  push:
+    branches: [research/rejected-50694638716-daily-freeze]
+    paths: [.github/workflows/research-rejected-50694638716-preserve.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  preserve:
+    if: github.repository == 'Ohoredingdong/Notion' && github.ref == 'refs/heads/research/rejected-50694638716-daily-freeze'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate immutable artifact and preserve exact rejected evidence only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/17393802455/zip > /tmp/rejected.zip
+          echo '2f26c66f4cb7665ef2de289ac3f7506e3c65fd0bb9265506fb2065a22e69e289  /tmp/rejected.zip' | sha256sum -c -
+          python - <<'PY'
+          import zipfile,json,hashlib,re,datetime,math,collections
+          from pathlib import Path
+          from decimal import Decimal
+          z=zipfile.ZipFile('/tmp/rejected.zip')
+          assert z.testzip() is None
+          def git(b): return hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()
+          def rows(name): return [json.loads(x) for x in z.read(name).splitlines()]
+          spec={
+            'stock-forecast-ledger.jsonl':(1226,'772997e626f93f3b61f9d175dafb896cfe714e47',20,'d1d6fcac8ad8829f5c552287c409ed4eee6de194fd51aff348f7747a3447ac6a'),
+            'stock-forecast-outcomes.jsonl':(1168,'6639521d9a2adf27f4dfbebc3c417b4fde5460fa',20,'4e348fc7f3f9dd92566bac70d9d77d6431d2677c59abbe419cc438d29e06e37f'),
+            'stock-forecast-learning-events.jsonl':(1051,'ba61549030d51bf11cff0acf496f02b7c98c38d6',20,'f1390e1e50c583b8b8d09f19944554d6e3b4670f38944804c3667e726c9515d8'),
+            'stock-forecast-attempts.jsonl':(6744,'31e67864d78bd20af82a5f9b307d3a69e2602cc1',40,'4b64bf785d99587392ef31a32c2f7db086d74e6ea0c1542a9c98ea6101abb83e')}
+          for name,(n,sha,m,app) in spec.items():
+              lines=z.read(name).splitlines(keepends=True)
+              assert len(lines)==n+m and git(b''.join(lines[:n]))==sha
+              assert hashlib.sha256(b''.join(lines[n:])).hexdigest()==app
+              assert git(Path(name).read_bytes())==sha
+          assert git(z.read('stock-forecast-deliveries.jsonl'))=='b6e0bd04eae4ed33cb2f8b494caceb5ae82b718e'
+          L=rows('stock-forecast-ledger.jsonl'); O=rows('stock-forecast-outcomes.jsonl')
+          lookup={r['id']:r for r in L}; assert len(lookup)==len(L)
+          def key(r): return r['symbol'],r['mode'],r['target']['start'],r['target']['end']
+          old={key(r) for r in L[:-20] if r.get('target')}
+          new={key(r) for r in L[-20:]}; assert len(new)==20 and not new & old
+          ts=datetime.datetime.fromisoformat
+          counts=collections.Counter()
+          for r in L[-20:]:
+              assert r['source_run_id']=='50694638716' and r['mode']=='daily'
+              assert ts(r['observed_until'])<=ts(r['received_at'])<=ts(r['issued_at'])<ts(r['target']['start'])
+              assert r['target']['start'].startswith('2026-12-21')
+              assert not r['delivery_verified'] and not r['recommendation'] and not r['strict_green_override']
+              vectors=[r['probabilities'],r['frozen_baseline_probabilities'],r['online_learning']['challenger_probabilities']]+[v['probabilities'] for v in r['directional_specialists']['candidates'].values()]
+              assert len(vectors)==6
+              for p in vectors:
+                  assert set(p)=={'down','flat','up'} and all(math.isfinite(v) and 0<=v<=1 for v in p.values()) and abs(sum(p.values())-1)<1e-8
+              assert r['direction']==max(r['probabilities'],key=r['probabilities'].get)
+              counts[r['direction']]+=1
+          assert counts=={'flat':16,'down':2,'up':2}
+          for o in O:
+              r=lookup[o['id']]
+              ret=(Decimal(str(o['target_close']))/Decimal(str(o['target_open']))-1)*100
+              b=Decimal(str(r['neutral_band_pct']))
+              actual='up' if ret>b else 'down' if ret< -b else 'flat'
+              assert actual==o['actual'] and r['direction']==o['predicted'] and (actual==r['direction'])==o['correct']
+          # Only archive already recorded text/source/forecast evidence; no screenshot publication or token logging.
+          secret=re.compile(rb'github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}|[?&](?:api_key|apikey|access_token|auth_token|token|signature|crumb)=[^&\s"\x27]+',re.I)
+          for n in z.namelist():
+              if not n.endswith('.png'): assert not secret.search(z.read(n))
+          # Exact appended original bytes, not reconstructed probabilities or operational publication.
+          out=Path('docs/experiments/evidence/rejected-50694638716-daily-original.jsonl')
+          out.parent.mkdir(parents=True,exist_ok=True); assert not out.exists()
+          out.write_bytes(b''.join(z.read('stock-forecast-ledger.jsonl').splitlines(keepends=True)[1226:]))
+          print('VERIFIED 20 distinct frozen daily targets; 120 vectors; 1188 stored outcomes arithmetic; no public receipt claim')
+          PY
+          dest=docs/experiments/evidence/rejected-50694638716-daily-original.jsonl
+          git add -- "$dest"
+          test "$(git diff --cached --name-only)" = "$dest"
+          git -c user.name='research-evidence[bot]' -c user.email='research-evidence[bot]@users.noreply.github.com' commit -m 'Preserve exact rejected Dec 21 frozen research rows only'
+          git push origin HEAD:refs/heads/research/rejected-50694638716-daily-freeze
+          git rev-parse HEAD
+          sha256sum "$dest"
