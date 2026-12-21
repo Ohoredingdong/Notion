@@ -1,8 +1,8 @@
 {
   "version": "entry-plan-1.1",
-  "generated_at": "2026-12-20T18:22:27.888085+00:00",
-  "source_generated_at": "2026-12-20T18:02:17.720108+00:00",
-  "source_sha256": "313ee0ab8ef97e4e89eb4ebcbf64a6c647f72ee458154a2effdbef35e28f1353",
+  "generated_at": "2026-12-21T10:56:55.868076+00:00",
+  "source_generated_at": "2026-12-21T10:37:14.605804+00:00",
+  "source_sha256": "6953c25564edde625203fc25a4c7a8c984da03ebbc42277c440d0a87e2f6708f",
   "rules": {
     "max_source_hours": 18,
     "max_review_days": 30,
@@ -51,8 +51,8 @@
       "forecast_fiscal_end": "2027-12-31",
       "forecast_period_basis": "inferred_next_fy_not_exact_close_date",
       "revision30_pct": 0.24381468,
-      "collected_at": "2026-12-20T18:00:21.045403+00:00",
-      "source_generated_at": "2026-12-20T18:02:17.720108+00:00",
+      "collected_at": "2026-12-21T10:35:21.041003+00:00",
+      "source_generated_at": "2026-12-21T10:37:14.605804+00:00",
       "data_blocks": [],
       "diligence_blocks": [
         "independent_value_missing",
@@ -67,7 +67,7 @@
       "strict_passed": false,
       "document_revalidated": false,
       "plan": {
-        "valid_until": "2026-12-21T12:02:17.720108+00:00",
+        "valid_until": "2026-12-21T21:30:00+00:00",
         "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
         "entry_ceiling": null,
         "trend_invalidation_close": null,
@@ -126,6 +126,110 @@
       "research_score": 52
     },
     {
+      "symbol": "005380",
+      "name": "현대자동차",
+      "market": "KR",
+      "currency": "KRW",
+      "provider_symbol": "005380.KS",
+      "state": "diligence_wait",
+      "price": 314000.0,
+      "price_session": "2026-12-21",
+      "source_expected_session": "2026-12-21",
+      "expected_session": "2026-12-21",
+      "session_clock": {
+        "date": "2026-12-21",
+        "closed_at": "2026-12-21T06:30:00+00:00",
+        "next_session": "2026-12-22",
+        "next_open": "2026-12-22T00:00:00+00:00",
+        "recheck_at": "2026-12-22T07:00:00+00:00",
+        "calendar": "XKRX",
+        "buffer_minutes": 30,
+        "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
+      },
+      "forecast_eps": 39919.594,
+      "forecast_fiscal_end": "2027-12-31",
+      "forecast_period_basis": "inferred_next_fy_not_exact_close_date",
+      "revision30_pct": -3.13583925,
+      "collected_at": "2026-12-21T10:33:22.883785+00:00",
+      "source_generated_at": "2026-12-21T10:37:14.605804+00:00",
+      "data_blocks": [],
+      "diligence_blocks": [
+        "independent_value_missing",
+        "source_documents_or_fingerprint_unverified",
+        "strict_checks_incomplete",
+        "strict_not_approved"
+      ],
+      "timing_blocks": [
+        "eps_revision_wait",
+        "extension20_wait"
+      ],
+      "entry_conditions_met": false,
+      "live_recommendation": false,
+      "execution_mode": "paper_only",
+      "strict_passed": false,
+      "document_revalidated": false,
+      "plan": {
+        "valid_until": "2026-12-22T04:37:14.605804+00:00",
+        "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
+        "entry_ceiling": null,
+        "trend_invalidation_close": null,
+        "next_session_max_gap_pct": 2,
+        "execution_conditions": [
+          "장 시작 후 새 호가·공시·EPS·검토 유효기간을 재확인",
+          "기준가 대비 2% 초과 갭 또는 진입 상한 초과 시 추격하지 않음",
+          "새 공시·정정·전망 변경 또는 만료 시 계획 취소"
+        ],
+        "not_an_order": true,
+        "invalidation_is_not_guaranteed_loss_limit": true
+      },
+      "tech": {
+        "blocks": [
+          "extension20_wait"
+        ],
+        "ma20": 273875.0,
+        "ma60": 291158.33333333,
+        "atr14": 14678.57142857,
+        "distance_sma20": 14.650844363304438,
+        "volume_ratio": 5.0600741,
+        "relative20_pp": 14.51241932,
+        "support10": 259000.0,
+        "prior_high20": 296000.0,
+        "setup": "breakout_confirmed",
+        "technical_only_not_investment_approval": true,
+        "near_earnings_dates": [],
+        "watch_conditions": [
+          {
+            "id": "breakout",
+            "price_reference": 296000.0,
+            "volume_ratio_required": 1.5,
+            "meaning": "직전 20일 고점 이상 확정 종가 + 거래량 확대 + 시장 대비 강세"
+          },
+          {
+            "id": "pullback",
+            "price_reference": 273875.0,
+            "max_extension_pct": 2,
+            "meaning": "20일·60일 추세 유지, 20일 평균 근처에서 확정 종가 확인"
+          },
+          {
+            "id": "rebound",
+            "price_reference": 291158.33333333,
+            "meaning": "20일 평균을 회복해도 60일 평균 아래면 초기 반등 관찰로 분리; 매수 승인 아님"
+          }
+        ],
+        "turnover20": 166395274725.0
+      },
+      "fundamental_fingerprint": "258dd242e018ec119b042ea8ec5c577fbf062e01ccac342e61c6fae8ec2bdd14",
+      "sources": {
+        "history": "https://finance.yahoo.com/quote/005380.KS/history/",
+        "estimates": "https://finance.yahoo.com/quote/005380.KS/analysis/",
+        "cashflow": "https://finance.yahoo.com/quote/005380.KS/cash-flow/",
+        "balance": "https://finance.yahoo.com/quote/005380.KS/balance-sheet/",
+        "official": "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8",
+        "profile": "https://finance.yahoo.com/quote/005380.KS/profile/"
+      },
+      "research_score": 48.3
+    },
+    {
       "symbol": "SARO",
       "name": "StandardAero, Inc.",
       "market": "US",
@@ -150,8 +254,8 @@
       "forecast_fiscal_end": "2027-12-31",
       "forecast_period_basis": "inferred_next_fy_not_exact_close_date",
       "revision30_pct": 0.0,
-      "collected_at": "2026-12-20T17:59:49.618189+00:00",
-      "source_generated_at": "2026-12-20T18:02:17.720108+00:00",
+      "collected_at": "2026-12-21T10:34:43.038312+00:00",
+      "source_generated_at": "2026-12-21T10:37:14.605804+00:00",
       "data_blocks": [],
       "diligence_blocks": [
         "independent_value_missing",
@@ -166,7 +270,7 @@
       "strict_passed": false,
       "document_revalidated": false,
       "plan": {
-        "valid_until": "2026-12-21T12:02:17.720108+00:00",
+        "valid_until": "2026-12-21T21:30:00+00:00",
         "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
         "entry_ceiling": null,
         "trend_invalidation_close": null,
@@ -249,8 +353,8 @@
       "forecast_fiscal_end": "2027-12-31",
       "forecast_period_basis": "inferred_next_fy_not_exact_close_date",
       "revision30_pct": 0.07556874,
-      "collected_at": "2026-12-20T17:58:47.665169+00:00",
-      "source_generated_at": "2026-12-20T18:02:17.720108+00:00",
+      "collected_at": "2026-12-21T10:33:31.498159+00:00",
+      "source_generated_at": "2026-12-21T10:37:14.605804+00:00",
       "data_blocks": [],
       "diligence_blocks": [
         "independent_value_missing",
@@ -265,7 +369,7 @@
       "strict_passed": false,
       "document_revalidated": false,
       "plan": {
-        "valid_until": "2026-12-21T12:02:17.720108+00:00",
+        "valid_until": "2026-12-21T21:30:00+00:00",
         "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
         "entry_ceiling": null,
         "trend_invalidation_close": null,
@@ -348,8 +452,8 @@
       "forecast_fiscal_end": "2027-12-31",
       "forecast_period_basis": "inferred_next_fy_not_exact_close_date",
       "revision30_pct": 2.52996005,
-      "collected_at": "2026-12-20T17:59:47.960262+00:00",
-      "source_generated_at": "2026-12-20T18:02:17.720108+00:00",
+      "collected_at": "2026-12-21T10:34:40.662477+00:00",
+      "source_generated_at": "2026-12-21T10:37:14.605804+00:00",
       "data_blocks": [],
       "diligence_blocks": [
         "independent_value_missing",
@@ -364,7 +468,7 @@
       "strict_passed": false,
       "document_revalidated": false,
       "plan": {
-        "valid_until": "2026-12-21T12:02:17.720108+00:00",
+        "valid_until": "2026-12-21T21:30:00+00:00",
         "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
         "entry_ceiling": null,
         "trend_invalidation_close": null,
@@ -447,8 +551,8 @@
       "forecast_fiscal_end": "2027-12-31",
       "forecast_period_basis": "inferred_next_fy_not_exact_close_date",
       "revision30_pct": -12.4562538,
-      "collected_at": "2026-12-20T17:59:35.171241+00:00",
-      "source_generated_at": "2026-12-20T18:02:17.720108+00:00",
+      "collected_at": "2026-12-21T10:34:24.808660+00:00",
+      "source_generated_at": "2026-12-21T10:37:14.605804+00:00",
       "data_blocks": [],
       "diligence_blocks": [
         "independent_value_missing",
@@ -465,7 +569,7 @@
       "strict_passed": false,
       "document_revalidated": false,
       "plan": {
-        "valid_until": "2026-12-21T12:02:17.720108+00:00",
+        "valid_until": "2026-12-21T21:30:00+00:00",
         "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
         "entry_ceiling": null,
         "trend_invalidation_close": null,
@@ -548,8 +652,8 @@
       "forecast_fiscal_end": "2027-12-31",
       "forecast_period_basis": "inferred_next_fy_not_exact_close_date",
       "revision30_pct": 0.0,
-      "collected_at": "2026-12-20T18:00:07.310498+00:00",
-      "source_generated_at": "2026-12-20T18:02:17.720108+00:00",
+      "collected_at": "2026-12-21T10:35:05.523965+00:00",
+      "source_generated_at": "2026-12-21T10:37:14.605804+00:00",
       "data_blocks": [],
       "diligence_blocks": [
         "independent_value_missing",
@@ -564,7 +668,7 @@
       "strict_passed": false,
       "document_revalidated": false,
       "plan": {
-        "valid_until": "2026-12-21T12:02:17.720108+00:00",
+        "valid_until": "2026-12-21T21:30:00+00:00",
         "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
         "entry_ceiling": null,
         "trend_invalidation_close": null,
@@ -629,16 +733,16 @@
       "currency": "KRW",
       "provider_symbol": "000660.KS",
       "state": "diligence_wait",
-      "price": 1225000.0,
-      "price_session": "2026-12-18",
-      "source_expected_session": "2026-12-18",
-      "expected_session": "2026-12-18",
+      "price": 1247000.0,
+      "price_session": "2026-12-21",
+      "source_expected_session": "2026-12-21",
+      "expected_session": "2026-12-21",
       "session_clock": {
-        "date": "2026-12-18",
-        "closed_at": "2026-12-18T06:30:00+00:00",
-        "next_session": "2026-12-21",
-        "next_open": "2026-12-21T00:00:00+00:00",
-        "recheck_at": "2026-12-21T07:00:00+00:00",
+        "date": "2026-12-21",
+        "closed_at": "2026-12-21T06:30:00+00:00",
+        "next_session": "2026-12-22",
+        "next_open": "2026-12-22T00:00:00+00:00",
+        "recheck_at": "2026-12-22T07:00:00+00:00",
         "calendar": "XKRX",
         "buffer_minutes": 30,
         "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
@@ -647,8 +751,8 @@
       "forecast_fiscal_end": "2027-12-31",
       "forecast_period_basis": "inferred_next_fy_not_exact_close_date",
       "revision30_pct": -0.97743192,
-      "collected_at": "2026-12-20T17:58:32.789093+00:00",
-      "source_generated_at": "2026-12-20T18:02:17.720108+00:00",
+      "collected_at": "2026-12-21T10:33:14.522484+00:00",
+      "source_generated_at": "2026-12-21T10:37:14.605804+00:00",
       "data_blocks": [],
       "diligence_blocks": [
         "independent_value_missing",
@@ -666,7 +770,7 @@
       "strict_passed": false,
       "document_revalidated": false,
       "plan": {
-        "valid_until": "2026-12-21T07:00:00+00:00",
+        "valid_until": "2026-12-22T04:37:14.605804+00:00",
         "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
         "entry_ceiling": null,
         "trend_invalidation_close": null,
@@ -684,12 +788,12 @@
           "trend_confirmation_wait",
           "setup_confirmation_wait"
         ],
-        "ma20": 1197550.0,
-        "ma60": 1342833.33333333,
-        "atr14": 86000.0,
-        "distance_sma20": 2.292179867228916,
-        "volume_ratio": 1.0308422,
-        "relative20_pp": 4.30268105,
+        "ma20": 1205650.0,
+        "ma60": 1332950.0,
+        "atr14": 83500.0,
+        "distance_sma20": 3.429685232032509,
+        "volume_ratio": 0.65993723,
+        "relative20_pp": 2.57460803,
         "support10": 1101000.0,
         "prior_high20": 1431000.0,
         "setup": "early_rebound_watch",
@@ -704,17 +808,17 @@
           },
           {
             "id": "pullback",
-            "price_reference": 1197550.0,
+            "price_reference": 1205650.0,
             "max_extension_pct": 2,
             "meaning": "20일·60일 추세 유지, 20일 평균 근처에서 확정 종가 확인"
           },
           {
             "id": "rebound",
-            "price_reference": 1342833.33333333,
+            "price_reference": 1332950.0,
             "meaning": "20일 평균을 회복해도 60일 평균 아래면 초기 반등 관찰로 분리; 매수 승인 아님"
           }
         ],
-        "turnover20": 4438790356400.0
+        "turnover20": 4376327415650.0
       },
       "fundamental_fingerprint": "6e4220dcb584279925090c0b73ebd076c8b1c5a3a376d8bcaabd4e7926d84f82",
       "sources": {
@@ -726,125 +830,17 @@
         "profile": "https://finance.yahoo.com/quote/000660.KS/profile/"
       },
       "research_score": 96
-    },
-    {
-      "symbol": "058470",
-      "name": "리노공업",
-      "market": "KR",
-      "currency": "KRW",
-      "provider_symbol": "058470.KQ",
-      "state": "diligence_wait",
-      "price": 54700.0,
-      "price_session": "2026-12-18",
-      "source_expected_session": "2026-12-18",
-      "expected_session": "2026-12-18",
-      "session_clock": {
-        "date": "2026-12-18",
-        "closed_at": "2026-12-18T06:30:00+00:00",
-        "next_session": "2026-12-21",
-        "next_open": "2026-12-21T00:00:00+00:00",
-        "recheck_at": "2026-12-21T07:00:00+00:00",
-        "calendar": "XKRX",
-        "buffer_minutes": 30,
-        "note": "커뮤니티 거래소 달력. 임시휴장 변경은 거래소 원문 확인."
-      },
-      "forecast_eps": 2676.1978,
-      "forecast_fiscal_end": "2019-12-31",
-      "forecast_period_basis": "inferred_next_fy_not_exact_close_date",
-      "revision30_pct": -5.97986403,
-      "collected_at": "2026-12-20T17:58:58.888460+00:00",
-      "source_generated_at": "2026-12-20T18:02:17.720108+00:00",
-      "data_blocks": [],
-      "diligence_blocks": [
-        "independent_value_missing",
-        "source_documents_or_fingerprint_unverified",
-        "strict_checks_incomplete",
-        "strict_not_approved"
-      ],
-      "timing_blocks": [
-        "eps_revision_wait",
-        "extension20_wait",
-        "setup_confirmation_wait",
-        "trend_confirmation_wait"
-      ],
-      "entry_conditions_met": false,
-      "live_recommendation": false,
-      "execution_mode": "paper_only",
-      "strict_passed": false,
-      "document_revalidated": false,
-      "plan": {
-        "valid_until": "2026-12-21T07:00:00+00:00",
-        "horizon": "다음 실제 정규 거래일의 재확인용; 장중 매수 신호 아님",
-        "entry_ceiling": null,
-        "trend_invalidation_close": null,
-        "next_session_max_gap_pct": 2,
-        "execution_conditions": [
-          "장 시작 후 새 호가·공시·EPS·검토 유효기간을 재확인",
-          "기준가 대비 2% 초과 갭 또는 진입 상한 초과 시 추격하지 않음",
-          "새 공시·정정·전망 변경 또는 만료 시 계획 취소"
-        ],
-        "not_an_order": true,
-        "invalidation_is_not_guaranteed_loss_limit": true
-      },
-      "tech": {
-        "blocks": [
-          "trend_confirmation_wait",
-          "extension20_wait",
-          "setup_confirmation_wait"
-        ],
-        "ma20": 51885.0,
-        "ma60": 59869.16666667,
-        "atr14": 3078.57142857,
-        "distance_sma20": 5.425460152259798,
-        "volume_ratio": 0.54649278,
-        "relative20_pp": 4.93782779,
-        "support10": 49600.0,
-        "prior_high20": 58300.0,
-        "setup": "early_rebound_watch",
-        "technical_only_not_investment_approval": true,
-        "near_earnings_dates": [],
-        "watch_conditions": [
-          {
-            "id": "breakout",
-            "price_reference": 58300.0,
-            "volume_ratio_required": 1.5,
-            "meaning": "직전 20일 고점 이상 확정 종가 + 거래량 확대 + 시장 대비 강세"
-          },
-          {
-            "id": "pullback",
-            "price_reference": 51885.0,
-            "max_extension_pct": 2,
-            "meaning": "20일·60일 추세 유지, 20일 평균 근처에서 확정 종가 확인"
-          },
-          {
-            "id": "rebound",
-            "price_reference": 59869.16666667,
-            "meaning": "20일 평균을 회복해도 60일 평균 아래면 초기 반등 관찰로 분리; 매수 승인 아님"
-          }
-        ],
-        "turnover20": 31579556972.5
-      },
-      "fundamental_fingerprint": "7e64950c7c76958883781e819bd241e775ed5f08c0ed94917b3988446932d7ae",
-      "sources": {
-        "history": "https://finance.yahoo.com/quote/058470.KQ/history/",
-        "estimates": "https://finance.yahoo.com/quote/058470.KQ/analysis/",
-        "cashflow": "https://finance.yahoo.com/quote/058470.KQ/cash-flow/",
-        "balance": "https://finance.yahoo.com/quote/058470.KQ/balance-sheet/",
-        "official": "https://kind.krx.co.kr/external/2026/03/18/000195/20260318000896/11011.htm",
-        "profile": "https://finance.yahoo.com/quote/058470.KQ/profile/"
-      },
-      "research_score": 83.9
     }
   ],
   "market": {
-    "written_at": "2026-12-20T18:22:27.888085+00:00",
-    "macro_generated_at": "2026-12-20T18:09:24.133888+00:00",
+    "written_at": "2026-12-21T10:56:55.868076+00:00",
+    "macro_generated_at": "2026-12-21T10:44:14.921727+00:00",
     "indices": [
       {
         "index": "kospi",
-        "reference_session": "2026-12-18",
-        "reference_value": 5150.47998046875,
-        "observed_change_pct": -0.06170713017219498,
+        "reference_session": "2026-12-21",
+        "reference_value": 5290.33984375,
+        "observed_change_pct": 2.715472418330256,
         "source_url": "https://finance.yahoo.com/quote/^KS11",
         "is_prediction": false,
         "probability": null,
@@ -873,9 +869,9 @@
       },
       {
         "index": "kosdaq",
-        "reference_session": "2026-12-18",
-        "reference_value": 746.9199829101562,
-        "observed_change_pct": 0.46538627972483315,
+        "reference_session": "2026-12-21",
+        "reference_value": 759.1900024414062,
+        "observed_change_pct": 1.6427488635989418,
         "source_url": "https://finance.yahoo.com/quote/^KQ11",
         "is_prediction": false,
         "probability": null,
