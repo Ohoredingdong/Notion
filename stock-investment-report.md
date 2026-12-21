@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-21T19:27:09.048257+09:00
+- 계산일: 2026-12-22T06:43:15.420523+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,9 +34,9 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [미국 내년 1월 금리 인상 가능성 83.8%…아시아 증시는 상승 출발 - 뉴스워커](https://news.google.com/rss/articles/CBMicEFVX3lxTE12V1dCRFpFNnZqUkhtTlZiMjNZT1FkRk8tNVo0eGhYR0JDeC1zak5ubXBqOXpUTThrZUtNUEM0Tl9lZFJxRVRJS2hKYVBLYTBVWXpCNDg4VEYwUDFmTW4wUExNanQxVHNmQXpCTUI4NjTSAXRBVV95cUxNNHRORzRQX01TUkw5dTZTWFNISG9IRjBKVVVYTUJ3MlZMS0x0MDlZOUxEekYzYmVqOFNJalRJVWR6cWdvLVNxZlBkSFFlQmhYUG5LbTdTMGMxa205WDd6SFZ4ZGg4N0lCZ1JDUzhQR2ZyMVFlWQ?oc=5)
-- [(KFT 모닝 브리프) 2026.12.21 — 오늘 꼭 알아야 할 국내외 경제뉴스 - 한국금융신문](https://news.google.com/rss/articles/CBMifEFVX3lxTFBJdldVS1k0UnNwRDVtNWdiYjNVaVlJX0g3aHdMcDBJQ0Y1OXhGUDRtY1ZoV0RtUVpVc05Na3BGbWVHRlUzenZqcWdwOHp2LV9veGhpX05MWDFqLTlTSXdiMDYwRGMxS1ZMYkM0NGtzWUh5eDJLckF6VGxVZ2I?oc=5)
-- [HBM4 시대, 메모리 판도 바뀐다..삼성전자 내년 출하량 1위 전망 - 포쓰저널](https://news.google.com/rss/articles/CBMiZEFVX3lxTE5IVHJ5cTl6UmkzTUlEQV9kOW9sY1FYMms3bXRzczZETnVwNkZRVVE3VEFtWHFoRGZsNlJfYkdzVVRZSkV1Q0JHSkJTeWVLVUIxMGFzQ3dUZGRsSEhjS0gxTVJwVnU?oc=5)
+- [다시 고개 드는 AI주 강세론…월가, 일제히 랠리 베팅(박신영의 개장전 요것만) - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE0yYkhfalcyNFpyM1U2Yl9LMllSRDYwNnpQV3pKQ0VwQ1U5UHpPUFRhcjBCZlF0RWwzXzFFM3dVV1QweW9Ca2JMX01XS2diaFozdHgtSlNNZ0tCdw?oc=5)
+- [“연준은 잘못된 싸움 중 … 금리 올라도 AI인프라는 순항한다” - 매일경제](https://news.google.com/rss/articles/CBMiUkFVX3lxTE5CQ2RyNElQRVBYZWNHVDNKMnlWNXQzVVJLcElGZVltbUZtTU42TzE1VEhXTmVJS25zM0hYX2V2N1hDLVRhczVjNGNOWTZxUXBSSEE?oc=5)
+- [AI 데이터센터 투자 확산…삼성전자·SK하이닉스 다음 수혜주는? - 핀포인트뉴스](https://news.google.com/rss/articles/CBMic0FVX3lxTE9iTnF5QlBhanhVVTZFanpIakVPUDNaeV9XOVkyRlozVHljMno5ZmpqVjU3bzd2NFlaXzdoS0NweTZpQThPNWl2UFpTemhwUWxpRjlienFrT2cwcUJVaHNMVWgwWWhUREVRaW5WVTBrbUc5dVHSAXdBVV95cUxOdGt6c0tRclBhZGNiVzZKREh3VGRZdXJlNlhrOExQazlDaHdJOC1HaVBtY29SUEN0cFJpWGJzTVdNNXU4VmZLVDVtcHdpYmpUVXhybHNibWFXLU1DNVhGNlVYUWk2SjhmZ2JXOWhuNVRCOEkwVlN2TQ?oc=5)
 - [(곽노정 2기 시험대①) SK하이닉스…엔비디아 쏠림 풀어야 - 자본시장뉴스](https://news.google.com/rss/articles/CBMiaEFVX3lxTFB4TFFBMk1PWWxicmoteW5FeVZsNEdFWUpaakRJenFObW42Vm5YMjRyaENyN1hUaTM2UjhSc2N1bFRtQ0l2SHpvZmR1NzdoVDVGQW9vbGZRanRORmpwWUNLRWl3SHFsRDYt?oc=5)
 
 ## 계산과 검증 한계
