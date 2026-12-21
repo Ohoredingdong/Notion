@@ -1,0 +1,803 @@
+{
+  "date": "2026-12-21",
+  "purpose": "Research-only evaluation; no new recipe, training, promotion or retroactive public issuance",
+  "pinned_main": "305a5de8853e6d5ce8cb39b6a1c66f44a6ffdb2c",
+  "source_reports": [
+    {
+      "ref": "00f9463116f96240848619ab8b67b52614333533",
+      "path": "docs/experiments/evidence/rejected-50715516412-maturity-20261221/report.json",
+      "blob": "b249ac4e56de87a415650c0b65bcdd625bdaee26"
+    },
+    {
+      "ref": "research/rejected-50733704243-maturity-20261221",
+      "path": "docs/experiments/evidence/rejected-50733704243-maturity-20261221/report.json",
+      "blob": "5b150df181de1c24f2bfa380cfa5ea987572506a"
+    },
+    {
+      "ref": "research/rejected-50694638716-kr-daily-maturity-20261221",
+      "path": "docs/experiments/evidence/rejected-50694638716-kr-daily-maturity-20261221/report.json",
+      "blob": "81adcea317763efb524aca346505f58b5cb3c1cf"
+    }
+  ],
+  "actions": [
+    50724026084,
+    50746147584,
+    50746418975
+  ],
+  "new_targets_scored": 16,
+  "cohorts": {
+    "kr_intraday_two_fixed_windows": {
+      "observation_days": 1,
+      "metrics": {
+        "active": {
+          "requested": 16,
+          "scored": 16,
+          "correct": 6,
+          "confusion_order": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "confusion": [
+            [
+              3,
+              1,
+              0
+            ],
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              4,
+              4,
+              0
+            ]
+          ],
+          "directions": {
+            "down": {
+              "actual": 4,
+              "calls": 8,
+              "hits": 3,
+              "missed": 1,
+              "false_calls": 5,
+              "recall": 0.75,
+              "precision": 0.375
+            },
+            "flat": {
+              "actual": 4,
+              "calls": 8,
+              "hits": 3,
+              "missed": 1,
+              "false_calls": 5,
+              "recall": 0.75,
+              "precision": 0.375
+            },
+            "up": {
+              "actual": 8,
+              "calls": 0,
+              "hits": 0,
+              "missed": 8,
+              "false_calls": 0,
+              "recall": 0,
+              "precision": null
+            }
+          },
+          "brier": 0.6752171168376789,
+          "logloss": 1.1154097397310203,
+          "balanced_accuracy": 0.5
+        },
+        "baseline": {
+          "requested": 16,
+          "scored": 16,
+          "correct": 5,
+          "confusion_order": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "confusion": [
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              1,
+              7,
+              0
+            ]
+          ],
+          "directions": {
+            "down": {
+              "actual": 4,
+              "calls": 2,
+              "hits": 1,
+              "missed": 3,
+              "false_calls": 1,
+              "recall": 0.25,
+              "precision": 0.5
+            },
+            "flat": {
+              "actual": 4,
+              "calls": 14,
+              "hits": 4,
+              "missed": 0,
+              "false_calls": 10,
+              "recall": 1,
+              "precision": 0.2857142857142857
+            },
+            "up": {
+              "actual": 8,
+              "calls": 0,
+              "hits": 0,
+              "missed": 8,
+              "false_calls": 0,
+              "recall": 0,
+              "precision": null
+            }
+          },
+          "brier": 0.7193265766601258,
+          "logloss": 1.1887882170531066,
+          "balanced_accuracy": 0.4166666666666667
+        },
+        "adaptive": {
+          "requested": 16,
+          "scored": 16,
+          "correct": 7,
+          "confusion_order": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "confusion": [
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              4,
+              4,
+              0
+            ]
+          ],
+          "directions": {
+            "down": {
+              "actual": 4,
+              "calls": 9,
+              "hits": 4,
+              "missed": 0,
+              "false_calls": 5,
+              "recall": 1,
+              "precision": 0.4444444444444444
+            },
+            "flat": {
+              "actual": 4,
+              "calls": 7,
+              "hits": 3,
+              "missed": 1,
+              "false_calls": 4,
+              "recall": 0.75,
+              "precision": 0.42857142857142855
+            },
+            "up": {
+              "actual": 8,
+              "calls": 0,
+              "hits": 0,
+              "missed": 8,
+              "false_calls": 0,
+              "recall": 0,
+              "precision": null
+            }
+          },
+          "brier": 0.6807860585484651,
+          "logloss": 1.1238657994450907,
+          "balanced_accuracy": 0.5833333333333334
+        },
+        "movement_then_direction": {
+          "requested": 16,
+          "scored": 16,
+          "correct": 5,
+          "confusion_order": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "confusion": [
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              8,
+              0
+            ]
+          ],
+          "directions": {
+            "down": {
+              "actual": 4,
+              "calls": 1,
+              "hits": 1,
+              "missed": 3,
+              "false_calls": 0,
+              "recall": 0.25,
+              "precision": 1
+            },
+            "flat": {
+              "actual": 4,
+              "calls": 15,
+              "hits": 4,
+              "missed": 0,
+              "false_calls": 11,
+              "recall": 1,
+              "precision": 0.26666666666666666
+            },
+            "up": {
+              "actual": 8,
+              "calls": 0,
+              "hits": 0,
+              "missed": 8,
+              "false_calls": 0,
+              "recall": 0,
+              "precision": null
+            }
+          },
+          "brier": 0.6559996675631143,
+          "logloss": 1.0846575445865072,
+          "balanced_accuracy": 0.4166666666666667
+        },
+        "balanced_linear": {
+          "requested": 16,
+          "scored": 16,
+          "correct": 8,
+          "confusion_order": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "confusion": [
+            [
+              3,
+              0,
+              1
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              5,
+              0,
+              3
+            ]
+          ],
+          "directions": {
+            "down": {
+              "actual": 4,
+              "calls": 9,
+              "hits": 3,
+              "missed": 1,
+              "false_calls": 6,
+              "recall": 0.75,
+              "precision": 0.3333333333333333
+            },
+            "flat": {
+              "actual": 4,
+              "calls": 2,
+              "hits": 2,
+              "missed": 2,
+              "false_calls": 0,
+              "recall": 0.5,
+              "precision": 1
+            },
+            "up": {
+              "actual": 8,
+              "calls": 5,
+              "hits": 3,
+              "missed": 5,
+              "false_calls": 2,
+              "recall": 0.375,
+              "precision": 0.6
+            }
+          },
+          "brier": 0.642818800862962,
+          "logloss": 1.0612209423542704,
+          "balanced_accuracy": 0.5416666666666666
+        },
+        "balanced_nonlinear": {
+          "requested": 16,
+          "scored": 16,
+          "correct": 5,
+          "confusion_order": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "confusion": [
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              1
+            ],
+            [
+              7,
+              1,
+              0
+            ]
+          ],
+          "directions": {
+            "down": {
+              "actual": 4,
+              "calls": 9,
+              "hits": 2,
+              "missed": 2,
+              "false_calls": 7,
+              "recall": 0.5,
+              "precision": 0.2222222222222222
+            },
+            "flat": {
+              "actual": 4,
+              "calls": 5,
+              "hits": 3,
+              "missed": 1,
+              "false_calls": 2,
+              "recall": 0.75,
+              "precision": 0.6
+            },
+            "up": {
+              "actual": 8,
+              "calls": 2,
+              "hits": 0,
+              "missed": 8,
+              "false_calls": 2,
+              "recall": 0,
+              "precision": 0
+            }
+          },
+          "brier": 0.6450769127672664,
+          "logloss": 1.0643034973570251,
+          "balanced_accuracy": 0.4166666666666667
+        }
+      },
+      "ids": [
+        "dc394d81b2a9de06221467524e0094f7fca733939a536883e9fed05ddba6d783",
+        "b4249a3d9c1d1aa9f6e9ce67878c7d8ef824ec58c87a73ad04944729e43c2ee8",
+        "88f42f4506cff7664780fb3e387ed92fb221928f15a166b68713f63485353478",
+        "91c3ad27442ecf8e65f9958d551dfddb6afa47b5196d7143345eaa2b07f31979",
+        "4f51d46cf00bb064d4eb67b2bf2e410dd17521c2234c041a7dcf161b4470502e",
+        "c46b282de8abab078eb81c8e88fd278cb2d43e163133e2898590d8c1bfc76236",
+        "e7be1cfd02b2e438eabfaad4773c8d4c5e38a703a0e640144d55c7ada1213765",
+        "d0f2d2acf1b7404a805d088cb82bdfb74869607f9e33c59c25d7da95fb2e875f",
+        "ad96a81cb51e2410b53a1178efb1923abc35caca4f6495bd384e0e73ee1665d4",
+        "b5a18d3277b88e9164b1e448e4b1b1eb1ce4f67fb23ab3e385284c9b009b8933",
+        "40e5624b68dc55a36480ce209fa84c7e7cb7a9f0d48525c4a1571e338892d30b",
+        "aa6802add382e2e39f131bde2727307b521518906da6e91e846a9612d2832da5",
+        "63a787fa424d7cc04107d6a22d454252d47c47cf8a764df8c0a6adb245ed3084",
+        "3ff891d6e94d77b9ff7b5d1c6839718d0de35706111a9d9a864d54fc62354561",
+        "7f5bb2a4f33940c463f0aaea4a396e259d607b29dfa84b01dc056e702d73116f",
+        "06635daf7ea480d0e84e213648a9e9018e9198687dda42ddf5ed585fd542b8b1"
+      ]
+    },
+    "kr_daily": {
+      "observation_days": 1,
+      "metrics": {
+        "active": {
+          "requested": 8,
+          "scored": 8,
+          "correct": 3,
+          "confusion_order": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "confusion": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ]
+          ],
+          "directions": {
+            "down": {
+              "actual": 0,
+              "calls": 1,
+              "hits": 0,
+              "missed": 0,
+              "false_calls": 1,
+              "recall": null,
+              "precision": 0
+            },
+            "flat": {
+              "actual": 4,
+              "calls": 7,
+              "hits": 3,
+              "missed": 1,
+              "false_calls": 4,
+              "recall": 0.75,
+              "precision": 0.42857142857142855
+            },
+            "up": {
+              "actual": 4,
+              "calls": 0,
+              "hits": 0,
+              "missed": 4,
+              "false_calls": 0,
+              "recall": 0,
+              "precision": null
+            }
+          },
+          "brier": 0.6813172874836623,
+          "logloss": 1.1474863413593388,
+          "balanced_accuracy": null
+        },
+        "baseline": {
+          "requested": 8,
+          "scored": 8,
+          "correct": 2,
+          "confusion_order": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "confusion": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ]
+          ],
+          "directions": {
+            "down": {
+              "actual": 0,
+              "calls": 2,
+              "hits": 0,
+              "missed": 0,
+              "false_calls": 2,
+              "recall": null,
+              "precision": 0
+            },
+            "flat": {
+              "actual": 4,
+              "calls": 6,
+              "hits": 2,
+              "missed": 2,
+              "false_calls": 4,
+              "recall": 0.5,
+              "precision": 0.3333333333333333
+            },
+            "up": {
+              "actual": 4,
+              "calls": 0,
+              "hits": 0,
+              "missed": 4,
+              "false_calls": 0,
+              "recall": 0,
+              "precision": null
+            }
+          },
+          "brier": 0.7220229383399411,
+          "logloss": 1.1864386871207935,
+          "balanced_accuracy": null
+        },
+        "adaptive": {
+          "requested": 8,
+          "scored": 8,
+          "correct": 4,
+          "confusion_order": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "confusion": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              0,
+              3,
+              1
+            ]
+          ],
+          "directions": {
+            "down": {
+              "actual": 0,
+              "calls": 1,
+              "hits": 0,
+              "missed": 0,
+              "false_calls": 1,
+              "recall": null,
+              "precision": 0
+            },
+            "flat": {
+              "actual": 4,
+              "calls": 6,
+              "hits": 3,
+              "missed": 1,
+              "false_calls": 3,
+              "recall": 0.75,
+              "precision": 0.5
+            },
+            "up": {
+              "actual": 4,
+              "calls": 1,
+              "hits": 1,
+              "missed": 3,
+              "false_calls": 0,
+              "recall": 0.25,
+              "precision": 1
+            }
+          },
+          "brier": 0.6302872259895471,
+          "logloss": 1.0518730706635242,
+          "balanced_accuracy": null
+        },
+        "movement_then_direction": {
+          "requested": 8,
+          "scored": 8,
+          "correct": 4,
+          "confusion_order": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "confusion": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ]
+          ],
+          "directions": {
+            "down": {
+              "actual": 0,
+              "calls": 0,
+              "hits": 0,
+              "missed": 0,
+              "false_calls": 0,
+              "recall": null,
+              "precision": null
+            },
+            "flat": {
+              "actual": 4,
+              "calls": 8,
+              "hits": 4,
+              "missed": 0,
+              "false_calls": 4,
+              "recall": 1,
+              "precision": 0.5
+            },
+            "up": {
+              "actual": 4,
+              "calls": 0,
+              "hits": 0,
+              "missed": 4,
+              "false_calls": 0,
+              "recall": 0,
+              "precision": null
+            }
+          },
+          "brier": 0.6486095148102056,
+          "logloss": 1.0803485810082902,
+          "balanced_accuracy": null
+        },
+        "balanced_linear": {
+          "requested": 8,
+          "scored": 8,
+          "correct": 4,
+          "confusion_order": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "confusion": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ]
+          ],
+          "directions": {
+            "down": {
+              "actual": 0,
+              "calls": 0,
+              "hits": 0,
+              "missed": 0,
+              "false_calls": 0,
+              "recall": null,
+              "precision": null
+            },
+            "flat": {
+              "actual": 4,
+              "calls": 8,
+              "hits": 4,
+              "missed": 0,
+              "false_calls": 4,
+              "recall": 1,
+              "precision": 0.5
+            },
+            "up": {
+              "actual": 4,
+              "calls": 0,
+              "hits": 0,
+              "missed": 4,
+              "false_calls": 0,
+              "recall": 0,
+              "precision": null
+            }
+          },
+          "brier": 0.6455957313030067,
+          "logloss": 1.0744563080167093,
+          "balanced_accuracy": null
+        },
+        "balanced_nonlinear": {
+          "requested": 8,
+          "scored": 8,
+          "correct": 2,
+          "confusion_order": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "confusion": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              0,
+              3,
+              1
+            ]
+          ],
+          "directions": {
+            "down": {
+              "actual": 0,
+              "calls": 1,
+              "hits": 0,
+              "missed": 0,
+              "false_calls": 1,
+              "recall": null,
+              "precision": 0
+            },
+            "flat": {
+              "actual": 4,
+              "calls": 4,
+              "hits": 1,
+              "missed": 3,
+              "false_calls": 3,
+              "recall": 0.25,
+              "precision": 0.25
+            },
+            "up": {
+              "actual": 4,
+              "calls": 3,
+              "hits": 1,
+              "missed": 3,
+              "false_calls": 2,
+              "recall": 0.25,
+              "precision": 0.3333333333333333
+            }
+          },
+          "brier": 0.6538356082001284,
+          "logloss": 1.0745122659575272,
+          "balanced_accuracy": null
+        }
+      },
+      "ids": [
+        "b498a15e4efbb77b598fb7e3062170ec6368569354c8533307c2b5564db4e9e7",
+        "5359b3e210fee57420c459b7ebd739a7412d32d02967fe0a5724fc0ecde93788",
+        "dba4679aa95e7d2ff33c56ad7e9fa513783e27a1136dec16f83c009465ced22a",
+        "3a3b3f19744eecdfe40666e9f4c4fea2b31439dec6ba8b765b4c9b39ce79c36e",
+        "0de7b1595f284ed1ccfc53768f40b827dd7f3ae4bc51e6461ff44fb8d3512a87",
+        "125bfa76c4aee5343e67c6d0c9f2a0898ea50c2c8391e41f5cc99148ae3de979",
+        "921d0aa59d46fab079e28926b32f4ffdd368c829965620d8f300667f170af751",
+        "40fd2c2d258e29c6c5c5faa0dc1d2674f0cd16899a13656912a1e9c6551813a6"
+      ]
+    }
+  },
+  "decision": "No promotion: balanced_linear on intraday improves up recall but down recall unchanged and down precision falls versus incumbent, although above observed down base rate + 2pp. Minimum per-group sample and day gates fail. Daily no actual down sample; cannot establish bilateral improvement. Do not combine daily and intraday or count correlated targets as independent days.",
+  "production": {
+    "scored": 1051,
+    "correct": 423,
+    "last_core_generated_at": "2026-12-08T07:04:58.374133+00:00",
+    "latest_audit": 50714303750,
+    "latest_accuracy_audit_failed": 50741276355
+  },
+  "external_crosscheck": {
+    "url": "https://www.slist.kr/news/articleView.html?idxno=791412",
+    "published_local": "2026-12-21 15:36",
+    "match": "KOSPI open 5212.94 / close 5290.34 and KOSDAQ close 759.20 match provider to displayed precision; not independent raw exchange records",
+    "al_robot_url": "https://kr.investing.com/equities/al-robot-co.ltd.-historical-data",
+    "al_robot_observation": "2026-12-21 displayed 24250 close, volume 558.12K; no independently verified venue scope, no replacement"
+  },
+  "limits": [
+    "Both cohorts from unofficial Yahoo same-provider data, public or human delivery not proved, quotes/cost/risk not verified",
+    "Old 2520 targets consumed; Nov artifact list empty; no rerun",
+    "Known chart unavailable 471800; earlier chart-window and source discrepancy research read; no duplicate retry or safety-gate relaxation",
+    "US 12 target results not matured at run cutoff",
+    "No completed utility gate; preserve historical errors"
+  ],
+  "new_model_hypotheses": 0,
+  "new_model_trials": 0,
+  "new_learning_credited": 0,
+  "operating_replacements": 0,
+  "timing_utility": "not_proven"
+}
