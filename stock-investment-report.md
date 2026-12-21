@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-21T02:46:07.817221+09:00
+- 계산일: 2026-12-21T19:27:09.048257+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,10 +34,10 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [장·단기 금리차로 증시 예측 한계…관건은 '정책 공조' (한상춘의 국제경제 읽기) - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE95OWdNcTFQdjJHYzczNkFyM1cyb3V2YmpINFVtNlBIaEJJWjU0cDdoUGlaQkhuUXZVaV83Nm1qWnNFR1Zlc1JxLUE3RENYakZOd3UwX2t0VUxPdw?oc=5)
-- [산타랠리 올까? 다음주 국내증시, 미국증시 전망 (12/21~12/25) - 네이버 프리미엄콘텐츠](https://news.google.com/rss/articles/CBMigwFBVV95cUxQbC1qZDlJTUNqSzJrbUNmSlFJWm1DMTRlOFMtQ1FZQXI2U19XQzNmQTFSUVNkNnhKRDdTRl9kLVN2WV9VbVZXdWNFTmhYSjdJSVlJSXFiejRuNjVkdV9JalNxc2t0YUtPemQ5eGNBQ3N1cG5HOC16SWdjcVliQmhKNUJpaw?oc=5)
-- [HBM 미세결함 잡는 '테라헤르츠'가 뜬다 - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE1kTEo4bkx1QWZHWGhHcWs3cG1MaHJQLXZrMTA0aGNMcEhWdUZKTWdsLVRudXJVaXoxU3MtOHRMNUVuVFV3c1BVUHkySFFDQlQzOWllV3h1alBlQQ?oc=5)
-- [中 출하 멈춘 엔비디아, 주가는 12% 급등…왜 : 네이버 블로그 - Naver Blog](https://news.google.com/rss/articles/CBMijwFBVV95cUxQdVM4b1N0Qk54eklIOUZvSnhORGJfTlZ1bXNBcThTSUFIN0hrZjNselpZbFZibTRkMEVXTkFjYkVYWl9HZEZ4UnJNRGc5Vy1UenNUUDVHNDJtWnZhT3o3SG9IbkcxNGVRTDJpWkRXcTV0NFA2Y3k1eUU3a0VkNWNtaEVnT3QtenlrUDMyS1RCMA?oc=5)
+- [미국 내년 1월 금리 인상 가능성 83.8%…아시아 증시는 상승 출발 - 뉴스워커](https://news.google.com/rss/articles/CBMicEFVX3lxTE12V1dCRFpFNnZqUkhtTlZiMjNZT1FkRk8tNVo0eGhYR0JDeC1zak5ubXBqOXpUTThrZUtNUEM0Tl9lZFJxRVRJS2hKYVBLYTBVWXpCNDg4VEYwUDFmTW4wUExNanQxVHNmQXpCTUI4NjTSAXRBVV95cUxNNHRORzRQX01TUkw5dTZTWFNISG9IRjBKVVVYTUJ3MlZMS0x0MDlZOUxEekYzYmVqOFNJalRJVWR6cWdvLVNxZlBkSFFlQmhYUG5LbTdTMGMxa205WDd6SFZ4ZGg4N0lCZ1JDUzhQR2ZyMVFlWQ?oc=5)
+- [(KFT 모닝 브리프) 2026.12.21 — 오늘 꼭 알아야 할 국내외 경제뉴스 - 한국금융신문](https://news.google.com/rss/articles/CBMifEFVX3lxTFBJdldVS1k0UnNwRDVtNWdiYjNVaVlJX0g3aHdMcDBJQ0Y1OXhGUDRtY1ZoV0RtUVpVc05Na3BGbWVHRlUzenZqcWdwOHp2LV9veGhpX05MWDFqLTlTSXdiMDYwRGMxS1ZMYkM0NGtzWUh5eDJLckF6VGxVZ2I?oc=5)
+- [HBM4 시대, 메모리 판도 바뀐다..삼성전자 내년 출하량 1위 전망 - 포쓰저널](https://news.google.com/rss/articles/CBMiZEFVX3lxTE5IVHJ5cTl6UmkzTUlEQV9kOW9sY1FYMms3bXRzczZETnVwNkZRVVE3VEFtWHFoRGZsNlJfYkdzVVRZSkV1Q0JHSkJTeWVLVUIxMGFzQ3dUZGRsSEhjS0gxTVJwVnU?oc=5)
+- [(곽노정 2기 시험대①) SK하이닉스…엔비디아 쏠림 풀어야 - 자본시장뉴스](https://news.google.com/rss/articles/CBMiaEFVX3lxTFB4TFFBMk1PWWxicmoteW5FeVZsNEdFWUpaakRJenFObW42Vm5YMjRyaENyN1hUaTM2UjhSc2N1bFRtQ0l2SHpvZmR1NzdoVDVGQW9vbGZRanRORmpwWUNLRWl3SHFsRDYt?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
