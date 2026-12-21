@@ -1,0 +1,138 @@
+name: Research fixed KR afternoon intraday maturity check
+on:
+  push:
+    branches: [research/rejected-50733704243-maturity-20261221]
+    paths: [.github/workflows/research-rejected-50733704243-maturity.yml]
+permissions:
+  contents: write
+jobs:
+  maturity:
+    if: github.repository == 'Ohoredingdong/Notion' && github.ref == 'refs/heads/research/rejected-50733704243-maturity-20261221'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install only existing price reader and calendar dependencies
+        run: pip install 'yfinance==0.2.66' 'exchange-calendars==4.13.1' 'pandas>=2.2,<3'
+      - name: Score only fixed first eight targets using exact completed bars; no model fit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/maturity
+          python - <<'PY'
+          from pathlib import Path
+          import json,hashlib,math
+          from datetime import datetime,timezone,timedelta
+          from collections import Counter
+          from decimal import Decimal
+          import yfinance as yf
+          import pandas as pd
+          import exchange_calendars as xc
+          prefix=Path('docs/experiments/evidence/rejected-50733704243')
+          raw=(prefix/'stock-forecast-ledger.jsonl').read_bytes()
+          assert hashlib.sha256(raw).hexdigest()=='fa143d6f99a7d205572f3b346c6b8f78466e06563e309a5f851a0f68b7e97f10'
+          rows=[json.loads(x) for x in raw.splitlines()]
+          rows=[r for r in rows if r['market']=='KR' and r['mode']=='intraday']
+          assert len(rows)==8 and len({r['id'] for r in rows})==8
+          assert {r['symbol'] for r in rows}=={'000660.KS','005380.KS','005930.KS','035420.KS','207940.KS','403870.KQ','^KQ11','^KS11'}
+          start=pd.Timestamp('2026-12-21T05:30:00Z'); end=pd.Timestamp('2026-12-21T06:00:00Z')
+          now=datetime.now(timezone.utc)
+          assert now >= end.to_pydatetime()
+          cal=xc.get_calendar('XKRX',start='2026-01-01',end='2026-12-31')
+          day=cal.date_to_session('2026-12-21',direction='none')
+          assert cal.session_open(day)<=start<end<=cal.session_close(day)
+          expected=list(pd.date_range(start,periods=6,freq='5min'))
+          cls=['down','flat','up']
+          results=[]; source=[]
+          for r in rows:
+              assert r['status']=='research_prediction' and not r['delivery_verified'] and not r['recommendation']
+              assert pd.Timestamp(r['observed_until'])<=pd.Timestamp(r['received_at'])<=pd.Timestamp(r['issued_at'])<start
+              assert pd.Timestamp(r['target']['start'])==start and pd.Timestamp(r['target']['end'])==end
+              probs={'active':r['probabilities'],'baseline':r['frozen_baseline_probabilities'],'adaptive':r['online_learning']['challenger_probabilities']}
+              probs.update({k:v['probabilities'] for k,v in r['directional_specialists']['candidates'].items()})
+              assert set(probs)=={'active','baseline','adaptive','movement_then_direction','balanced_linear','balanced_nonlinear'}
+              assert all(set(p)==set(cls) and all(math.isfinite(p[k]) and 0<=p[k]<=1 for k in cls) and abs(sum(p.values())-1)<1e-8 for p in probs.values())
+              assert max(cls,key=r['probabilities'].get)==r['direction']
+              out={'id':r['id'],'symbol':r['symbol'],'target':r['target'],'issued_at':r['issued_at'],'band_pct':r['neutral_band_pct'],'probabilities':probs,'active_direction':r['direction'],'status':'unconfirmed','public_before_target_verified':False,'human_receipt_verified':False,'exchange_authenticated':False}
+              evidence={'symbol':r['symbol'],'source':'Yahoo via yfinance; prepost=False; unofficial','request':{'start':'2026-12-21','end':'2026-12-22','interval':'5m','auto_adjust':False,'actions':False,'prepost':False},'bars':[]}
+              try:
+                  frame=yf.Ticker(r['symbol']).history(start='2026-12-21',end='2026-12-22',interval='5m',auto_adjust=False,actions=False,prepost=False,timeout=18,raise_errors=True)
+                  received=datetime.now(timezone.utc)
+                  evidence['received_at']=received.isoformat()
+                  assert isinstance(frame.index,pd.DatetimeIndex) and frame.index.tz is not None
+                  for ts,row in frame.iterrows():
+                      t=ts.tz_convert('UTC')
+                      if not start<=t<end: continue
+                      vals={k:str(row[k.capitalize()]) for k in ('open','high','low','close','volume')}
+                      evidence['bars'].append({'start':t.isoformat(),**vals})
+                  bars=sorted(evidence['bars'],key=lambda x:x['start'])
+                  if [pd.Timestamp(x['start']) for x in bars]!=expected: raise ValueError('missing_or_duplicate_exact_five_minute_bars')
+                  for b in bars:
+                      o,h,l,c=[Decimal(b[k]) for k in ('open','high','low','close')]
+                      if not all(x.is_finite() and x>0 for x in (o,h,l,c)) or h<max(o,c) or l>min(o,c) or h<l: raise ValueError('invalid_ohlc')
+                  assert end.to_pydatetime()<=received-timedelta(seconds=5)
+                  o,c=Decimal(bars[0]['open']),Decimal(bars[-1]['close'])
+                  ret=(c/o-1)*100; band=Decimal(str(r['neutral_band_pct']))
+                  actual='up' if ret>band else 'down' if ret< -band else 'flat'
+                  out.update(status='same_provider_observed_research_only',actual=actual,open=str(o),close=str(c),return_pct=str(ret),evaluated_at=received.isoformat())
+              except Exception as exc:
+                  evidence['error_type']=type(exc).__name__
+                  if isinstance(exc,ValueError) and str(exc) in ('missing_or_duplicate_exact_five_minute_bars','invalid_ohlc'): evidence['reason']=str(exc)
+              results.append(out); source.append(evidence)
+          report={'frozen_run':50733704243,'frozen_commit':'9ce4b4ae0bcccd971c341271a5e0c902923daf64','scope':'8 first nonoverlapping KR intraday targets; no operational append or promotion','target_start':str(start),'target_end':str(end),'evaluated_at':datetime.now(timezone.utc).isoformat(),'requested':8,'scored':sum('actual' in x for x in results),'new_model_trials':0,'exchange_authenticated':False,'actual_delivery_verified':False,'timing_utility':'not_proven','results':results,'metrics':{}}
+          for method in probs:
+              scored=[x for x in results if 'actual' in x]
+              pairs=[(x['actual'],max(cls,key=x['probabilities'][method].get)) for x in scored]
+              cm=[[sum(a==i and p==j for a,p in pairs) for j in cls] for i in cls]
+              dirs={}
+              for i,k in enumerate(cls):
+                  a=sum(cm[i]); p=sum(row[i] for row in cm); hit=cm[i][i]
+                  dirs[k]={'actual':a,'calls':p,'correct':hit,'missed':a-hit,'false_calls':p-hit,'recall':hit/a if a else None,'precision':hit/p if p else None}
+              report['metrics'][method]={'confusion_order':cls,'confusion':cm,'directions':dirs,'correct':sum(cm[i][i] for i in range(3)),'n':len(scored),'brier':sum(sum((x['probabilities'][method][k]-(k==x['actual']))**2 for k in cls) for x in scored)/len(scored) if scored else None}
+          Path('/tmp/maturity/report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+          Path('/tmp/maturity/provider-bars.json').write_text(json.dumps(source,indent=2,ensure_ascii=False)+'\n')
+          print('FIXED_RESEARCH_MATURITY',json.dumps({'requested':8,'scored':report['scored'],'metrics':report['metrics']},ensure_ascii=False))
+          PY
+      - name: Independent Node recomputation from preserved source bars and frozen vectors
+        run: |
+          node <<'JS'
+          const fs=require('fs'),assert=require('assert');
+          const report=JSON.parse(fs.readFileSync('/tmp/maturity/report.json'));
+          const src=JSON.parse(fs.readFileSync('/tmp/maturity/provider-bars.json'));
+          const cls=['down','flat','up'];
+          assert.equal(report.results.length,8); assert.equal(src.length,8);
+          for(const r of report.results){
+            if(!r.actual)continue;
+            const b=src.find(s=>s.symbol===r.symbol).bars.sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
+            assert.equal(b.length,6); for(let i=0;i<6;i++)assert.equal(Date.parse(b[i].start),Date.parse(r.target.start)+i*300000);
+            const o=Number(b[0].open),c=Number(b[5].close),delta=(c-o)*100,threshold=o*r.band_pct;
+            assert.equal(delta>threshold?'up':delta< -threshold?'down':'flat',r.actual);
+          }
+          for(const [method,m] of Object.entries(report.metrics)){
+            const cm=cls.map(()=>[0,0,0]); let sum=0,n=0;
+            for(const r of report.results){if(!r.actual)continue;const p=r.probabilities[method],call=cls.reduce((a,b)=>p[b]>p[a]?b:a);cm[cls.indexOf(r.actual)][cls.indexOf(call)]++;sum+=cls.reduce((s,k)=>s+(p[k]-(k===r.actual))**2,0);n++;}
+            assert.deepStrictEqual(cm,m.confusion);assert.equal(n,m.n);assert.equal(cm.reduce((s,row,i)=>s+row[i],0),m.correct);
+            if(n)assert(Math.abs(sum/n-m.brier)<1e-10);
+          }
+          console.log('INDEPENDENT_FROZEN_SCORE_OK',report.scored,'of',report.requested);
+          JS
+      - name: Preserve research-only result and exact provider bars
+        run: |
+          set -euo pipefail
+          dest=docs/experiments/evidence/rejected-50733704243-maturity-20261221
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          cp /tmp/maturity/report.json /tmp/maturity/provider-bars.json "$dest/"
+          git add -- "$dest"
+          test "$(git diff --cached --name-only | wc -l)" = 2
+          git -c user.name='research-evidence[bot]' -c user.email='research-evidence[bot]@users.noreply.github.com' commit -m 'Preserve fixed eight target same-provider maturity evidence; no model change'
+          git push origin HEAD:refs/heads/research/rejected-50733704243-maturity-20261221
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fixed-kr-intraday-maturity-50733704243
+          path: /tmp/maturity
+          retention-days: 30
