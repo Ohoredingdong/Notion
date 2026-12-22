@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-22T06:43:15.420523+09:00
+- 계산일: 2026-12-22T19:08:41.589085+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,10 +34,10 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
+- [(기획) 강달러·외인 12일째 이탈…고금리에 흔들리는 증시·환율 - 매일일보](https://news.google.com/rss/articles/CBMiZEFVX3lxTE5zQk9RRmZMbjF2VHNTMVNVRWxQOGY5RUtrTld3YTI1OTJSa3RFOFhRN3FkSnhyN29kbGE0S1ZjX0drcG1xMXNmck9tTjNzOGlnYjNVUVYwcFBPRU90T0xoMUFCTXE?oc=5)
 - [다시 고개 드는 AI주 강세론…월가, 일제히 랠리 베팅(박신영의 개장전 요것만) - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE0yYkhfalcyNFpyM1U2Yl9LMllSRDYwNnpQV3pKQ0VwQ1U5UHpPUFRhcjBCZlF0RWwzXzFFM3dVV1QweW9Ca2JMX01XS2diaFozdHgtSlNNZ0tCdw?oc=5)
-- [“연준은 잘못된 싸움 중 … 금리 올라도 AI인프라는 순항한다” - 매일경제](https://news.google.com/rss/articles/CBMiUkFVX3lxTE5CQ2RyNElQRVBYZWNHVDNKMnlWNXQzVVJLcElGZVltbUZtTU42TzE1VEhXTmVJS25zM0hYX2V2N1hDLVRhczVjNGNOWTZxUXBSSEE?oc=5)
-- [AI 데이터센터 투자 확산…삼성전자·SK하이닉스 다음 수혜주는? - 핀포인트뉴스](https://news.google.com/rss/articles/CBMic0FVX3lxTE9iTnF5QlBhanhVVTZFanpIakVPUDNaeV9XOVkyRlozVHljMno5ZmpqVjU3bzd2NFlaXzdoS0NweTZpQThPNWl2UFpTemhwUWxpRjlienFrT2cwcUJVaHNMVWgwWWhUREVRaW5WVTBrbUc5dVHSAXdBVV95cUxOdGt6c0tRclBhZGNiVzZKREh3VGRZdXJlNlhrOExQazlDaHdJOC1HaVBtY29SUEN0cFJpWGJzTVdNNXU4VmZLVDVtcHdpYmpUVXhybHNibWFXLU1DNVhGNlVYUWk2SjhmZ2JXOWhuNVRCOEkwVlN2TQ?oc=5)
-- [(곽노정 2기 시험대①) SK하이닉스…엔비디아 쏠림 풀어야 - 자본시장뉴스](https://news.google.com/rss/articles/CBMiaEFVX3lxTFB4TFFBMk1PWWxicmoteW5FeVZsNEdFWUpaakRJenFObW42Vm5YMjRyaENyN1hUaTM2UjhSc2N1bFRtQ0l2SHpvZmR1NzdoVDVGQW9vbGZRanRORmpwWUNLRWl3SHFsRDYt?oc=5)
+- [마이크론, 엔비디아와 차세대 HBM4E 개발…HBM5 시장까지 기술 경쟁 확대 - 제민일보](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1wWGk1c09iOTUtU0RLYUp0cEtRZy10T0xyTVpoRG9SbmVvOElCS0NMUmxPcmdxbjNUY0NoT0xwRngwLVVaOTljV2czbGxiWmVnalZQV3N3Zk56c3FIcno3MTF4TmtCNUk?oc=5)
+- [(2026 IT 결산) 삼성전자·SK하이닉스, 반도체 장기계약의 이면 - 뉴스로드](https://news.google.com/rss/articles/CBMia0FVX3lxTFBHQzBfbk9RT1dGUjdRSktXUUVGcWFzaVI0SUFtbWplTkpDZi1ZN3hrY3Uwa2dVLW90RTZmelJPN3MtWE9tUjRtNVJDenJIazJObmg5aFo3cGFxdHJEVE1OOU1hWFc2TEI3LTB30gFvQVVfeXFMTzdBUUVadlhoRkVGdG1KeGk0OHhaeTJqOUxHWHRta3p2ZW1ySmc4TGFjU3hHQk8wTG5vd0pWNDAzYXhLY05NRlRlTURQd1hxcndkckFxSVBpR3VHSkZyS28xRl9WNEpicGp5OF93eXEw?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
