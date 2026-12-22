@@ -1,0 +1,96 @@
+name: Research retain rejected 50970038409 evidence
+on:
+  push:
+    branches: [research/rejected-50970038409-retention]
+    paths: [.github/workflows/research-rejected-50970038409-retention.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  retain:
+    if: github.repository == 'Ohoredingdong/Notion' && github.ref == 'refs/heads/research/rejected-50970038409-retention'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and retain exact rejected append
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/17510022081/zip > /tmp/evidence.zip
+          git fetch origin c3c0caa3b69fc4a820c3323af0b8734ad65969ba 68d7fefeba33961158227c09ff3026cc16cd5400 6dcccffa6a98d36ab301deb506a32a656a1f8a41
+          python - <<'PY'
+          import collections,datetime,hashlib,json,math,re,subprocess,zipfile
+          from decimal import Decimal
+          from pathlib import Path
+          root=Path('docs/experiments/evidence/rejected-50970038409')
+          assert not root.exists()
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          git=lambda b:hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()
+          ts=datetime.datetime.fromisoformat
+          key=lambda r:(r['symbol'],r['mode'],r['target']['start'],r['target']['end'])
+          rows=lambda b:[json.loads(l) for l in b.splitlines()]
+          spec={
+            'stock-forecast-ledger.jsonl':(1226,'772997e626f93f3b61f9d175dafb896cfe714e47',20,'ea82054f465e7b3b048a591e28e3605c029e9c6354f6492503a092b60c60aac0'),
+            'stock-forecast-outcomes.jsonl':(1168,'6639521d9a2adf27f4dfbebc3c417b4fde5460fa',20,'388f502eb27a6ae71c161a5baea473c6aa07859042c1f8a2a846d73c7d52d5f8'),
+            'stock-forecast-learning-events.jsonl':(1051,'ba61549030d51bf11cff0acf496f02b7c98c38d6',20,'37812f37555c26b4ffd6a31979cb83a34438cc46f09aaffe337cc73848934aaa'),
+            'stock-forecast-attempts.jsonl':(6744,'31e67864d78bd20af82a5f9b307d3a69e2602cc1',40,'a518e25d22ffbb3d3095a201501ffa6b19185b0742da561d29fea58d7603ec6c')}
+          digest='e574b558a112806d97b39156b5314ce9e20e5522c5f3ee4e8266eeb39ba3fa8e'
+          assert sha(Path('/tmp/evidence.zip').read_bytes())==digest
+          secret=re.compile(rb'github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}|[?&](?:api_key|apikey|access_token|auth_token|token|signature|crumb)=[^&\s"\x27]+',re.I)
+          with zipfile.ZipFile('/tmp/evidence.zip') as z:
+              assert z.testzip() is None
+              pending={}
+              for name,(n,old,m,append_digest) in spec.items():
+                  lines=z.read(name).splitlines(keepends=True)
+                  assert len(lines)==n+m and git(b''.join(lines[:n]))==old and git(Path(name).read_bytes())==old
+                  data=b''.join(lines[n:]);assert sha(data)==append_digest and not secret.search(data)
+                  pending[name]=data
+              assert git(z.read('stock-forecast-deliveries.jsonl'))==git(Path('stock-forecast-deliveries.jsonl').read_bytes())=='b6e0bd04eae4ed33cb2f8b494caceb5ae82b718e'
+              L=rows(z.read('stock-forecast-ledger.jsonl'));O=rows(z.read('stock-forecast-outcomes.jsonl'))
+          lookup={r['id']:r for r in L};assert len(lookup)==len(L)
+          new={key(r):r for r in L[-20:]};assert len(new)==20
+          refs={50806250339:'c3c0caa3b69fc4a820c3323af0b8734ad65969ba',50881666631:'68d7fefeba33961158227c09ff3026cc16cd5400',50905018072:'6dcccffa6a98d36ab301deb506a32a656a1f8a41'}
+          def prev(run,name):return rows(subprocess.check_output(['git','show',f'{refs[run]}:docs/experiments/evidence/rejected-{run}/{name}']))
+          prior=[r for run in refs for r in prev(run,'stock-forecast-ledger.jsonl')]
+          prev_keys={key(r) for r in L[:-20]+prior if r.get('target')}
+          repeats=set(new)&prev_keys
+          assert len(repeats)==12 and all(k[1]=='daily' for k in repeats)
+          fresh=set(new)-repeats
+          assert len(fresh)==8 and all(k[1]=='intraday' for k in fresh)
+          assert not any(k[:2]==p[:2] and ts(k[2])<ts(p[3]) and ts(p[2])<ts(k[3]) for k in fresh for p in prev_keys)
+          for r in new.values():
+              assert r['source_run_id']=='50970038409'
+              assert ts(r['trained_through'])<=ts(r['calibrated_through'])<=ts(r['observed_until'])<=ts(r['received_at'])<=ts(r['issued_at'])<ts(r['target']['start'])<ts(r['target']['end'])
+              assert not r['delivery_verified'] and not r['recommendation'] and not r['strict_green_override']
+              vectors=[r['probabilities'],r['frozen_baseline_probabilities'],r['online_learning']['challenger_probabilities']]+[v['probabilities'] for v in r['directional_specialists']['candidates'].values()]
+              assert len(vectors)==6
+              for v in vectors:assert set(v)=={'up','down','flat'} and all(math.isfinite(x) and 0<=x<=1 for x in v.values()) and abs(sum(v.values())-1)<1e-8
+              assert r['direction']==max(r['probabilities'],key=r['probabilities'].get)
+          for o in O:
+              r=lookup[o['id']];ret=(Decimal(str(o['target_close']))/Decimal(str(o['target_open']))-1)*100
+              b=Decimal(str(r['neutral_band_pct']));a='up' if ret>b else 'down' if ret< -b else 'flat'
+              assert a==o['actual'] and r['direction']==o['predicted'] and (a==r['direction'])==o['correct']
+              assert abs(float(ret)-o['return_pct'])<1e-8
+              assert abs(sum((r['probabilities'][c]-(a==c))**2 for c in ('up','flat','down'))-o['brier_loss'])<1e-8
+          assert not set(new)&{key(o) for o in O}
+          fields=('target_open','target_close','actual','predicted','correct','return_pct','brier_loss')
+          compare=lambda rs:{o['id']:[o[k] for k in fields] for o in rs}
+          assert compare(O[-20:])==compare(prev(50905018072,'stock-forecast-outcomes.jsonl'))
+          assert {r['id'] for r in rows(pending['stock-forecast-learning-events.jsonl'])}=={r['id'] for r in prev(50905018072,'stock-forecast-learning-events.jsonl')}
+          assert collections.Counter(new[k]['direction'] for k in fresh)=={'down':5,'flat':3}
+          assert collections.Counter(r['status'] for r in rows(pending['stock-forecast-attempts.jsonl']))=={'no_call':20,'research_prediction':20}
+          manifest={'pinned_main':'5737cd5a2968b8d6bcd2b1dab87b6db55dba26b7','source_run':50970038409,'artifact':17510022081,'zip_sha256':digest,'purpose':'Research evidence only, rejected publication','vectors_checked':120,'outcomes_arithmetic_checked':1188,'new_nonoverlap_targets':[list(k) for k in sorted(fresh)],'reissued_targets':[list(k) for k in sorted(repeats)],'new_directions':{'up':0,'down':5,'flat':3},'uncertain_new':8,'no_call_attempts':20,'staged_repeat_outcomes':20,'operating_scored':1051,'operating_correct':423,'new_model_trials':0,'new_training_credited':0,'accepted_new_scores':0,'append_sha256':{k:sha(v) for k,v in pending.items()},'timing_utility':'not_proven','external_exchange_verified':False,'human_receipt_verified':False,'publication_error':'Invalid stored daily price series','limits':'KR intraday targets ended by 14:00 KST; exact exchange endpoints absent. US reissues never replace first frozen calls. Daily/intraday groups separate; cross-mode overlap not independent. Dec22 KR daily target pending at 14:48. No new model or root-cause fix. Public prices checked but not substituted. No operating writes.'}
+          root.mkdir(parents=True)
+          for name,data in pending.items():(root/name).write_bytes(data)
+          (root/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          print('VERIFIED_REJECTED_EVIDENCE',json.dumps(manifest))
+          PY
+          dest=docs/experiments/evidence/rejected-50970038409
+          git add -- "$dest"
+          test "$(git diff --cached --name-only | wc -l)" -eq 5
+          test -z "$(git diff --cached --name-only | grep -v "^$dest/" || true)"
+          git -c user.name='research-evidence[bot]' -c user.email='research-evidence[bot]@users.noreply.github.com' commit -m 'Retain rejected 50970038409 exact append with replay checks'
+          git push origin HEAD:refs/heads/research/rejected-50970038409-retention
+          git rev-parse HEAD
