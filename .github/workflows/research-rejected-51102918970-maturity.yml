@@ -1,0 +1,119 @@
+name: Research score matured rejected 51102918970 targets
+on:
+  push:
+    branches: [research/rejected-51102918970-retention]
+    paths: [.github/workflows/research-rejected-51102918970-maturity.yml]
+permissions:
+  contents: read
+jobs:
+  observe:
+    if: github.repository == 'Ohoredingdong/Notion' && github.ref == 'refs/heads/research/rejected-51102918970-retention'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing pinned provider
+        run: pip install 'yfinance==0.2.66' 'pandas>=2.2,<3'
+      - name: One read per frozen target; no model fitting, no publication
+        run: |
+          python - <<'PY'
+          import collections, datetime as dt, hashlib, json, math, pathlib
+          from decimal import Decimal as D
+          import pandas as pd
+          import yfinance as yf
+          # Registered scope: one retrieval per each of the 12 frozen US intraday targets.
+          # No alternate windows/symbols, no retries on missing data, stop on throttling.
+          # No authenticated exchange/receipt/quotes claim. Do not pool with overlapping daily targets.
+          # Fixed comparison: incumbent, baseline, adaptive and all three specialists.
+          # Stop after this one diagnostic run; no training or selection on these labels.
+          root=pathlib.Path('docs/experiments/evidence/rejected-51102918970')
+          raw=(root/'stock-forecast-ledger.jsonl').read_bytes()
+          assert hashlib.sha256(raw).hexdigest()=='f2ace6513500147da4e174ef8dc5e1eed4162c13e47ab727c7d4b595d0276b2d'
+          frozen=[json.loads(l) for l in raw.splitlines()]
+          assert len(frozen)==12 and len({r['symbol'] for r in frozen})==12
+          utc=dt.timezone.utc
+          now=lambda:dt.datetime.now(utc).isoformat()
+          start=pd.Timestamp('2026-12-22T16:30:00Z')
+          end=pd.Timestamp('2026-12-22T17:00:00Z')
+          assert pd.Timestamp.now(tz='UTC')>=end
+          expected=list(pd.date_range(start,end,freq='5min',inclusive='left'))
+          classes=('down','flat','up')
+          def direction(op,cl,b):
+              op,cl,b=map(lambda v:D(str(v)),(op,cl,b))
+              assert op>0 and cl>0 and b>=0
+              ret=(cl/op-1)*100
+              a='up' if ret>b else 'down' if ret< -b else 'flat'
+              delta=(cl-op)*100
+              other='up' if delta>b*op else 'down' if delta< -b*op else 'flat'
+              assert a==other
+              return a,float(ret)
+          assert direction(100,101,1)[0]=='flat' and direction(100,99,1)[0]=='flat'
+          assert direction(100,101.01,1)[0]=='up' and direction(100,98.99,1)[0]=='down'
+          def exact(frame):
+              if frame.empty or frame.index.tz is None: raise ValueError('missing_or_unzoned')
+              f=frame.copy();f.index=f.index.tz_convert('UTC')
+              f=f[(f.index>=start)&(f.index<end)]
+              if list(f.index)!=expected: raise ValueError('missing_duplicate_or_unsorted_bar')
+              rows=[]
+              for t,v in f.iterrows():
+                  o,h,l,c=[float(v[k]) for k in ('Open','High','Low','Close')]
+                  if not all(math.isfinite(q) and q>0 for q in (o,h,l,c)) or not l<=min(o,c)<=max(o,c)<=h: raise ValueError('invalid_ohlc')
+                  rows.append({'bar_start':t.isoformat(),'open':o,'high':h,'low':l,'close':c})
+              return rows
+          fixture=pd.DataFrame({'Open':[100]*6,'High':[101]*6,'Low':[99]*6,'Close':[100]*6},index=expected)
+          assert len(exact(fixture))==6
+          for bad in (fixture.iloc[:-1],pd.concat([fixture,fixture.iloc[-1:]])):
+              try:exact(bad)
+              except ValueError:pass
+              else:raise AssertionError('gap or duplicate not rejected')
+          rows=[];stopped=False
+          for r in frozen:
+              sym=r['symbol'];assert r['market']=='US' and r['mode']=='intraday'
+              assert pd.Timestamp(r['target']['start'])==start and pd.Timestamp(r['target']['end'])==end
+              assert pd.Timestamp(r['observed_until'])<=pd.Timestamp(r['received_at'])<=pd.Timestamp(r['issued_at'])<start
+              assert not r['delivery_verified'] and not r['recommendation']
+              v={'id':r['id'],'symbol':sym,'target':r['target'],'issued_at':r['issued_at'],'band_pct':r['neutral_band_pct'],'original_direction':r['direction'],'public_delivery_verified':False}
+              rows.append(v)
+              if stopped:
+                  v['status']='not_attempted_rate_limit';continue
+              v['requested_at']=now()
+              try:
+                  f=yf.Ticker(sym).history(start='2026-12-22',end='2026-12-23',interval='5m',auto_adjust=False,prepost=False,actions=False,timeout=15,raise_errors=True)
+                  v['received_at']=now()
+                  bars=exact(f);actual,ret=direction(bars[0]['open'],bars[-1]['close'],r['neutral_band_pct'])
+                  v.update(status='observed_unofficial_provider',bars=bars,actual=actual,return_pct=ret,evaluated_at=now())
+                  methods={'incumbent':r['probabilities'],'frequency':r['frozen_baseline_probabilities'],'adaptive':r['online_learning']['challenger_probabilities']}
+                  methods.update({k:c['probabilities'] for k,c in r['directional_specialists']['candidates'].items()})
+                  v['methods']={}
+                  for k,p in methods.items():
+                      assert set(p)==set(classes) and all(math.isfinite(x) and 0<=x<=1 for x in p.values()) and abs(sum(p.values())-1)<1e-8
+                      call=max(classes,key=p.get)
+                      if k=='incumbent':assert call==r['direction']
+                      v['methods'][k]={'direction':call,'correct':call==actual,'brier':sum((p[c]-(c==actual))**2 for c in classes),'log_loss':-math.log(max(p[actual],1e-15))}
+              except Exception as exc:
+                  v.pop('bars',None);v.pop('actual',None);v.pop('methods',None)
+                  v['status']='unavailable';v['error_class']=type(exc).__name__
+                  if 'ratelimit' in type(exc).__name__.lower() or '429' in str(exc):stopped=True
+          report={'source_run':51102918970,'frozen_sha256':hashlib.sha256(raw).hexdigest(),'generated_at':now(),'source':'Yahoo via yfinance 0.2.66; unofficial, delayed, 5-minute regular-session bars','status_counts':dict(collections.Counter(v['status'] for v in rows)),'rows':rows,'new_model_trials':0,'new_training':0,'operational_score_changed':False,'human_receipt_verified':False,'external_exchange_verified':False,'overlaps_daily':12,'timing_utility':'not_proven'}
+          obs=[v for v in rows if v['status']=='observed_unofficial_provider'];metrics={}
+          for method in ('incumbent','frequency','adaptive','movement_then_direction','balanced_linear','balanced_nonlinear'):
+              cm={a:{b:0 for b in classes} for a in classes}
+              for v in obs:cm[v['actual']][v['methods'][method]['direction']]+=1
+              metrics[method]={'samples':len(obs),'correct':sum(cm[a][a] for a in classes),'matrix_actual_by_call':cm,'directions':{}}
+              for c in classes:
+                  hits=cm[c][c];actual=sum(cm[c].values());calls=sum(cm[a][c] for a in classes)
+                  metrics[method]['directions'][c]={'actual':actual,'calls':calls,'hits':hits,'missed':actual-hits,'false_calls':calls-hits,'recall':hits/actual if actual else None,'precision':hits/calls if calls else None}
+          report['metrics']=metrics
+          pathlib.Path('/tmp/maturity-51102918970.json').write_text(json.dumps(report,indent=2,allow_nan=False))
+          print(json.dumps({'status_counts':report['status_counts'],'metrics':metrics},allow_nan=False))
+          PY
+      - name: Preserve research result only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: matured-rejected-51102918970-research-only
+          path: /tmp/maturity-51102918970.json
+          if-no-files-found: error
