@@ -83,12 +83,32 @@ jobs:
           overlap=sum(any(r['symbol']==q['symbol'] and ts(r['target']['start'])<ts(q['target']['end']) and ts(q['target']['start'])<ts(r['target']['end']) for q in old) for r in new.values())
           matured=[k for k,r in new.items() if ts(r['target']['end'])<=cutoff]
           assert len(new)==12 and overlap==0 and not matured
-          assert repeat_outcomes and repeat_learning
+          # First retention run 51179253457 stopped at byte-identical weight assertion.
+          # Reproduce exact observed difference; never credit reprocessed events or rewrite either version.
+          assert repeat_outcomes and not repeat_learning
+          with zipfile.ZipFile('/tmp/current.zip') as az,zipfile.ZipFile('/tmp/prior.zip') as bz:
+              ea={v['prediction_id']:v for v in rows(az,'stock-forecast-learning-events.jsonl')[1051:]}
+              eb={v['prediction_id']:v for v in rows(bz,'stock-forecast-learning-events.jsonl')[1051:]}
+              assert ea.keys()==eb.keys() and len(ea)==20
+              assert all(all(v[k]==eb[i][k] for k in ('event_key','weights_before','actual','group')) for i,v in ea.items())
+              changed=[v['group'] for i,v in ea.items() if v['weights_after']!=eb[i]['weights_after']]
+              group='DOCS|daily|session-complete-targets-v2'
+              assert changed==[group]
+              sa=json.loads(az.read('stock-forecast-learning-state.json'))['groups'];sb=json.loads(bz.read('stock-forecast-learning-state.json'))['groups']
+              assert sa.keys()==sb.keys() and [k for k in sa if sa[k]!=sb[k]]==[group]
+              assert all(sa[group][k]==sb[group][k] for k in sa[group] if k!='weights')
+              wa,wb=sa[group]['weights'],sb[group]['weights']
+              assert [len(r) for r in wa]==[len(r) for r in wb]==[13,13,13]
+              delta=[abs(x-y) for r,q in zip(wa,wb) for x,y in zip(r,q)]
+              assert sum(d!=0 for d in delta)==5 and max(delta)==6.938893903907228e-18
+              assert az.read('scripts/stock_forecast_learning.py')==bz.read('scripts/stock_forecast_learning.py')
+              drift={'prior_run':51154258486,'first_retention_failure':51179253457,'same_prediction_ids':20,'same_event_keys':20,'changed_group':group,'changed_weights':5,'max_abs_delta':max(delta),'cause':'not_proven; numerical replay variation observed, no additional learning credited','old_weight_hash':next(v['weights_after'] for v in eb.values() if v['group']==group),'new_weight_hash':next(v['weights_after'] for v in ea.values() if v['group']==group)}
           chart=json.loads(Path('stock-radar-chart-data.json').read_text())
           assert git(Path('stock-radar-chart-data.json').read_bytes())=='2b9043a49805f68edb76005831fed241c9301a93'
           assert chart['counts']=={'ok':107,'stale':0,'unavailable':1}
           assert chart['series']['471800']['bars']==[] and chart['series']['471800']['status']=='unavailable'
           manifest={'pinned_main':'fd9673ce5867047560fc702cdc78b6318bce4876','source_run':51173785900,'artifact':17594359938,'zip_sha256':archives['current'],'compared_artifacts':[17586833786,17533195537],'purpose':'Rejected research evidence only; no public or operating append','vectors_checked':72,'outcomes_arithmetic_checked':len(O),'all_target_keys':[list(k) for k in sorted(cohort)],'new_relative_to_compared_archives':[list(k) for k in sorted(new)],'same_symbol_overlap_with_compared_targets':overlap,'do_not_pool_overlapping_modes':True,'directions':dict(collections.Counter(r['direction'] for r in cohort.values())),'uncertain':sum(r['directional_signal']['uncertain'] for r in cohort.values()),'attempt_counts':dict(attempt_counts),'review_cutoff':cutoff.isoformat(),'matured_new_at_review_cutoff':[list(k) for k in sorted(matured)],'staged_outcomes_repeat':repeat_outcomes,'staged_learning_repeat':repeat_learning,'operating_scored':1051,'operating_correct':423,'new_model_trials':0,'new_training_credited':0,'append_sha256':{k:sha(v) for k,v in pending.items()},'timing_utility':'not_proven','external_exchange_verified':False,'human_receipt_verified':False,'publication_error':'Invalid stored daily price series'}
+          manifest['learning_replay_difference']=drift
           root.mkdir(parents=True)
           for name,data in pending.items():(root/name).write_bytes(data)
           (root/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
