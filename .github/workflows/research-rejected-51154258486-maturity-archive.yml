@@ -1,0 +1,95 @@
+name: Research archive verified matured 51154258486 result
+on:
+  push:
+    branches: [research/rejected-51154258486-retention]
+    paths: [.github/workflows/research-rejected-51154258486-maturity-archive.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  retain:
+    if: github.repository == 'Ohoredingdong/Notion' && github.ref == 'refs/heads/research/rejected-51154258486-retention'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preserve exact verified public-price research artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/17598316371/zip > /tmp/maturity.zip
+          python - <<'PY'
+          import hashlib, json, zipfile, pathlib
+          from collections import Counter
+          from decimal import Decimal
+          from datetime import datetime, timedelta
+          import math
+          root=pathlib.Path('docs/experiments/evidence/rejected-51154258486')
+          archive=root/'maturity-51154258486-artifact-17598316371.zip'
+          report=root/'maturity-51154258486-independent-20261223.md'
+          assert not archive.exists() and not report.exists()
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          raw=pathlib.Path('/tmp/maturity.zip').read_bytes()
+          assert sha(raw)=='b570859a81667b0f0087fb6bdc1e87a87d40f5c1f7fb4223a5ee90fc04033d46'
+          frozen=(root/'stock-forecast-ledger.jsonl').read_bytes()
+          assert sha(frozen)=='cc0e2bf0c8d7295a118ee221e27184f4e485319daf0919f80bba2112270cb9bb'
+          L={r['id']:r for r in map(json.loads,frozen.splitlines())};assert len(L)==12
+          with zipfile.ZipFile('/tmp/maturity.zip') as z:
+              assert z.namelist()==['maturity-51154258486.json'] and z.testzip() is None
+              payload=z.read(z.namelist()[0])
+          assert sha(payload)=='6d16d0a909fe3aa519dc3bee3154e14507e5a3ac7dfb29d63309c10338f587b8'
+          R=json.loads(payload);assert R['frozen_sha256']==sha(frozen)
+          assert not R['operational_score_changed'] and not R['human_receipt_verified'] and not R['external_exchange_verified']
+          assert R['new_training']==R['new_model_trials']==0 and R['overlaps_daily']==12
+          C=('down','flat','up'); matrices={}; losses={}; ts=datetime.fromisoformat; names=[]
+          for o in R['rows']:
+              r=L.pop(o['id']);assert o['symbol']==r['symbol'] and o['target']==r['target'] and o['issued_at']==r['issued_at'] and o['band_pct']==r['neutral_band_pct']
+              assert ts(r['observed_until'])<=ts(r['received_at'])<=ts(r['issued_at'])<ts(r['target']['start'])<ts(r['target']['end'])<=ts(o['requested_at'])<=ts(o['received_at'])<=ts(o['evaluated_at'])
+              assert not r['delivery_verified'] and not o['public_delivery_verified'] and o['status']=='observed_unofficial_provider'
+              bars=o['bars'];assert len(bars)==6
+              for i,v in enumerate(bars):
+                  assert ts(v['bar_start'])==ts(r['target']['start'])+timedelta(minutes=5*i)
+                  assert 0<v['low']<=min(v['open'],v['close'])<=max(v['open'],v['close'])<=v['high']
+              op=Decimal(str(bars[0]['open']));cl=Decimal(str(bars[-1]['close']));delta=(cl-op)*100;limit=op*Decimal(str(r['neutral_band_pct']))
+              actual='up' if delta>limit else 'down' if delta< -limit else 'flat'
+              assert actual==o['actual'] and abs(float(delta/op)-o['return_pct'])<1e-10
+              if actual!='flat': names.append((r['symbol'],actual))
+              methods={'incumbent':r['probabilities'],'frequency':r['frozen_baseline_probabilities'],'adaptive':r['online_learning']['challenger_probabilities']}
+              methods.update({k:v['probabilities'] for k,v in r['directional_specialists']['candidates'].items()})
+              for k,p in methods.items():
+                  call=max(C,key=p.get);v=o['methods'][k]
+                  assert call==v['direction'] and (call==actual)==v['correct']
+                  b=sum((p[c]-int(c==actual))**2 for c in C);ll=-math.log(max(p[actual],1e-15))
+                  assert abs(b-v['brier'])<1e-12 and abs(ll-v['log_loss'])<1e-12
+                  matrices.setdefault(k,Counter())[actual,call]+=1; losses.setdefault(k,[]).append((b,ll))
+          assert not L and sorted(names)==[('AMZN','up'),('DOCS','down'),('EXLS','up'),('FN','up'),('TSLA','up'),('^IXIC','up')]
+          for k,m in matrices.items():
+              assert all(m[a,b]==R['metrics'][k]['matrix_actual_by_call'][a][b] for a in C for b in C)
+          assert sha(pathlib.Path('stock-forecast-ledger.jsonl').read_bytes())!='' # byte identity checked separately by git below
+          archive.write_bytes(raw)
+          rows=[]
+          for k,m in matrices.items():
+              hits=sum(m[c,c] for c in C)
+              bal=sum(m[c,c]/sum(m[c,d] for d in C) for c in C)/3
+              b=sum(x[0] for x in losses[k])/12;ll=sum(x[1] for x in losses[k])/12
+              rows.append(f'| {k} | {hits}/12 | {bal:.6f} | {b:.6f} | {ll:.6f} |')
+          report.write_text("""# Matured rejected US intraday cohort — 2026-12-23 KST
+
+          Pinned main fd9673ce5867047560fc702cdc78b6318bce4876. PR146 merged, PR147 unpromoted; three contracts and original trial documents reviewed. Historical 2520 and November 20 already used. Source first issue Actions 51154258486, artifact 17586833786, SHA256 bf501e3b93f56e5951586a0cc2356b845fbe79c2ea2c020e50cba55c0ecc7999. Fixed US regular session 2026-12-22 20:20–20:50 UTC. One read per symbol, no model fitting or retries. Actual maturity Actions 51179112048 job 158068631703, result 21:51:44.687301 UTC. Artifact 17598316371 SHA256 b570859a81667b0f0087fb6bdc1e87a87d40f5c1f7fb4223a5ee90fc04033d46. Local independent Node oracle checked all 72 bars and 72 method/row calls, return, matrix and probability losses against original frozen append; ZIP CRC and both archive hashes independently verified. 12/12 observed; unofficial provider, not exchange-certified. Same-symbol overlap with earlier daily targets 12; do not pool. 12/40 attempt coverage, 28 no-calls, 9 uncertain, no exclusions from this cohort. Actual down 1, flat 6, up 5.
+
+          | Method | Correct | Balanced accuracy | Brier | Log loss |
+          |---|---:|---:|---:|---:|
+          """.replace('          ','')+'\n'.join(rows)+"""
+
+          Incumbent: up 0/5 recall, 0/1 precision; down 1/1 recall and precision; flat 5/6 recall, 5/10 precision. Frequency: all flat, 6/12, up/down precision undefined. Adaptive same confusion as incumbent. movement_then_direction: up 1/5 recall and 1/1 precision, down 1/1 recall and precision, flat 6/6 recall and 6/10 precision; four missed rises; down recall unchanged, only one down actual and one call per direction, not bilateral gate pass. Balanced linear up 2/5 recall and 2/5 precision, down 1/1 recall and 1/3 precision; balanced nonlinear up 2/5 recall and 2/6 precision, down 0/1 recall and 0/3 precision. No candidate promotion or new model trial; one day and one target per symbol. No post-hoc selection, no untouched follow-up, human receipt, executable quotes or after-cost evidence. New outcome research only, not operating or publicly received predictions.
+
+          Latest main core blobs still Dec8. Operating independent audit 51117558335: 423/1051, 0/40 groups at gate. Latest forecast 51173785900 failed atomic publish Invalid stored daily price series, 51174330068 skipped audit, 51174330148 recovery declined blind rerun. Staged 434/1071 repeats previous rejected results, not operating score. Current chart 107/108 valid, 471800 empty ValueError. Dec22 OHLC 25200/25700/24000/24800 public providers agree, volume 669438 (MK/EToday), 669676 (Hankyung), 670384 (AlphaSquare explicitly after-hours). https://stock.mk.co.kr/price/foreigner/KR7471800003 https://www.etoday.co.kr/market/mkt_stkinfo?varIssCd=471800 https://markets.hankyung.com/stock/471800/chart https://alphasquare.co.kr/home/stock-information?code=471800 . Source lineage and upstream raw error remain unresolved. No invented bars, no guard relaxation. No timing usefulness alert.
+          """.replace('          ',''))
+          print('Independent archive checks passed: 12 targets, 72 bars, 72 calls')
+          PY
+          git add docs/experiments/evidence/rejected-51154258486/maturity-51154258486-artifact-17598316371.zip docs/experiments/evidence/rejected-51154258486/maturity-51154258486-independent-20261223.md
+          test "$(git diff --cached --name-only | wc -l)" -eq 2
+          git diff --exit-code -- stock-forecast-ledger.jsonl stock-forecast-outcomes.jsonl stock-forecast-deliveries.jsonl stock-forecast-learning-events.jsonl stock-forecast-attempts.jsonl
+          git -c user.name='Research evidence' -c user.email='research-evidence@users.noreply.github.com' commit -m 'Archive independently checked matured US intraday research evidence'
+          git push origin HEAD:refs/heads/research/rejected-51154258486-retention
