@@ -4,7 +4,7 @@ Research only; follow-up to 0748 note, not production issuance, learning, model 
 
 New evidence: unlike 0748 partial snapshot, all ten stocks now have post-close Dec22 16:00 EST open/close rows on Stock Analysis (S&P Global Market Intelligence, source URLs https://stockanalysis.com/stocks/{ticker lowercase}/history/; MSFT https://stockanalysis.com/stocks/msft/history/?period=daily). Second published source for each stock and both indices listed below. DOCS and META issuer sites corroborate regular-close displays. Nasdaq index open/close also https://ycharts.com/indices/%5EIXIC/level; close from Nasdaq via ALFRED https://alfred.stlouisfed.org/series?seid=NASDAQCOM. S&P close corroborated by https://apnews.com/article/81b7338f9b46570a9ce82b7cd2427304; Reuters close differs by 0.02 https://www.reuters.com/business/sp-500-nasdaq-futures-slip-chip-export-control-bill-rekindles-ai-jitters-2026-12-22/. AMZN Yahoo row differs in open https://finance.yahoo.com/quote/AMZN/history/?p=AMZN%5D%5B1%5D; FN UK Investing snapshot differs https://uk.investing.com/equities/fabrinet-historical-data (not asserted final). All three alternate rows leave the fixed label unchanged. Sources may share upstream providers; public displays are not exchange-authenticated raw bars or executable quotes. No invented precision or actual human receipt. Use fixed open-to-close, NOT close-to-close or after-hours. New provisional cohort coverage 12/12 with 12/40 original research calls, 28 no_calls; 11 uncertain as preserved in original note. No accepted operational score or learning credit.
 
-Independent JS recomputation from original vectors: 12 distinct keys, 72 finite normalized vectors, original chronology and incumbent argmax, ratio vs cross-multiplication band classification all agree. All candidate scores retained including failures; null is zero denominator, not perfect. Balanced accuracy below averages only observed actual classes; absent class cannot pass group gate. One correlated date; no inference about future performance. No new hypothesis experiment; this is a read-only forward evidence diagnostic, not a selection or promotion test.
+Independent JS recomputation from original vectors: 12 distinct keys, 72 finite normalized vectors, original chronology and incumbent argmax, ratio vs cross-multiplication band classification all agree. All candidate scores retained including failures; null is zero denominator, not perfect. Balanced accuracy below averages only observed actual classes; absent class cannot pass group gate. One correlated date; no inference about future performance. All three actual classes are represented, but no model or symbol meets minimum sample, class/call-count, confirmation, cost or delivery gates. The nonlinear candidate's 9/12 is accompanied by worse Brier and log loss than incumbent, with just one actual down and two actual up. The cascade's 9/12 is entirely flat calls. Neither is an approved bidirectional improvement. No new hypothesis experiment; this is a read-only forward evidence diagnostic, not a selection or promotion test.
 
 ```json
 {
@@ -280,7 +280,8 @@ Independent JS recomputation from original vectors: 12 distinct keys, 72 finite 
         }
       },
       "balanced_accuracy_observed_classes": 0.25925925925925924,
-      "all_three_class_gate": true
+      "all_three_actual_classes_present": true,
+      "minimum_sample_gate_passed": false
     },
     "frequency": {
       "matrix": [
@@ -335,7 +336,8 @@ Independent JS recomputation from original vectors: 12 distinct keys, 72 finite 
         }
       },
       "balanced_accuracy_observed_classes": 0.38888888888888884,
-      "all_three_class_gate": true
+      "all_three_actual_classes_present": true,
+      "minimum_sample_gate_passed": false
     },
     "adaptive": {
       "matrix": [
@@ -390,7 +392,8 @@ Independent JS recomputation from original vectors: 12 distinct keys, 72 finite 
         }
       },
       "balanced_accuracy_observed_classes": 0.25925925925925924,
-      "all_three_class_gate": true
+      "all_three_actual_classes_present": true,
+      "minimum_sample_gate_passed": false
     },
     "movement_then_direction": {
       "matrix": [
@@ -445,7 +448,8 @@ Independent JS recomputation from original vectors: 12 distinct keys, 72 finite 
         }
       },
       "balanced_accuracy_observed_classes": 0.3333333333333333,
-      "all_three_class_gate": true
+      "all_three_actual_classes_present": true,
+      "minimum_sample_gate_passed": false
     },
     "balanced_linear": {
       "matrix": [
@@ -500,7 +504,8 @@ Independent JS recomputation from original vectors: 12 distinct keys, 72 finite 
         }
       },
       "balanced_accuracy_observed_classes": 0.2962962962962963,
-      "all_three_class_gate": true
+      "all_three_actual_classes_present": true,
+      "minimum_sample_gate_passed": false
     },
     "balanced_nonlinear": {
       "matrix": [
@@ -555,7 +560,8 @@ Independent JS recomputation from original vectors: 12 distinct keys, 72 finite 
         }
       },
       "balanced_accuracy_observed_classes": 0.7592592592592592,
-      "all_three_class_gate": true
+      "all_three_actual_classes_present": true,
+      "minimum_sample_gate_passed": false
     }
   },
   "source_sensitivity": [
@@ -588,3 +594,5 @@ Independent JS recomputation from original vectors: 12 distinct keys, 72 finite 
 ```
 
 Current core run https://github.com/Ohoredingdong/Notion/actions/runs/51281038564: research/screens pass, atomic publish fails Invalid stored daily price series; recovery https://github.com/Ohoredingdong/Notion/actions/runs/51281399515 declines blind retry. Independent audit https://github.com/Ohoredingdong/Notion/actions/runs/51311588572 actually executed: 423/1051, 0/40 minimum groups, 56 missing, 76 untimely public, 21 reissues, 22 overlap exclusions; 6744 attempts, 2695 calls, 4049 no_calls. Four acceptance evidence gaps unchanged. Chart blob 2b9043a49805f68edb76005831fed241c9301a93, 107 ok/1 unavailable, 471800 ValueError with zero bars. Dec23 public OHLC 24600/25400/23150/24800 corroborated https://kr.investing.com/equities/al-robot-co.ltd.-historical-data and https://www.etoday.co.kr/market/mkt_stkinfo?varIssCd=471800, differing volumes and no verified original provider error; no unsafe imputation. Main indices Dec22 still, Dec23 close 5223.44/740.53 https://www.news1.kr/finance/market-exr/6396799. Prior collection diagnostics not repeated. Dec23 US and Dec24 KR frozen targets still future at cutoff, KR intraday endpoints unverified. No new model trial, operational changes, training credit, acceptance or notification. Next evidence required: authenticated original session price/quote source and upstream failing response, actual receipt, after-cost and untouched confirmation.
+
+Independent readback at add3ba1e8bad92e1d405e474e6a3123980d914b8: separate filter-based confusion matrices and argmax ordering, alternate algebraic Brier (1 + sum(p²) - 2p(actual)), cross-multiplication labels and log loss checked against 72 frozen vectors; zero mismatches. Original ledger blob 683db2d1e687ef73785905a28c30dedda06e810c unchanged. The initial field name all_three_class_gate was misleading (it checked only presence); corrected to all_three_actual_classes_present with explicit false minimum_sample_gate_passed. No scores changed.
