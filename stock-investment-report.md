@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-23T18:57:34.414507+09:00
+- 계산일: 2026-12-24T04:35:04.752372+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,10 +34,10 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [한미 동반 금리인상…외국인 투자금 유출 위험 커진다 - 아시아투데이](https://news.google.com/rss/articles/CBMibkFVX3lxTE5GSGdudllnZ1Q2MmkweVloY1ppT21BRWh2dVFjU3ZlNkpNVzh5b2YxRGttalllTDhsN096WmtuWkc3d2Z3c21idjl2SjJBV0hmQVZtX3g3MlZMbW0walVoOWlJX1dtN1EzbkNTeGJR?oc=5)
-- [(KFT 모닝 브리프) 2026.12.23 — 오늘 꼭 알아야 할 국내외 경제뉴스 - 한국금융신문](https://news.google.com/rss/articles/CBMifEFVX3lxTFBxeU15UUZ0Uk05Wi1fbE1VT3FMbDBDY2U0WTNlXzNMLWFVVm11Z0RHelFfTVZNNDN6N3JvdFZBaEhiMHByYTJ0V1p0d1VqWF91WV9pM01ReWdyUG9kR3labUhUZVZxY2I2SVk1VC1tdTluWVdmUWNQSU9fVHY?oc=5)
-- [엔비디아, 中 수출규제에 신용등급 강등까지…삼전닉스 영향은 - 딜사이트](https://news.google.com/rss/articles/CBMiT0FVX3lxTFB0a3FlVi1qNC1CbFRoLW1vbEIydHJqN1VBcTctWklnQnpwVU1KMTJBMldKMmJqcnl4UV9qbzRTa2o1U0xLeVhwdzhqQjhaa00?oc=5)
+- [주식도 금도 아니었다…올해 수익률 1위 찍은 '이 자산' - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE9ManZ4RnQ3OUZDRXBlYk5oZFVxZnhIYnFqbDE1b2k2bDg5UUNtRl9xMVZ1emtrT3FBZE5SNGJMc0E2WERnQTlaajNpa05YQnJaV0RYRHJjWmVyQQ?oc=5)
+- [(데일리 경제 분석) (12월 23일) 반도체가 끌어올린 성장, 금융과 수출시장의 격차는 더 깊어진다 - 미디어피아](https://news.google.com/rss/articles/CBMibkFVX3lxTE5sQkhpSjUzZkIyWlMxMG1zWWQ3MS1IMnpydHEtLUN0RWJYQ3JDbFN2X2ViOWFyelczOFVaVnM2eUpBd3ZpWjZBWDNNYnhjZHNuRjdqSldJRTQwaU1RcEJBTU0xTHc5ZHc3QjNOSlRB?oc=5)
 - [‘HBM 왕좌’ 바뀔까…삼성전자 내년 HBM 1위 전망 잇따라 - 뉴스웍스](https://news.google.com/rss/articles/CBMib0FVX3lxTE1KTDZEQnZxaGZJUUluQTFaM0U0eVFXdUtGdHl3VHJQdC1XcTFuc01FeHRBNk91TTZOYzJSZUlpMFNiSzZCdmZIZVdndFlwTl85VUtycmFwYkFPRkg2N3pQaWt2ektOVWFwRXl5ZEFzVdIBc0FVX3lxTE4wZE1lVDBmLUJYcV9CWFR3UXhEME53NHNLRk8zbWdpSmNtTWtBLTI3aEU2RWs1U1hkYXpxbVoyRF9hY2VHQmN5OFVFV1RVUzBGZFdKdjloQVlYZ1A2NE5tOVRHWGRTVG1fc3NRZzBUTk1pdlE?oc=5)
+- [엔비디아, 中 수출규제에 신용등급 강등까지…삼전닉스 영향은 - 딜사이트](https://news.google.com/rss/articles/CBMiT0FVX3lxTFB0a3FlVi1qNC1CbFRoLW1vbEIydHJqN1VBcTctWklnQnpwVU1KMTJBMldKMmJqcnl4UV9qbzRTa2o1U0xLeVhwdzhqQjhaa00?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
