@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-24T04:35:04.752372+09:00
+- 계산일: 2026-12-24T19:17:38.564778+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,10 +34,10 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [주식도 금도 아니었다…올해 수익률 1위 찍은 '이 자산' - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE9ManZ4RnQ3OUZDRXBlYk5oZFVxZnhIYnFqbDE1b2k2bDg5UUNtRl9xMVZ1emtrT3FBZE5SNGJMc0E2WERnQTlaajNpa05YQnJaV0RYRHJjWmVyQQ?oc=5)
-- [(데일리 경제 분석) (12월 23일) 반도체가 끌어올린 성장, 금융과 수출시장의 격차는 더 깊어진다 - 미디어피아](https://news.google.com/rss/articles/CBMibkFVX3lxTE5sQkhpSjUzZkIyWlMxMG1zWWQ3MS1IMnpydHEtLUN0RWJYQ3JDbFN2X2ViOWFyelczOFVaVnM2eUpBd3ZpWjZBWDNNYnhjZHNuRjdqSldJRTQwaU1RcEJBTU0xTHc5ZHc3QjNOSlRB?oc=5)
-- [‘HBM 왕좌’ 바뀔까…삼성전자 내년 HBM 1위 전망 잇따라 - 뉴스웍스](https://news.google.com/rss/articles/CBMib0FVX3lxTE1KTDZEQnZxaGZJUUluQTFaM0U0eVFXdUtGdHl3VHJQdC1XcTFuc01FeHRBNk91TTZOYzJSZUlpMFNiSzZCdmZIZVdndFlwTl85VUtycmFwYkFPRkg2N3pQaWt2ektOVWFwRXl5ZEFzVdIBc0FVX3lxTE4wZE1lVDBmLUJYcV9CWFR3UXhEME53NHNLRk8zbWdpSmNtTWtBLTI3aEU2RWs1U1hkYXpxbVoyRF9hY2VHQmN5OFVFV1RVUzBGZFdKdjloQVlYZ1A2NE5tOVRHWGRTVG1fc3NRZzBUTk1pdlE?oc=5)
-- [엔비디아, 中 수출규제에 신용등급 강등까지…삼전닉스 영향은 - 딜사이트](https://news.google.com/rss/articles/CBMiT0FVX3lxTFB0a3FlVi1qNC1CbFRoLW1vbEIydHJqN1VBcTctWklnQnpwVU1KMTJBMldKMmJqcnl4UV9qbzRTa2o1U0xLeVhwdzhqQjhaa00?oc=5)
+- [(넥스트-샷) “국채금리 5%에도 주식 산다”···엔비디아가 끌어올린 성탄 앞 뉴욕 증시 - 여성경제신문](https://news.google.com/rss/articles/CBMic0FVX3lxTE9MTVpXQ1YwYS1PZEhoWkhxYjdfLTJpcEZjdnJxOXhEMU5IR1VGS2h4cHJBSjR2Nld6aFNMeTVJTF9FXy1oUndXTkVaX2JBdW9SN0ZVd0lkaFNxMDE3LUEwOGM2S3N3ejBHZlhSVEZ4WlJBNk3SAXdBVV95cUxOdFZsY3BBelFVaG4zTi1PU1FGMlFvTVR0Vy03dHkyNllVRGc4cTFIeURxUWl0MXkyRFlkR0swWm8zd2lCbGR0T052WU1tOUF0b1BJUUN0Z2tUM2lBMzFOR1ptTjVHUGhlYlh4TEo5NUFWLU9yY1hiOA?oc=5)
+- [대신증권 "금리 5%에도 오른 뉴욕증시…산타랠리 이어가려면 기업 이익이 답" - 핀포인트뉴스](https://news.google.com/rss/articles/CBMic0FVX3lxTFBDUmt3b2NtZkxnZjdDdmRoeEZQYXNCQ3Y1RFpxbjg2VTlPQVM1Vlp6aGNrbERZdVo2M0hKNFFzcFpHaUtJM0NrTVl1WlBrbGVNZURKNVZqUWJPSnVNeERTeTRWbElURC1RTTcxdEdXNlR5WDA?oc=5)
+- [삼성전자, HBM 출하량 이어 매출도 '1위' 전망⋯2년만에 '대변신' - 아이뉴스24](https://news.google.com/rss/articles/CBMiS0FVX3lxTE13cnVDNTJ3cVRXMU93Mm9tbmY3TE1uc1ZRQjBTekZNdy1nYmNxTVlzc2s0MnhQMjFhajRfYzQ4NWtZWFhBVTVOMXhHOA?oc=5)
+- [AI 반도체 판도 바뀐다…내년 맞춤형 칩 출하량 GPU 추월, 구글 HBM 수요 3배 - 이데일리](https://news.google.com/rss/articles/CBMigAFBVV95cUxNNi1HRG5pNEx1bUFLRUpIdU50cTNtMU53NzdDaklDNFMxSFVXNGNCNVhRQWl6NEJJa1hDNmhtcUR2YmlBUWRmWmExZFdjZC1MeDZtV1VwWG1CSW5Nb2FmZUlhSVpJMHFIV3F4U3VQallMMlo1bnNJMWJRMTd1NXktOQ?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
