@@ -1,0 +1,19 @@
+# KR daily shadow external close cross-check — 2026-12-24 16:48 KST
+
+Pinned main 3bc7d9e061829fbe44d3ec29ce0f50f46024f290; research parent 532c331cf2430d8126804a88b38d8dc5b9e7316c. Read all three policy documents, PR146/147, preregistration/results, exact daily result and preservation, intraday result, and latest operation files/logs. This note adds a different source explicitly labelled **2026.12.24 장마감**, rather than repeating earlier lunchbrief/intraday comparison. No new model hypothesis, historical window reuse, new unique sample, or production learning.
+
+| Symbol | Preserved provider close | Hankyung close (market closed) | comparison |
+|---|---:|---:|---|
+|000660|1178000|1178000|match|
+|005380|326500|326500|match|
+|005930|183700|183700|match|
+|035420|158500|158500|match|
+|207940|1426000|1434000|diff +8000|
+
+Sources (retrieved this run): https://markets.hankyung.com/stock/000660 ; https://markets.hankyung.com/stock/005380 ; https://markets.hankyung.com/stock/005930 ; https://markets.hankyung.com/stock/035420 ; https://markets.hankyung.com/stock/207940/public-announcement . Separate close report corroborates first two prices and Hyundai return: https://www.hankyung.com/article/2026122410406 . KOSPI close 5246.43 and KOSDAQ close 737.23 again match the stored research bar (https://www.yna.co.kr/view/AKR20261224123200008). HPSP is not verified: https://markets.hankyung.com/stock/403870/chart explicitly says intraday delayed; https://market.edaily.co.kr/stock/403870/ displays 41850 in its daily field but other quotes disagree. AL Robot https://markets.hankyung.com/stock/471800 explicitly shows delayed intraday 25150, not a verified final close. Other sources show earlier intraday snapshots; no reconstruction.
+
+Independent JS recalculation using fixed original opens/bands: Bio 100*(1426000-1441000)/1441000 = -1.040943789035392%, versus 100*(1434000-1441000)/1441000 = -0.4857737682165163%; original band 0.9119163835798608%. Thus alternate close, **conditional on original open**, would change actual down to flat and active's false flat to a correct flat. The four matching closes leave their labels unchanged. If ONLY this one disputed close were substituted, descriptive 5/8 would become 6/8, but this is a counterfactual sensitivity diagnostic, NOT a corrected score, exchange confirmation, or model improvement. Preserve 5/8 as the same-provider research arithmetic with external-source conflict explicitly unresolved. No post-hoc replacement of original outcomes; no new training based on this alternative. No authenticated raw exchange bars, independent executable quotes, or human receipt.
+
+Current main's core forecast generated 2026-12-08; latest prospective run 51521249923 job 159225354530 model and UI success but atomic publish failed Invalid stored daily price series; independent audit 51521641971 skipped; prior actual independent audit 51501497409 job 159160918196 confirms 423/1051, 0/40 sample gates; recovery 51521641848 explicitly declined blind retry; accuracy audit 51522729388 job 159230103757 failed same guard. Chart blob 2b9043a49805f68edb76005831fed241c9301a93 generated Dec22 14:59 UTC, 471800 zero bars ValueError, index rows through Dec22, not latest Dec24. Root exception trace and complete verified source series absent. Previous dedicated source-window diagnosis already performed, no repetition or guard relaxation. The latest rejected artifact and all 10 reissues were already checked in kr-daily-exact-session-20261224-results.md; do not score duplicate outcomes or repeat training. US Dec24 early-close target 14:30–18:00 UTC remains future at cutoff 07:48 UTC. Original November shadow already scored and preserved, not new confirmation.
+
+Only this research note is added. No change to original raw data, old errors, policy, model, publication, order, credentials, or schedules. New model trials 0; acceptance not proven; no user alert.
