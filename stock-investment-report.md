@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-24T19:17:38.564778+09:00
+- 계산일: 2026-12-25T04:30:29.915233+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,10 +34,10 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [(넥스트-샷) “국채금리 5%에도 주식 산다”···엔비디아가 끌어올린 성탄 앞 뉴욕 증시 - 여성경제신문](https://news.google.com/rss/articles/CBMic0FVX3lxTE9MTVpXQ1YwYS1PZEhoWkhxYjdfLTJpcEZjdnJxOXhEMU5IR1VGS2h4cHJBSjR2Nld6aFNMeTVJTF9FXy1oUndXTkVaX2JBdW9SN0ZVd0lkaFNxMDE3LUEwOGM2S3N3ejBHZlhSVEZ4WlJBNk3SAXdBVV95cUxOdFZsY3BBelFVaG4zTi1PU1FGMlFvTVR0Vy03dHkyNllVRGc4cTFIeURxUWl0MXkyRFlkR0swWm8zd2lCbGR0T052WU1tOUF0b1BJUUN0Z2tUM2lBMzFOR1ptTjVHUGhlYlh4TEo5NUFWLU9yY1hiOA?oc=5)
-- [대신증권 "금리 5%에도 오른 뉴욕증시…산타랠리 이어가려면 기업 이익이 답" - 핀포인트뉴스](https://news.google.com/rss/articles/CBMic0FVX3lxTFBDUmt3b2NtZkxnZjdDdmRoeEZQYXNCQ3Y1RFpxbjg2VTlPQVM1Vlp6aGNrbERZdVo2M0hKNFFzcFpHaUtJM0NrTVl1WlBrbGVNZURKNVZqUWJPSnVNeERTeTRWbElURC1RTTcxdEdXNlR5WDA?oc=5)
-- [삼성전자, HBM 출하량 이어 매출도 '1위' 전망⋯2년만에 '대변신' - 아이뉴스24](https://news.google.com/rss/articles/CBMiS0FVX3lxTE13cnVDNTJ3cVRXMU93Mm9tbmY3TE1uc1ZRQjBTekZNdy1nYmNxTVlzc2s0MnhQMjFhajRfYzQ4NWtZWFhBVTVOMXhHOA?oc=5)
-- [AI 반도체 판도 바뀐다…내년 맞춤형 칩 출하량 GPU 추월, 구글 HBM 수요 3배 - 이데일리](https://news.google.com/rss/articles/CBMigAFBVV95cUxNNi1HRG5pNEx1bUFLRUpIdU50cTNtMU53NzdDaklDNFMxSFVXNGNCNVhRQWl6NEJJa1hDNmhtcUR2YmlBUWRmWmExZFdjZC1MeDZtV1VwWG1CSW5Nb2FmZUlhSVpJMHFIV3F4U3VQallMMlo1bnNJMWJRMTd1NXktOQ?oc=5)
+- [(경제쏙) 서울 아파트값 확실한 약세 전환?‥매수자 우위 시장 언제까지? - MBC 뉴스](https://news.google.com/rss/articles/CBMiekFVX3lxTE42M3NKQVdLbkx2RGowZC1KRER0ZEdRd2hnLVVTNlBJaVNmbTN0bjRXaFNmRFlReWVxRks5WW1INHlJT1ljWVd4bGU1YVFES0ZSd3dPZURVVVBVVlNlenlrUWNzVkt6ZHdqbFhmMnFjU2ZCLXZKOGFrU3Rn0gF6QVVfeXFMTVh4SVNmRl9icC1GZ2RnRDA2NmdsRjZPaC05a1gtbENDbzBoMjllYWFSZHBsc3pHZTNoSDdUYTBoZnRPLVRzUU5YWWhtSW9WTi1YaHdvaVBPblNyTXVxVHE3QmRKYTdYZG1zMVRNa0xnc2UzLV8wTXN6TkE?oc=5)
+- [원유 42% 뛰고 비트코인 반토막…내년 변수는 AI·금리 - 엠에스투데이](https://news.google.com/rss/articles/CBMibEFVX3lxTE1feFFQdHlMbUY1cGlhOFhQeDZlUlRzM1BFLUhoVFhvT21xakhzU2xzeGtUcmNYNGZyVjVxQkRPYXZNS0hhRzZ2WWVQbTJKWVFUUWMxYmY0YWoxUHN5WEhGSkozd0VJU1d0Z2lzcNIBcEFVX3lxTE5TQXh6MmZHSmljYnBLbERLeFFIMlNxMWRkQzc1amVHVnZPRkR1Sm5qSG56bVR6b3FjOXotLURXd2h0VGotcm1LZTVQNTlkMENPVjRMRVdQZ0c3NHlJVHdzZzZ5U3l2NEtLdGlzTTUxS3E?oc=5)
+- [SK하이닉스, 660억 원 건물에 엔비디아·AMD 칩 돌려보는 AI 시험 데이터센터 짓는다 - 위키트리](https://news.google.com/rss/articles/CBMiVkFVX3lxTE5naVVVU0Mxb291NVFhQi1uRHlNdEFDM3J2MmdWRHJMSkRvX2xDLW1iR05WM1VDNFpjM0pnVzFiRC0xWXBoSS02NnZ5S2p0aXIyOG9HWjN3?oc=5)
+- [엔비디아, 中 수출규제에 신용등급 강등까지…삼전닉스 영향은 : 네이버 블로그 - Naver Blog](https://news.google.com/rss/articles/CBMijwFBVV95cUxOek5oU1lqUkhTSFkyakVUdUVTN2J6Mno4ZHdlQmZNb0RZMXdHcEt4RlhEcndHZWJPVDdXMTlSZXM2STBWNW5CZGZkc2RwUTVCX19Tb0YzX0pHdTc4akZfY1FkSjVxVm92TUpINVlKeUVfb0ZMQjg5djA1SnVINERQY1dia19JMHFRamNNc0NIdw?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
