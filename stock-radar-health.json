@@ -1,86 +1,89 @@
 {
   "version": "canonical-radar-health-v2",
-  "checked_at": "2026-12-24T15:05:34.535013+00:00",
+  "checked_at": "2026-12-24T15:19:45.459304+00:00",
   "status": "error",
-  "consecutive_failures": 508,
+  "consecutive_failures": 509,
   "notification_required": true,
   "data_ages": {
     "opportunity": {
       "file": "stock-opportunity-data.json",
       "generated_at": "2026-12-24T14:52:11.507858+00:00",
-      "age_hours": 0.22
+      "age_hours": 0.46
     },
     "cases": {
       "file": "stock-investment-cases-summary.json",
       "generated_at": "2026-12-24T15:04:08.166822+00:00",
-      "age_hours": 0.02
+      "age_hours": 0.26
     },
     "entry": {
       "file": "stock-entry-plan-summary.json",
-      "generated_at": "2026-12-24T11:19:42.365714+00:00",
-      "age_hours": 3.76
+      "generated_at": "2026-12-24T15:13:20.858717+00:00",
+      "age_hours": 0.11
     },
     "charts": {
       "file": "stock-radar-chart-data.json",
       "generated_at": "2026-12-24T14:52:24.486493+00:00",
-      "age_hours": 0.22
+      "age_hours": 0.46
     },
     "forecast": {
       "file": "stock-direction-forecast.json",
       "generated_at": "2026-12-08T07:04:58.374133+00:00",
-      "age_hours": 392.01,
+      "age_hours": 392.25,
       "max_hours": 2
     },
     "learning": {
       "file": "stock-forecast-learning.json",
       "generated_at": "2026-12-08T07:04:58.374133+00:00",
-      "age_hours": 392.01
+      "age_hours": 392.25
     },
     "accuracy": {
       "file": "stock-radar-accuracy-audit.json",
       "generated_at": "2026-12-08T07:04:58.374133+00:00",
-      "age_hours": 392.01
+      "age_hours": 392.25
     },
     "market": {
       "file": "stock-market-context.json",
       "generated_at": "2026-12-24T15:04:16.318743+00:00",
-      "age_hours": 0.02
+      "age_hours": 0.26
     },
     "news": {
       "file": "news-link-data.json",
-      "generated_at": "2026-12-24T07:50:28.688165+00:00",
-      "age_hours": 7.25,
+      "generated_at": "2026-12-24T15:16:07.252923+00:00",
+      "age_hours": 0.06,
       "max_hours": 6
     },
     "calendar": {
       "file": "market-events-data.json",
       "generated_at": "2026-12-24T07:52:54.748343+00:00",
-      "age_hours": 7.21,
+      "age_hours": 7.45,
       "max_hours": 18
     },
     "events": {
       "file": "stock-event-outlook.json",
       "generated_at": "2026-12-24T07:53:03.308277+00:00",
-      "age_hours": 7.21,
+      "age_hours": 7.45,
       "max_hours": 18
     },
     "catalog": {
       "file": "stock-universe-catalog.json",
       "generated_at": "2026-12-24T03:13:05.718326+00:00",
-      "age_hours": 11.87,
+      "age_hours": 12.11,
       "max_hours": 168
     },
     "financial": {
       "file": "stock-financial-coverage.json",
       "generated_at": "2026-12-24T03:13:09.205510+00:00",
-      "age_hours": 11.87,
+      "age_hours": 12.11,
       "max_hours": 48
     },
     "extended_forecast": {
       "file": "stock-extended-direction-forecast.json",
-      "generated_at": "2026-12-23T15:07:21.656213+00:00",
-      "age_hours": 23.97,
-      "max_hours": 2
+      "generated_at": "2026-12-24T15:11:33.336296+00:00",
+      "age_hours": 0.14,
+      "freshness_policy": "weekday_0655_utc_plus_3h",
+      "freshness_basis": "run.started_at",
+      "next_due": "2026-12-25T06:55:00+00:00",
+      "deadline": "2026-12-25T09:55:00+00:00"
     }
   },
   "session_clocks": {
@@ -1465,7 +1468,35 @@
       "KR": "configured"
     },
     "financial_last_successful_observation_at": "2026-12-24T03:13:09.205510+00:00",
-    "extended_forecast_symbols": 2016
+    "extended_forecast_symbols": 1734,
+    "extended_forecast_daily": {
+      "contract_verified": true,
+      "started_at": "2026-12-24T14:29:05.668838+00:00",
+      "completed_at": "2026-12-24T15:11:33.336296+00:00",
+      "next_due": "2026-12-25T06:55:00+00:00",
+      "deadline": "2026-12-25T09:55:00+00:00",
+      "counts": {
+        "total": 8549,
+        "prediction": 1734,
+        "failed": 6815,
+        "not_attempted": 0,
+        "attempted": 8549,
+        "no_call": 6815,
+        "source_collection_attempted": 8549,
+        "source_fetch_attempts": 8869,
+        "price_available": 8496,
+        "cache_current": 0,
+        "unsupported": 0
+      },
+      "active_by_market": {
+        "KR": 1734,
+        "US": 0
+      },
+      "expired_by_market": {
+        "KR": 0,
+        "US": 0
+      }
+    }
   },
   "monitored_files": {
     "opportunity": "stock-opportunity-data.json",
@@ -1484,21 +1515,20 @@
     "extended_forecast": "stock-extended-direction-forecast.json"
   },
   "issues": [
-    "extended_forecast: 전체 명부 일간 계약 확인 실패 (full_universe_catalog_record_count_mismatch)",
-    "forecast: 392.0시간 동안 갱신되지 않았습니다. (허용 2시간)",
-    "news: 7.3시간 동안 갱신되지 않았습니다. (허용 6시간)",
-    "extended_forecast: 24.0시간 동안 갱신되지 않았습니다. (허용 2시간)",
+    "forecast: 392.2시간 동안 갱신되지 않았습니다. (허용 2시간)",
+    "news: 제공처 수집 실패 또는 부분 실패 자료입니다. 새 생성시각만으로 정상 처리하지 않습니다.",
     "charts: 471800 저장된 차트와 상태/기준일이 일치하지 않습니다.",
     "charts: 1/108개 가격의 완료 세션·원자료 확인 실패 (missing_or_invalid_price)",
     "market: 2/4개 가격의 완료 세션·원자료 확인 실패 (stale_source_session)",
     "forecast: 종료된 예측이 새 예측으로 교체되지 않은 기록 20건",
     "accuracy: 현재 자료와 감사 시점 불일치 (opportunity_generated_at)",
     "accuracy: 현재 자료와 감사 시점 불일치 (chart_generated_at)",
-    "accuracy: 현재 자료와 감사 시점 불일치 (market_generated_at)"
+    "accuracy: 현재 자료와 감사 시점 불일치 (market_generated_at)",
+    "extended_forecast US: 시장이 열려 있지만 유효한 일간 예측이 없습니다. (종료된 예측 0개)"
   ],
   "warnings": [
     "market: 거시지표 수집 오류 3건; 누락값을 최신값으로 취급하지 않습니다.",
-    "entry: 새 종목 스냅샷 이후 후속 분석 생성 대기; 아직 현재 자료와 일치하지 않습니다.",
+    "extended_forecast: 처리 후 예측 보류/실패 6815개. 실제 생성 수는 1734개입니다.",
     "financial US: 이번 수집에 차단/부분 성공이 있습니다. 누적 보유량은 최신 수집 성공 건수가 아닙니다.",
     "financial KR: 이번 수집에 차단/부분 성공이 있습니다. 누적 보유량은 최신 수집 성공 건수가 아닙니다.",
     "전체 명부 수와 재무 확인 수·유효한 AI 예측 수는 서로 다른 범위입니다.",
@@ -1508,7 +1538,7 @@
   "repair_url": "https://github.com/Ohoredingdong/Notion/actions/workflows/update-stock-opportunities.yml",
   "verification_url": "https://github.com/Ohoredingdong/Notion/actions/workflows/monitor-stock-value-radar.yml",
   "source_snapshot": {
-    "commit": "6e857c307be1cffd9c8f9f74a8510214ee521cc7",
+    "commit": "926b5ff08780c87d5535a5f364a37efc42b2bef9",
     "inputs": {
       "market-events-data.json": {
         "exists": true,
@@ -1516,7 +1546,7 @@
       },
       "news-link-data.json": {
         "exists": true,
-        "sha256": "01413bf37533424a861ea618e8c05adc8ccc0934092773d629953f917ad0416b"
+        "sha256": "a2210122ee8e1a683a0b4c38961a1fa22458dae9542365adeb42d27af87b4970"
       },
       "scripts/market_data_utils.py": {
         "exists": true,
@@ -1540,7 +1570,7 @@
       },
       "stock-entry-plan-summary.json": {
         "exists": true,
-        "sha256": "202a8b17fa0cb751c06338c844c58234d9d399b8ec4709d8e5d758911710d76d"
+        "sha256": "ed2ed9543f55de1c8f9e41191a95b95b31b1f003b0044658c25c928d3a72f509"
       },
       "stock-event-outlook.json": {
         "exists": true,
@@ -1548,7 +1578,7 @@
       },
       "stock-extended-direction-forecast.json": {
         "exists": true,
-        "sha256": "9ce321629387e99dbf4e092549e016ba3ace0376e27798637c98b0fcec40946f"
+        "sha256": "0809dc8c1bdc039f37559b2f3230c55a6683484ce8e16597ffd9d7ae02146b85"
       },
       "stock-financial-coverage.json": {
         "exists": true,
@@ -1587,6 +1617,6 @@
         "sha256": "07a7e0590da3546ca64bb5cdcdc2209728e66daa5ea6d8bac533c1c875e3358c"
       }
     },
-    "previous_health_sha256": "0ec60d9cfa366eb4afcf374ed0a01b38476b77df4c0c653c948e366cf231e214"
+    "previous_health_sha256": "f9e7233ef6bdf826c07e824ca68989603b3cdf35acae1a07fd766f0d7e4f9e8a"
   }
 }
