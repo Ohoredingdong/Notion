@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-25T04:30:29.915233+09:00
+- 계산일: 2026-12-25T19:26:59.729572+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,10 +34,10 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [(경제쏙) 서울 아파트값 확실한 약세 전환?‥매수자 우위 시장 언제까지? - MBC 뉴스](https://news.google.com/rss/articles/CBMiekFVX3lxTE42M3NKQVdLbkx2RGowZC1KRER0ZEdRd2hnLVVTNlBJaVNmbTN0bjRXaFNmRFlReWVxRks5WW1INHlJT1ljWVd4bGU1YVFES0ZSd3dPZURVVVBVVlNlenlrUWNzVkt6ZHdqbFhmMnFjU2ZCLXZKOGFrU3Rn0gF6QVVfeXFMTVh4SVNmRl9icC1GZ2RnRDA2NmdsRjZPaC05a1gtbENDbzBoMjllYWFSZHBsc3pHZTNoSDdUYTBoZnRPLVRzUU5YWWhtSW9WTi1YaHdvaVBPblNyTXVxVHE3QmRKYTdYZG1zMVRNa0xnc2UzLV8wTXN6TkE?oc=5)
-- [원유 42% 뛰고 비트코인 반토막…내년 변수는 AI·금리 - 엠에스투데이](https://news.google.com/rss/articles/CBMibEFVX3lxTE1feFFQdHlMbUY1cGlhOFhQeDZlUlRzM1BFLUhoVFhvT21xakhzU2xzeGtUcmNYNGZyVjVxQkRPYXZNS0hhRzZ2WWVQbTJKWVFUUWMxYmY0YWoxUHN5WEhGSkozd0VJU1d0Z2lzcNIBcEFVX3lxTE5TQXh6MmZHSmljYnBLbERLeFFIMlNxMWRkQzc1amVHVnZPRkR1Sm5qSG56bVR6b3FjOXotLURXd2h0VGotcm1LZTVQNTlkMENPVjRMRVdQZ0c3NHlJVHdzZzZ5U3l2NEtLdGlzTTUxS3E?oc=5)
-- [SK하이닉스, 660억 원 건물에 엔비디아·AMD 칩 돌려보는 AI 시험 데이터센터 짓는다 - 위키트리](https://news.google.com/rss/articles/CBMiVkFVX3lxTE5naVVVU0Mxb291NVFhQi1uRHlNdEFDM3J2MmdWRHJMSkRvX2xDLW1iR05WM1VDNFpjM0pnVzFiRC0xWXBoSS02NnZ5S2p0aXIyOG9HWjN3?oc=5)
-- [엔비디아, 中 수출규제에 신용등급 강등까지…삼전닉스 영향은 : 네이버 블로그 - Naver Blog](https://news.google.com/rss/articles/CBMijwFBVV95cUxOek5oU1lqUkhTSFkyakVUdUVTN2J6Mno4ZHdlQmZNb0RZMXdHcEt4RlhEcndHZWJPVDdXMTlSZXM2STBWNW5CZGZkc2RwUTVCX19Tb0YzX0pHdTc4akZfY1FkSjVxVm92TUpINVlKeUVfb0ZMQjg5djA1SnVINERQY1dia19JMHFRamNNc0NIdw?oc=5)
+- [월가, 내년 美 증시 전망 극과 극...AI 투자·금리 향방이 최대 변수 - M이코노미뉴스](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9GV0NaZGVFZVkweGt2RFV0YmUwQ3RKeDhmUVlIOENNbnNNNWcyWGNOSzVsVzN0d3hyUTZXd0Yzb0ZXTEZ6U1FVOGkzaWFRZW5nQy1IY0FVLUtEenM3VE83Zk9VblBGeDQ?oc=5)
+- ['개미들, 이번에도 실수하면 안 됩니다'…뼈 때리는 조언 (2027 증시를 묻다) - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XQWhXUG5POWtWXzhUV2l6NDJkbXp2Uy1kQmpyVkxfRTg3NS1WdDRpNWlhaHg4TFp3M2VhSXF3elROTUZSWUg4SnNFZzdqcTNRUlFtSW5DR1ZMUQ?oc=5)
+- ["삼성전자, 새해 HBM 매출 1위 전망" - 지디넷코리아](https://news.google.com/rss/articles/CBMiVkFVX3lxTE1TZ0lPQTlKazVUazRWTEtiY1BGcENBTWliRldVM2FTV2lNclRQekE0ODN6Z2R0akZZUUNneU83NVk0UmlUOF9mZDc0aFZLUVZjbU55TWZ3?oc=5)
+- [대마불사 반도체 전망(삼성전자/SK하이닉스) - 네이버 프리미엄콘텐츠](https://news.google.com/rss/articles/CBMiggFBVV95cUxQOWVMUEhPVmREaVdIcTlCbnVMYTRVbzVGWVhrUTdYVWRxcWpMeXlpWnBLcGlqTEFvY2NlSFdVSkZ5N3JUZElOUTVQUU1XUFhFVGRScE1MTWhHdm5wRGFMSGZZQ1hCV3ZDWHMtQzhacUdqS09hb25xQkE4WS1lNWFJSEFR?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
