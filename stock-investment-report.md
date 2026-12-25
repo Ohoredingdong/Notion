@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-25T19:26:59.729572+09:00
+- 계산일: 2026-12-26T04:22:05.874304+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,10 +34,10 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
+- [(증시 심층분석) 2026년 한국 증시 10대 뉴스와 2027년의 5대 구조개혁 과제 - 강릉뉴스](https://news.google.com/rss/articles/CBMib0FVX3lxTE44SnFycVg5a1VEeFZzMGdTbGlPbG5rbVBIZ0xqM1pQejhLWk5nc3dWYk9pYlAyQlBGb2x4S3dfM3hQTW5hRnc4c3BDcms0U0ZGdlNEa0d4T3hjalhGdVpuNlJTQ09vV0hoaW1sd1R6UQ?oc=5)
 - [월가, 내년 美 증시 전망 극과 극...AI 투자·금리 향방이 최대 변수 - M이코노미뉴스](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9GV0NaZGVFZVkweGt2RFV0YmUwQ3RKeDhmUVlIOENNbnNNNWcyWGNOSzVsVzN0d3hyUTZXd0Yzb0ZXTEZ6U1FVOGkzaWFRZW5nQy1IY0FVLUtEenM3VE83Zk9VblBGeDQ?oc=5)
-- ['개미들, 이번에도 실수하면 안 됩니다'…뼈 때리는 조언 (2027 증시를 묻다) - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XQWhXUG5POWtWXzhUV2l6NDJkbXp2Uy1kQmpyVkxfRTg3NS1WdDRpNWlhaHg4TFp3M2VhSXF3elROTUZSWUg4SnNFZzdqcTNRUlFtSW5DR1ZMUQ?oc=5)
-- ["삼성전자, 새해 HBM 매출 1위 전망" - 지디넷코리아](https://news.google.com/rss/articles/CBMiVkFVX3lxTE1TZ0lPQTlKazVUazRWTEtiY1BGcENBTWliRldVM2FTV2lNclRQekE0ODN6Z2R0akZZUUNneU83NVk0UmlUOF9mZDc0aFZLUVZjbU55TWZ3?oc=5)
-- [대마불사 반도체 전망(삼성전자/SK하이닉스) - 네이버 프리미엄콘텐츠](https://news.google.com/rss/articles/CBMiggFBVV95cUxQOWVMUEhPVmREaVdIcTlCbnVMYTRVbzVGWVhrUTdYVWRxcWpMeXlpWnBLcGlqTEFvY2NlSFdVSkZ5N3JUZElOUTVQUU1XUFhFVGRScE1MTWhHdm5wRGFMSGZZQ1hCV3ZDWHMtQzhacUdqS09hb25xQkE4WS1lNWFJSEFR?oc=5)
+- [삼성전자, 2027년 HBM 점유율 40%로 SK하이닉스 추월…엔비디아 의존이 발목 - 위키트리](https://news.google.com/rss/articles/CBMiVkFVX3lxTFBTWXRlbkdlOXJmenBOWjNQVlpVb0VPakN5bWgxRktILTdPTjdiOVBtNENRQmYya3kyMlVVR0pJNFRrekxybEg2VnJJUnVVLXhPM0NyRVl3?oc=5)
+- ["삼성전자, 새해 HBM 매출 1위" - 지디넷코리아](https://news.google.com/rss/articles/CBMiVkFVX3lxTE1TZ0lPQTlKazVUazRWTEtiY1BGcENBTWliRldVM2FTV2lNclRQekE0ODN6Z2R0akZZUUNneU83NVk0UmlUOF9mZDc0aFZLUVZjbU55TWZ3?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
