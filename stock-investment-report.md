@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-26T18:54:03.679574+09:00
+- 계산일: 2026-12-27T03:06:56.287299+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -35,7 +35,7 @@
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
 - [“한국은 인구감소 걱정할 필요 없다”…닥터둠의 ‘장미빛 전망’ - 매일경제 마켓](https://news.google.com/rss/articles/CBMiUkFVX3lxTE5aM2JnRW1hUE91UXRTbEJkZVV3V0ltZTVpcU1yc3I4X2VhdkZjdFR5Z3YtOEE2YW5XbUwzcHQySXNlaFFvS1plc0JjZzZEdWMxa3c?oc=5)
-- [(美 의존 보고서④) 반도체가 끌어내린 환율…내년엔 美 금리·해외투자가 관건 - 투데이신문](https://news.google.com/rss/articles/CBMia0FVX3lxTE5qYlVPSkF6VF85QVBZdXl6emRGU3lYWklFeDl6MkhUSmdSOWFxYk5oa3VxbE5lN0Y5aGh4VG5nYVhJSUhGNjUwQUFnR0IxVzYya2dqUmdnM1k0ckdHekI5a0ZISEkwM3hMWXVz0gFvQVVfeXFMUHVDdGJNOTFjbzBxU2daYWVWVzVmdTZuM1pZNW5pWU9XaWp0c01yTjlVUEZKRFVNVFdYVGpUcGRUTGVTbnI2Sm14bF9TdnF4eGY3c0NfeGZDYWJqLWFjeDNnT09XNW5ONV9SakUtM1dR?oc=5)
+- [미국 금리 5% 안팎 유지 전망…내년 봄 증시 반등할까 - 뉴시스](https://news.google.com/rss/articles/CBMiYEFVX3lxTE01c2lkT0daTzBjeVBUWXF4Tm54MnQyajh4Z25wREh3dzh4dmt2LXBpVkgyeXFYWnpycXhhaVZWZnNNd2RNSVVfVE1LNlNkcndxU0h4TVBmaWNMZnE3YTFpMtIBeEFVX3lxTFBXNi1Ta2duMEd3ZDQyYk0xNTRiRVVEMlI4SmljRnlwZnNkVWZ1VkJJYkxBMG9mTVJuamtkWjRUamtCczdoQ2pnUXdURFpPc1d4RTVIZFBLaXp2MU0xdGRLVm1mRVVKYnZ0VUExbnYweENPdEk4MUdVZA?oc=5)
 - [삼성전자, 2027년 HBM 왕좌 탈환 전망…엔비디아 루빈 타고 SK하이닉스 추월하나 - 제민일보](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE04V2kzbW16cmJjcEdVLU9ZSkg2TjlLMWUzcjh0Y2hWbFNISnFJLUJFVEZOd2NGNnB6NTRKZ2J1UkF0WWJwanlWd1ctanpydDdrbHZZeFhuZ3hKQzdBWXdocDd3WWl3SlE?oc=5)
 - [삼성전자, 2027년 HBM 점유율 40%로 SK하이닉스 추월…엔비디아 의존이 발목 - 위키트리](https://news.google.com/rss/articles/CBMiVkFVX3lxTFBTWXRlbkdlOXJmenBOWjNQVlpVb0VPakN5bWgxRktILTdPTjdiOVBtNENRQmYya3kyMlVVR0pJNFRrekxybEg2VnJJUnVVLXhPM0NyRVl3?oc=5)
 
