@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-26T04:22:05.874304+09:00
+- 계산일: 2026-12-26T18:54:03.679574+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,10 +34,10 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [(증시 심층분석) 2026년 한국 증시 10대 뉴스와 2027년의 5대 구조개혁 과제 - 강릉뉴스](https://news.google.com/rss/articles/CBMib0FVX3lxTE44SnFycVg5a1VEeFZzMGdTbGlPbG5rbVBIZ0xqM1pQejhLWk5nc3dWYk9pYlAyQlBGb2x4S3dfM3hQTW5hRnc4c3BDcms0U0ZGdlNEa0d4T3hjalhGdVpuNlJTQ09vV0hoaW1sd1R6UQ?oc=5)
-- [월가, 내년 美 증시 전망 극과 극...AI 투자·금리 향방이 최대 변수 - M이코노미뉴스](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9GV0NaZGVFZVkweGt2RFV0YmUwQ3RKeDhmUVlIOENNbnNNNWcyWGNOSzVsVzN0d3hyUTZXd0Yzb0ZXTEZ6U1FVOGkzaWFRZW5nQy1IY0FVLUtEenM3VE83Zk9VblBGeDQ?oc=5)
+- [“한국은 인구감소 걱정할 필요 없다”…닥터둠의 ‘장미빛 전망’ - 매일경제 마켓](https://news.google.com/rss/articles/CBMiUkFVX3lxTE5aM2JnRW1hUE91UXRTbEJkZVV3V0ltZTVpcU1yc3I4X2VhdkZjdFR5Z3YtOEE2YW5XbUwzcHQySXNlaFFvS1plc0JjZzZEdWMxa3c?oc=5)
+- [(美 의존 보고서④) 반도체가 끌어내린 환율…내년엔 美 금리·해외투자가 관건 - 투데이신문](https://news.google.com/rss/articles/CBMia0FVX3lxTE5qYlVPSkF6VF85QVBZdXl6emRGU3lYWklFeDl6MkhUSmdSOWFxYk5oa3VxbE5lN0Y5aGh4VG5nYVhJSUhGNjUwQUFnR0IxVzYya2dqUmdnM1k0ckdHekI5a0ZISEkwM3hMWXVz0gFvQVVfeXFMUHVDdGJNOTFjbzBxU2daYWVWVzVmdTZuM1pZNW5pWU9XaWp0c01yTjlVUEZKRFVNVFdYVGpUcGRUTGVTbnI2Sm14bF9TdnF4eGY3c0NfeGZDYWJqLWFjeDNnT09XNW5ONV9SakUtM1dR?oc=5)
+- [삼성전자, 2027년 HBM 왕좌 탈환 전망…엔비디아 루빈 타고 SK하이닉스 추월하나 - 제민일보](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE04V2kzbW16cmJjcEdVLU9ZSkg2TjlLMWUzcjh0Y2hWbFNISnFJLUJFVEZOd2NGNnB6NTRKZ2J1UkF0WWJwanlWd1ctanpydDdrbHZZeFhuZ3hKQzdBWXdocDd3WWl3SlE?oc=5)
 - [삼성전자, 2027년 HBM 점유율 40%로 SK하이닉스 추월…엔비디아 의존이 발목 - 위키트리](https://news.google.com/rss/articles/CBMiVkFVX3lxTFBTWXRlbkdlOXJmenBOWjNQVlpVb0VPakN5bWgxRktILTdPTjdiOVBtNENRQmYya3kyMlVVR0pJNFRrekxybEg2VnJJUnVVLXhPM0NyRVl3?oc=5)
-- ["삼성전자, 새해 HBM 매출 1위" - 지디넷코리아](https://news.google.com/rss/articles/CBMiVkFVX3lxTE1TZ0lPQTlKazVUazRWTEtiY1BGcENBTWliRldVM2FTV2lNclRQekE0ODN6Z2R0akZZUUNneU83NVk0UmlUOF9mZDc0aFZLUVZjbU55TWZ3?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
