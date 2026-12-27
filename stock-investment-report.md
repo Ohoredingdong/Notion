@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-27T03:06:56.287299+09:00
+- 계산일: 2026-12-27T19:14:15.428552+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -25,19 +25,19 @@
 - AAPL: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 - MSFT: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 - NVDA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
-- 000660: 필수 재무항목 누락; DART 공식 검증 미완료
-- 207940: 필수 재무항목 누락; DART 공식 검증 미완료
+- 000660: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; DART 공식 검증 미완료
+- 207940: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; DART 공식 검증 미완료
 - AMZN: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
-- 035420: 필수 재무항목 누락; DART 공식 검증 미완료
-- 005930: 필수 재무항목 누락; DART 공식 검증 미완료
-- 005380: 필수 재무항목 누락; DART 공식 검증 미완료
+- 035420: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; DART 공식 검증 미완료
+- 005930: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; DART 공식 검증 미완료
+- 005380: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; DART 공식 검증 미완료
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [“한국은 인구감소 걱정할 필요 없다”…닥터둠의 ‘장미빛 전망’ - 매일경제 마켓](https://news.google.com/rss/articles/CBMiUkFVX3lxTE5aM2JnRW1hUE91UXRTbEJkZVV3V0ltZTVpcU1yc3I4X2VhdkZjdFR5Z3YtOEE2YW5XbUwzcHQySXNlaFFvS1plc0JjZzZEdWMxa3c?oc=5)
-- [미국 금리 5% 안팎 유지 전망…내년 봄 증시 반등할까 - 뉴시스](https://news.google.com/rss/articles/CBMiYEFVX3lxTE01c2lkT0daTzBjeVBUWXF4Tm54MnQyajh4Z25wREh3dzh4dmt2LXBpVkgyeXFYWnpycXhhaVZWZnNNd2RNSVVfVE1LNlNkcndxU0h4TVBmaWNMZnE3YTFpMtIBeEFVX3lxTFBXNi1Ta2duMEd3ZDQyYk0xNTRiRVVEMlI4SmljRnlwZnNkVWZ1VkJJYkxBMG9mTVJuamtkWjRUamtCczdoQ2pnUXdURFpPc1d4RTVIZFBLaXp2MU0xdGRLVm1mRVVKYnZ0VUExbnYweENPdEk4MUdVZA?oc=5)
-- [삼성전자, 2027년 HBM 왕좌 탈환 전망…엔비디아 루빈 타고 SK하이닉스 추월하나 - 제민일보](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE04V2kzbW16cmJjcEdVLU9ZSkg2TjlLMWUzcjh0Y2hWbFNISnFJLUJFVEZOd2NGNnB6NTRKZ2J1UkF0WWJwanlWd1ctanpydDdrbHZZeFhuZ3hKQzdBWXdocDd3WWl3SlE?oc=5)
-- [삼성전자, 2027년 HBM 점유율 40%로 SK하이닉스 추월…엔비디아 의존이 발목 - 위키트리](https://news.google.com/rss/articles/CBMiVkFVX3lxTFBTWXRlbkdlOXJmenBOWjNQVlpVb0VPakN5bWgxRktILTdPTjdiOVBtNENRQmYya3kyMlVVR0pJNFRrekxybEg2VnJJUnVVLXhPM0NyRVl3?oc=5)
+- [예금금리 올라도 안전자산 쏠림 금물… 새해 여윳돈 1억 원 어디로? - 한국일보](https://news.google.com/rss/articles/CBMic0FVX3lxTE1Lb01KODhiRHk1MVM5NVA0cE5xZUE5aDBNVTFPODM5T0l6ckU4M0EtWVdWRnRJbFg1cWNxZExHRjJieW9YN1lJcHE0WDRCZXM2Q1VIR29vTWFpakJpbDFXazhUWjBqbERrd2dzY1diNmd2M3PSAXNBVV95cUxNS29NSjg4YkR5NTFTOTVQNHBOcWVBOWgwTVUxTzgzOU9JenJFODNBLVlXVkZ0SWxYNXFjcWRMR0YyYnlvWDdZSXBxNFg0QmVzNkNVSEdvb01haWpCaWwxV2s4VFowamxEa3dnc2NXYjZndjNz?oc=5)
+- [2027년 글로벌 금리 인상은 끝난다 - 네이버 프리미엄콘텐츠](https://news.google.com/rss/articles/CBMigwFBVV95cUxPU0RIcTNrZkpVSV9sNldMcVJFeVcwaEhHRHMtckFfeHZKS01wVWhKbkNBMWtPNkxodzNXTGJ3dUxrVzFmTWVvR1FDYU9TaGVmUTI3emVka1o0WWFRenk5dE1wRzY0NTRleC1pSUxOMVV0aGhZOXFudExva2hwTXNkZnI1QQ?oc=5)
+- [HBM 큰손 엔비디아 몫 내년 43%…삼성전자 고객 넓힌다 - 자본시장뉴스](https://news.google.com/rss/articles/CBMiaEFVX3lxTE1DeGxqbG5xZ3dmN3JsWVpYUEU3RnlPSnJ1dWpmNnQ3S24wckNpUnhMS2oyOEtENlRXQ29sUzJzSDNGLU5GTFl2SlFmXzRqMmt2TVZFampzRGY5U0JwcDg1YklVNFdUZjQy?oc=5)
+- [“내년 엔비디아 HBM 점유율, 50% 아래로”… 삼성전자·SK하이닉스 주도권 경쟁 격화 - Chosunbiz](https://news.google.com/rss/articles/CBMiggFBVV95cUxNdUhWRG1FNkktWmg3bXVjV21kc2ZFdDNKNXF1cFRGalhiQjhucm9lRnMxWFYzUHA0RTdRamgwVGJ5YlpRNElPcFUwUXJOSlNJTHR0MVRiS1NiVFNkQjBiTGtIWm84YU5ockwwZHZXczM4VXJYZUZKejdYRG5kQWlmQkRn0gGWAUFVX3lxTFB0RkJkWm9PdEh2QVY2b2FqVnVaOUZfbnRRSWt3TnJDRm1Zb1B5NTU2dHRaQnJZVkJ4aVRjNkE3NUJ2SzBMSEY3eUJ1MWpOVVQzZmstRDVOcTVPTUI4NEJkcnFTU1IxTzBFNzNaQ1Q0NGdkTUU5NEJIbE8tc3pkVHFBT1Q2OUlmWlRDT2tTT1BsQWRaaDBFdw?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
