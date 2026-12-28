@@ -1,0 +1,101 @@
+name: Research preserve original and exact shadow proof 18069833168
+on:
+  push:
+    branches: [research/recent-daily-model-20261110]
+    paths: [.github/workflows/research-preserve-18069833168.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  preserve:
+    if: github.repository == 'Ohoredingdong/Notion' && github.ref == 'refs/heads/research/recent-daily-model-20261110'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Verify and retain already-scored research evidence without new scoring credit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          source=docs/experiments/evidence/rejected-18069833168-original.zip
+          proof=docs/experiments/evidence/us-exact-shadow-18077448125-proof.zip
+          report=docs/experiments/us-shadow-exact-18069833168-preservation.json
+          test ! -e "$source" && test ! -e "$proof" && test ! -e "$report"
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/18069833168/zip > "$source"
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/18077448125/zip > "$proof"
+          python - "$source" "$proof" "$report" <<'PY'
+          import hashlib, json, math, sys, zipfile
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          source, proof, report = map(Path, sys.argv[1:])
+          def load(p, size, digest):
+              b=p.read_bytes()
+              assert len(b)==size and hashlib.sha256(b).hexdigest()==digest
+              z=zipfile.ZipFile(p); assert z.testzip() is None
+              return z
+          def read(z, basename):
+              files=[n for n in z.namelist() if n.rsplit('/',1)[-1]==basename]
+              assert len(files)==1
+              return z.read(files[0])
+          def ts(s): return datetime.fromisoformat(s.replace('Z','+00:00'))
+          def blob(b): return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          a=load(source,6167198,'1d3372f09aa720fee28f0f0fe295ef7563ee50239397b124c5fb8cb86e5c27f7')
+          b=load(proof,6212613,'ceb9cd99fa90c49669cb9282f37de4f4f749edd35ebb9027ddee28033011f3bd')
+          assert read(b,'rejected-18069833168-original.zip')==source.read_bytes()
+          prefixes=[('ledger',1226,'772997e626f93f3b61f9d175dafb896cfe714e47'),('outcomes',1168,'6639521d9a2adf27f4dfbebc3c417b4fde5460fa'),('learning-events',1051,'ba61549030d51bf11cff0acf496f02b7c98c38d6'),('attempts',6744,'31e67864d78bd20af82a5f9b307d3a69e2602cc1'),('deliveries',171,'b6e0bd04eae4ed33cb2f8b494caceb5ae82b718e')]
+          for f,n,h in prefixes:
+              lines=read(a,'stock-forecast-'+f+'.jsonl').splitlines(keepends=True)
+              assert len(lines)>=n and blob(b''.join(lines[:n]))==h
+          ledger=[json.loads(l) for l in read(a,'stock-forecast-ledger.jsonl').splitlines()]
+          by_id={r['id']:r for r in ledger[1226:]}
+          frozen=json.loads(read(b,'frozen.json')); results=json.loads(read(b,'results.json'))
+          prev=json.loads(read(b,'independent-check.json'))['cohorts']['18069833168']
+          expected=json.loads(read(b,'archive-comparison.json'))
+          assert expected['source_artifact']==18069833168
+          assert ts(expected['source_created'])<ts('2026-12-28T17:30:00Z')
+          assert len(frozen)==len(results)==len({x['record']['id'] for x in frozen})==12
+          classes=['down','flat','up']
+          methods=['active','frequency','adaptive','movement_then_direction','balanced_linear','balanced_nonlinear']
+          matrices={n:[[0]*3 for _ in classes] for n in methods}
+          br={n:0 for n in methods}; ll={n:0 for n in methods}
+          for x,y in zip(frozen,results):
+              r=x['record']; assert r==by_id[r['id']]==y['record']
+              assert x['artifact']==y['artifact']==18069833168
+              v={'active':r['probabilities'],'frequency':r['frozen_baseline_probabilities'],'adaptive':r['online_learning']['challenger_probabilities']}
+              v.update({k:r['directional_specialists']['candidates'][k]['probabilities'] for k in methods[3:]})
+              assert v==x['vectors']==y['vectors']
+              assert r['market']=='US' and r['mode']=='intraday' and not r['delivery_verified']
+              start,end=ts(r['target']['start']),ts(r['target']['end'])
+              assert start==ts('2026-12-28T17:30:00Z') and end==ts('2026-12-28T18:00:00Z')
+              assert ts(r['trained_through'])<=ts(r['calibrated_through'])<=ts(r['observed_until'])<=ts(r['received_at'])<=ts(r['issued_at'])<start<end<=ts(y['received_at'])
+              assert y['status']=='observed_same_unofficial_provider' and len(y['bars'])==6
+              bars=y['bars']
+              for i,z in enumerate(bars):
+                  assert ts(z['start'])==start+timedelta(minutes=5*i) and ts(z['end'])==start+timedelta(minutes=5*(i+1))
+                  assert 0<z['low']<=min(z['open'],z['close'])<=max(z['open'],z['close'])<=z['high']
+              assert len({z['session'] for z in bars})==1
+              ret=100*(bars[-1]['close']/bars[0]['open']-1); band=r['neutral_band_pct']
+              actual='up' if ret>band else 'down' if ret<-band else 'flat'
+              assert actual==y['actual'] and abs(ret-y['return_pct'])<1e-9
+              for n,p in v.items():
+                  assert set(p)==set(classes) and all(math.isfinite(q) and 0<=q<=1 for q in p.values()) and abs(sum(p.values())-1)<1e-8
+                  pred=max(classes,key=p.get)
+                  matrices[n][classes.index(actual)][classes.index(pred)]+=1
+                  br[n]+=sum((p[c]-(c==actual))**2 for c in classes)
+                  ll[n]-=math.log(max(p[actual],1e-15))
+          for n in methods:
+              assert matrices[n]==prev['methods'][n]['matrix']
+              assert abs(br[n]/12-prev['methods'][n]['brier'])<1e-10 and abs(ll[n]/12-prev['methods'][n]['logloss'])<1e-10
+          assert matrices['active']==[[0,3,0],[0,7,1],[0,1,0]] and prev['observed']==12 and prev['uncertain']==9
+          out={'recorded_at':datetime.now(timezone.utc).isoformat(),'source_artifact':18069833168,'proof_artifact':18077448125,'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'proof_sha256':hashlib.sha256(proof.read_bytes()).hexdigest(),'crc_and_nested_source_verified':True,'immutable_prefixes_verified':5,'original_vectors_verified':72,'previously_scored_targets':12,'new_scoring_credit':0,'new_model_trials':0,'matrices_down_flat_up':matrices,'brier':{k:v/12 for k,v in br.items()},'logloss':{k:v/12 for k,v in ll.items()},'reference':'docs/experiments/us-shadow-exact-20261228-1730-results.md','status':'research_only_not_external_verification','human_receipt':False,'production_published':False,'main_changed':False,'timing_utility':'not_proven'}
+          report.write_text(json.dumps(out,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+          print(json.dumps(out))
+          PY
+          git add -- "$source" "$proof" "$report"
+          test "$(git diff --cached --name-only | wc -l)" -eq 3
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Preserve original 18069833168 and exact proof 18077448125 without new scoring credit'
+          git push origin HEAD:refs/heads/research/recent-daily-model-20261110
