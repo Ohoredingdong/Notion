@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-28T20:21:30.400897+09:00
+- 계산일: 2026-12-29T08:20:38.126926+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -22,22 +22,22 @@
 | Tesla (TSLA) | -2.9% | 5.1% | 양수 | 미확인배 | warning |
 
 ## 데이터 이상·제약
-- AAPL: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
-- MSFT: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
-- NVDA: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
+- AAPL: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
+- MSFT: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
+- NVDA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 - 000660: 필수 재무항목 누락; DART 공식 검증 미완료
 - 207940: 필수 재무항목 누락; DART 공식 검증 미완료
-- AMZN: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
+- AMZN: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 - 035420: 필수 재무항목 누락; DART 공식 검증 미완료
 - 005930: 필수 재무항목 누락; DART 공식 검증 미완료
 - 005380: 필수 재무항목 누락; DART 공식 검증 미완료
-- TSLA: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
+- TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
 - [(경제쏙) 하반기 국장 ETF 탈출 러시인데‥내년 증시 상단 9천 선 가능? - MBC 뉴스](https://news.google.com/rss/articles/CBMiekFVX3lxTE9Venp2aml6RmhGYWIyazd5RXN1dU81ZFF6cHRDTFN1Ty1neGstWnc3cXBFdU8tZHRLQ0lZY1JDSU1TSzhOdVpfRWpYSHlkTExtU2hualNhUTB4Zkk0X0x4QkhGVHNBUGc4c2VWTHFibFpVa09hc1A5UmFB0gF6QVVfeXFMUDJ2eXVONno4bFBtZ0JsRnl1S2thc2RRMFFSTXI1QW9RRjYtN09pRmRGd2FsblZiZUp0S0hSZ0hzTFpESlFvclk1QlJjNzFsclFfdzdKdkczanZjN3VqSzhsTFVGbEdtYjJvLXlmR3RCMHROZ3ZMdF9DZFE?oc=5)
-- [반도체도 아닌데 올해만 212% 뛰었다…소외주의 '반란' - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE1XN3gyaXpRUThXQUZZeEtzaHVHZFhNM0ZnMlg2STVPcndsZk9FX0Y5aTBSbnd3THdXMm9oZHlsMGVzeHllT1JFRi1MdTVOeW01RzZXMFJ0b3BZUQ?oc=5)
+- [반도체 쏠림 넘어야 산다…2027 증시, 외국인·금리·AI가 분수령 - 뉴시안](https://news.google.com/rss/articles/CBMibEFVX3lxTE9Ma2dpYWZQME1XcUtlRGZSVDlfSUZpV0ZzcTBEWTE0TFYyVmp4eWItV3Z6VnZlejBoUlFBV0dDYUZ0dzE1Mktyam84dWR6MC1JaVlqa3hiZVVnUlV1SU9FUjRGNkNab1A3eFRSUQ?oc=5)
+- [엔비디아 독주 흔들…삼성·SK 7세대 HBM 격돌 - 연합뉴스TV](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1GU2RCdUY4MHBqSkJFYmFxRXRUQldOMHpOeUhqaHg3VVR2aEdSX19ZUjZTZHJQblpNVHJiMGdHZE84dzhYOVlsYmo2WXF6U09SLVo2OWRpX3ZScmp2Rm0xaWVuY1REUjQ?oc=5)
 - [불붙는 HBM4E 경쟁…심화된 삼성전자·SK하이닉스 주도권 쟁탈전 (반도체레이다) - 디지털데일리](https://news.google.com/rss/articles/CBMiZEFVX3lxTFBPb2xOSlVHQmNoUEQzTjlkYk1MOWVtWjRrSTVqdTVkVnM4S0didWZRNWRjZlNOMFJEODBjQm1HWU5zSVQ1SWxnMDJLVTd3cWREakdVQ3VNX3d1ZTdHY3RjRUE1d20?oc=5)
-- [SK하이닉스 곽노정 '엔비디아와 밀월'에 잡힌 발목, 삼성전자 'HBM 시장점유율 1위' 전망 잇따른다 - 비즈니스포스트](https://news.google.com/rss/articles/CBMic0FVX3lxTE14d1hUVnFTZ29qSU8xdlVzYmVKU1VnM1J2MzFCamh1Y1g3bHcwWmlGWEpkQVdqcmt1TEdWdm5qVHNqT3JZMUdRVkZ0R0Fvb1BQeXVQWEhyRU9tX1FhYXBTMlRMUzJocXBjUmRMWFdLY3ZlR1k?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
