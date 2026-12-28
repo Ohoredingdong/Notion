@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-28T03:28:11.941851+09:00
+- 계산일: 2026-12-28T20:21:30.400897+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -25,19 +25,19 @@
 - AAPL: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 - MSFT: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 - NVDA: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
-- 000660: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; DART 공식 검증 미완료
-- 207940: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; DART 공식 검증 미완료
+- 000660: 필수 재무항목 누락; DART 공식 검증 미완료
+- 207940: 필수 재무항목 누락; DART 공식 검증 미완료
 - AMZN: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
-- 035420: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; DART 공식 검증 미완료
-- 005930: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; DART 공식 검증 미완료
-- 005380: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; DART 공식 검증 미완료
+- 035420: 필수 재무항목 누락; DART 공식 검증 미완료
+- 005930: 필수 재무항목 누락; DART 공식 검증 미완료
+- 005380: 필수 재무항목 누락; DART 공식 검증 미완료
 - TSLA: 휴장일 또는 갱신 지연: 주가 72시간 이상 경과; 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [2027년 글로벌 금리 인상은 끝난다 - 네이버 프리미엄콘텐츠](https://news.google.com/rss/articles/CBMigwFBVV95cUxPU0RIcTNrZkpVSV9sNldMcVJFeVcwaEhHRHMtckFfeHZKS01wVWhKbkNBMWtPNkxodzNXTGJ3dUxrVzFmTWVvR1FDYU9TaGVmUTI3emVka1o0WWFRenk5dE1wRzY0NTRleC1pSUxOMVV0aGhZOXFudExva2hwTXNkZnI1QQ?oc=5)
-- [(2027 경제전망) 반도체가 3.7% 성장 견인…고금리·고용 한파 ‘복병’ - 스트레이트뉴스](https://news.google.com/rss/articles/CBMic0FVX3lxTFBnQW11bnhvRk9HUEhZRGltTXBIUGpsc19NTTVkUUp4Nzg1WDZCZDBnUm5PZ1hGaHE3czhpSWZ1am5VY3F1bzlqVlg0Ml84Q2xVbWxvemNENlhXYlV5cnl5SWpMN1czTmZYN011dXJJOHdRcjDSAXdBVV95cUxQYXFleUl0OC1oWGczNk1XcW9zSl82QUJyYkVNZ0c5SlZNYTgyN0lFT0NSZFlGcEdBLU9oQUlIbkNYYTVmdmpxSHhEeEozYUdzNXFFOEZ0TVFWaXpnLVU0eGxwZWJpbng4LWpxcWhtVDhraUFBYVJVcw?oc=5)
-- [“내년 엔비디아 HBM 점유율, 50% 아래로”… 삼성전자·SK하이닉스 주도권 경쟁 격화 - Chosunbiz](https://news.google.com/rss/articles/CBMiggFBVV95cUxNdUhWRG1FNkktWmg3bXVjV21kc2ZFdDNKNXF1cFRGalhiQjhucm9lRnMxWFYzUHA0RTdRamgwVGJ5YlpRNElPcFUwUXJOSlNJTHR0MVRiS1NiVFNkQjBiTGtIWm84YU5ockwwZHZXczM4VXJYZUZKejdYRG5kQWlmQkRn0gGWAUFVX3lxTFB0RkJkWm9PdEh2QVY2b2FqVnVaOUZfbnRRSWt3TnJDRm1Zb1B5NTU2dHRaQnJZVkJ4aVRjNkE3NUJ2SzBMSEY3eUJ1MWpOVVQzZmstRDVOcTVPTUI4NEJkcnFTU1IxTzBFNzNaQ1Q0NGdkTUU5NEJIbE8tc3pkVHFBT1Q2OUlmWlRDT2tTT1BsQWRaaDBFdw?oc=5)
-- [HBM 큰손 엔비디아 몫 내년 43%…삼성전자 고객 넓힌다 - 자본시장뉴스](https://news.google.com/rss/articles/CBMiaEFVX3lxTE1DeGxqbG5xZ3dmN3JsWVpYUEU3RnlPSnJ1dWpmNnQ3S24wckNpUnhMS2oyOEtENlRXQ29sUzJzSDNGLU5GTFl2SlFmXzRqMmt2TVZFampzRGY5U0JwcDg1YklVNFdUZjQy?oc=5)
+- [(경제쏙) 하반기 국장 ETF 탈출 러시인데‥내년 증시 상단 9천 선 가능? - MBC 뉴스](https://news.google.com/rss/articles/CBMiekFVX3lxTE9Venp2aml6RmhGYWIyazd5RXN1dU81ZFF6cHRDTFN1Ty1neGstWnc3cXBFdU8tZHRLQ0lZY1JDSU1TSzhOdVpfRWpYSHlkTExtU2hualNhUTB4Zkk0X0x4QkhGVHNBUGc4c2VWTHFibFpVa09hc1A5UmFB0gF6QVVfeXFMUDJ2eXVONno4bFBtZ0JsRnl1S2thc2RRMFFSTXI1QW9RRjYtN09pRmRGd2FsblZiZUp0S0hSZ0hzTFpESlFvclk1QlJjNzFsclFfdzdKdkczanZjN3VqSzhsTFVGbEdtYjJvLXlmR3RCMHROZ3ZMdF9DZFE?oc=5)
+- [반도체도 아닌데 올해만 212% 뛰었다…소외주의 '반란' - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE1XN3gyaXpRUThXQUZZeEtzaHVHZFhNM0ZnMlg2STVPcndsZk9FX0Y5aTBSbnd3THdXMm9oZHlsMGVzeHllT1JFRi1MdTVOeW01RzZXMFJ0b3BZUQ?oc=5)
+- [불붙는 HBM4E 경쟁…심화된 삼성전자·SK하이닉스 주도권 쟁탈전 (반도체레이다) - 디지털데일리](https://news.google.com/rss/articles/CBMiZEFVX3lxTFBPb2xOSlVHQmNoUEQzTjlkYk1MOWVtWjRrSTVqdTVkVnM4S0didWZRNWRjZlNOMFJEODBjQm1HWU5zSVQ1SWxnMDJLVTd3cWREakdVQ3VNX3d1ZTdHY3RjRUE1d20?oc=5)
+- [SK하이닉스 곽노정 '엔비디아와 밀월'에 잡힌 발목, 삼성전자 'HBM 시장점유율 1위' 전망 잇따른다 - 비즈니스포스트](https://news.google.com/rss/articles/CBMic0FVX3lxTE14d1hUVnFTZ29qSU8xdlVzYmVKU1VnM1J2MzFCamh1Y1g3bHcwWmlGWEpkQVdqcmt1TEdWdm5qVHNqT3JZMUdRVkZ0R0Fvb1BQeXVQWEhyRU9tX1FhYXBTMlRMUzJocXBjUmRMWFdLY3ZlR1k?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
