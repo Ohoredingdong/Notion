@@ -1,0 +1,92 @@
+name: Research preserve Dec29 exact KR proof and overlapping rejected original
+on:
+  push:
+    branches: [research/recent-daily-model-20261110]
+    paths: [.github/workflows/research-preserve-18106067140-18101209436.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  preserve:
+    if: github.repository == 'Ohoredingdong/Notion' && github.ref == 'refs/heads/research/recent-daily-model-20261110'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Preserve verified ZIPs, no new scoring or model trials
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          proof=docs/experiments/evidence/kr-exact-18106067140-proof.zip
+          new=docs/experiments/evidence/rejected-18101209436-original.zip
+          report=docs/experiments/dec29-18106067140-18101209436-preservation.json
+          test ! -e "$proof" && test ! -e "$new" && test ! -e "$report"
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/18106067140/zip > "$proof"
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/18101209436/zip > "$new"
+          python - "$proof" "$new" "$report" <<'PY'
+          import collections, datetime, hashlib, json, math, sys, zipfile
+          from pathlib import Path
+          proof,new,report=map(Path,sys.argv[1:])
+          ts=datetime.datetime.fromisoformat
+          classes=['down','flat','up']
+          methods=['active','frequency','adaptive','movement_then_direction','balanced_linear','balanced_nonlinear']
+          def load(p,size,digest):
+              b=p.read_bytes(); assert len(b)==size and hashlib.sha256(b).hexdigest()==digest
+              z=zipfile.ZipFile(p); assert z.testzip() is None; return z
+          def get(z,n):
+              match=[x for x in z.namelist() if x.rsplit('/',1)[-1]==n]; assert len(match)==1; return z.read(match[0])
+          def rows(z,n): return [json.loads(l) for l in get(z,'stock-forecast-'+n+'.jsonl').splitlines()]
+          def vec(r):
+              v=dict(active=r['probabilities'],frequency=r['frozen_baseline_probabilities'],adaptive=r['online_learning']['challenger_probabilities'],**{k:r['directional_specialists']['candidates'][k]['probabilities'] for k in methods[3:]})
+              assert all(set(q)==set(classes) and all(math.isfinite(t) and 0<=t<=1 for t in q.values()) and abs(sum(q.values())-1)<1e-8 for q in v.values())
+              assert max(classes,key=v['active'].get)==r['direction']; return v
+          p=load(proof,31392,'a238a4e0d3abe573a63f9a937c8302561ee06fb03f7b1dd0fa8aca1283ef438f')
+          o=load(Path('docs/experiments/evidence/rejected-18100003881-original.zip'),6673008,'8433cb558e37be84b80e693c46b7b587eb78bce5fe3c09a4873ac80b59440af0')
+          n=load(new,6259182,'6f58aef048f5d193a6fb3a985abd1b5016fca01833aca3fb0cb2f40120c9c2d6')
+          prefixes=[('ledger',1226,'772997e626f93f3b61f9d175dafb896cfe714e47'),('outcomes',1168,'6639521d9a2adf27f4dfbebc3c417b4fde5460fa'),('learning-events',1051,'ba61549030d51bf11cff0acf496f02b7c98c38d6'),('attempts',6744,'31e67864d78bd20af82a5f9b307d3a69e2602cc1'),('deliveries',171,'b6e0bd04eae4ed33cb2f8b494caceb5ae82b718e')]
+          for z in (o,n):
+              for f,k,h in prefixes:
+                  b=b''.join(get(z,'stock-forecast-'+f+'.jsonl').splitlines(keepends=True)[:k]); assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==h
+          orig={r['id']:r for r in rows(o,'ledger')[1226:]}
+          results=json.loads(get(p,'results.json')); frozen=json.loads(get(p,'frozen.json'))
+          recorded=json.loads(get(p,'independent-check.json'))['cohorts']['18100003881']
+          assert len(frozen)==len(results)==len({x['record']['id'] for x in frozen})==8
+          mats={m:[[0]*3 for _ in classes] for m in methods}; br=dict.fromkeys(methods,0.); ll=br.copy()
+          for x,y in zip(frozen,results):
+              r=x['record']; assert r==orig[r['id']]==y['record'] and x['artifact']==y['artifact']==18100003881
+              v=vec(r); assert v==x['vectors']==y['vectors']
+              assert r['market']=='KR' and r['mode']=='intraday' and r['target']=={'start':'2026-12-29T00:50:00+00:00','end':'2026-12-29T01:20:00+00:00'}
+              assert ts(r['trained_through'])<=ts(r['calibrated_through'])<=ts(r['observed_until'])<=ts(r['received_at'])<=ts(r['issued_at'])<=ts('2026-12-29T00:40:14+00:00')<ts(r['target']['start'])<ts(r['target']['end'])<=ts(y['received_at'])
+              b=y['bars']; assert y['status']=='observed_same_unofficial_provider' and len(b)==6 and b[0]['start']==r['target']['start'] and b[-1]['end']==r['target']['end']
+              assert all(ts(t['end'])-ts(t['start'])==datetime.timedelta(minutes=5) and 0<t['low']<=min(t['open'],t['close'])<=max(t['open'],t['close'])<=t['high'] for t in b)
+              assert all(a['end']==bb['start'] for a,bb in zip(b,b[1:]))
+              ret=100*(b[-1]['close']/b[0]['open']-1); band=r['neutral_band_pct']; assert band>0
+              act='up' if ret>band else 'down' if ret<-band else 'flat'; assert act==y['actual'] and abs(ret-y['return_pct'])<1e-9
+              for m,q in v.items():
+                  pred=max(classes,key=q.get); mats[m][classes.index(act)][classes.index(pred)]+=1
+                  br[m]+=sum((q[c]-(c==act))**2 for c in classes); ll[m]-=math.log(q[act])
+          for m in methods:
+              assert mats[m]==recorded['methods'][m]['matrix'] and abs(br[m]/8-recorded['methods'][m]['brier'])<1e-10 and abs(ll[m]/8-recorded['methods'][m]['logloss'])<1e-10
+          def key(r): return r['symbol'],r['market'],r['mode'],ts(r['target']['start']),ts(r['target']['end'])
+          old=[key(r) for r in rows(o,'ledger') if r.get('target')]
+          added=rows(n,'ledger')[1226:]; counts=collections.Counter(); checks=[]
+          for r in added:
+              k=key(r); vec(r)
+              assert ts(r['trained_through'])<=ts(r['calibrated_through'])<=ts(r['observed_until'])<=ts(r['received_at'])<=ts(r['issued_at'])<=ts('2026-12-29T01:04:50.712207+00:00')<k[3]<k[4]
+              exact=k in old; overlap=any(k[:3]==j[:3] and k[3]<j[4] and j[3]<k[4] for j in old)
+              classification='exact' if exact else 'overlap' if overlap else 'new'
+              counts[classification]+=1; checks.append({'id':r['id'],'symbol':r['symbol'],'target':r['target'],'classification':classification,'uncertain':r['directional_signal']['uncertain']})
+          assert counts=={'exact':2,'overlap':8}
+          attempts=collections.Counter(a['status'] for a in rows(n,'attempts')[6744:]); assert attempts=={'no_call':30,'research_prediction':10}
+          out={'recorded_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pinned_main':'71f1fad918bb6d54bd6423d423c3cf9c14a3db02','proof_artifact':18106067140,'rejected_artifact':18101209436,'original_proof_source':18100003881,'verified_prefixes':10,'verified_existing_targets':8,'verified_vectors':48,'verified_bars':48,'matrices_down_flat_up':mats,'brier':{k:v/8 for k,v in br.items()},'logloss':{k:v/8 for k,v in ll.items()},'duplicate_counts':dict(counts),'duplicate_scope':'main and preceding archive 18100003881; not exhaustive','rejected_rows':checks,'attempt_counts':dict(attempts),'new_scoring_credit':0,'new_model_trials':0,'production_published':False,'human_receipt':False,'timing_utility':'not_proven','source_failure':'52421710733: Invalid stored daily price series; root cause unconfirmed','external_check':'Dec28 AL Robot close 26800 agrees across public vendors; daily volume differs (1552174 vs 1549427), not exchange-certified raw data; Dec29 intraday not final.'}
+          report.write_text(json.dumps(out,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+          print(json.dumps(out,allow_nan=False))
+          PY
+          git add -- "$proof" "$new" "$report"
+          test "$(git diff --cached --name-only | wc -l)" -eq 3
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Preserve Dec29 KR proof and overlapping rejected archive without new scoring credit'
+          git push origin HEAD:refs/heads/research/recent-daily-model-20261110
