@@ -11,11 +11,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     env:
-      PYTHONPATH: scripts
+      PYTHONPATH: pinned-main/scripts
     steps:
       - uses: actions/checkout@v4
         with:
           ref: e198fa66f5f4717d76a93504e0737186df7faa7c
+          persist-credentials: false
+      - name: Checkout immutable main evidence and existing readers
+        uses: actions/checkout@v4
+        with:
+          ref: 276ea214b9330e17514152cb632f5cff3fb8a929
+          path: pinned-main
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -40,7 +46,7 @@ jobs:
           def now(): return datetime.now(timezone.utc).isoformat()
           def key(r): return (r['symbol'],r['market'],r['mode'],ts(r['target']['start']),ts(r['target']['end']))
           def overlaps(a,b): return a[:3]==b[:3] and a[3]<b[4] and b[3]<a[4]
-          base=Path('stock-forecast-ledger.jsonl').read_bytes()
+          base=Path('pinned-main/stock-forecast-ledger.jsonl').read_bytes()
           assert hashlib.sha1(b'blob '+str(len(base)).encode()+b'\0'+base).hexdigest()=='772997e626f93f3b61f9d175dafb896cfe714e47'
           basekeys=[key(r) for l in base.splitlines() if (r:=json.loads(l)).get('target')]
           archives=[(18100003881,'8433cb558e37be84b80e693c46b7b587eb78bce5fe3c09a4873ac80b59440af0',["d2d232dc72c3e19ccd3973a86cb1c8ff04a140d201ba8ae7932f612372070c4c","eac4ab69ce9f9b8aff116bfa1f519df62a866eb98b06cdea7d9336547a2d3dd4","65f13d2727eb57cc5598d1bf0d916412efe47f240f40ebe2505198be7015d672","771dc0aaea7f2edc4cb8e171b63b5f38d33c2dac5ffb9d8cb376ce039c969e0e","50a8c8f20d3fec03501b1b969a3df9edf65d46d5ee8a288f53a44db9354b1e7a","2c0b8b1d1596e2fac1fb48e5c86614e00c88f17d846b1190867c03941786b845","c9e0c6479b3a9417cb9f9c16cdd88b169cf5864c848f4bccc6743c8d4f596efb","ce022eaf9d65211cd68728f267d4a4a8effcd983edae0d8c3bce97b53bce44f4"])]
