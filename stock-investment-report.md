@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-29T19:55:19.247210+09:00
+- 계산일: 2026-12-30T05:46:05.319084+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,8 +34,8 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [338호 경제인사이드) 코스피 급등락·환율 불안…2027 금융시장의 방향을 묻다 - 시사매거진](https://news.google.com/rss/articles/CBMiYkFVX3lxTE9wN25vNU5MWUN3aFFyWjBxMkdfTkJpQ1ZtLWZlMUhwOG9tbFJxWGgtWWV1VVNXajluZ0Z1NDF6TXZqN0VaeHE1VnlFR1p2Y09DSTViR1pYaWVSSWxQcVNhQUJ3?oc=5)
-- [트럼프의 쿠바 공습에도 글로벌 금융시장 제한적 충격…한국 증시, 달러 강세·지정학적 리스크 주목 - THE NEWS](https://news.google.com/rss/articles/CBMia0FVX3lxTE0zdHJSZGhMOHdZWlhGbFlCUWt6ZmRyQWNGdXVGMmpVWFl0T2Fvc1VWSzVNcWF4R1FhN2psYU55aHlvY0hmUWQwMXpSMEtxLWFoTGs5S2J0cC14T083OTRER21GVWhWSFpsR1hR0gFvQVVfeXFMT29lMU9wUFlZYkJSR1NlUnpxQ2NhX1dvN2NPUGNVa0ZkRG5pWkFJSVNsU1ZvSW85TFA5dlUybW5EUWRiV0tPYWFHMlhsWVhHcTJJblVqdXJkT2E2X1AxSWxJcXFId3hiR01ScnFuQlFj?oc=5)
+- [미국 국채 10년물 금리 5.1%…연말 반등한 한국 증시, 장기채 투자자의 계산법 - 미디어원](https://news.google.com/rss/articles/CBMiggFBVV95cUxOOFBSMkZWcUtpenRzaldqWlp2aTFfV01GMUVfMnZNR2tEcUg4OVVzaG1YVW95U19hakUxZEl0X0FOeEh1MXRISVExUHVVWTB5R3hKQ2FkaGt1dVFUcDVISG9vZUVkMlNHNW1xaF92NHFZam44RFNRblNvdXF0SUxrb0Z3?oc=5)
+- [뉴욕｜美 10년물 국채금리 5.1% 돌파…1390억달러 입찰에 수요 부진 - OBC 뉴스](https://news.google.com/rss/articles/CBMiakFVX3lxTFBleUdiUXFoNjFlQi0zeG1ac0ZlbWFudkpNV1BseURSXzNNdXRSb3phaDRMeTVGbzV4MGhTekdjU01rOS1DakFiaHVzOTN6YURGYURnRG5ZVFZEZzY5SDRWNnFub1VGbGs2eGc?oc=5)
 - [엔비디아 독주 흔들…삼성·SK 7세대 HBM 격돌 - 연합뉴스TV](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1GU2RCdUY4MHBqSkJFYmFxRXRUQldOMHpOeUhqaHg3VVR2aEdSX19ZUjZTZHJQblpNVHJiMGdHZE84dzhYOVlsYmo2WXF6U09SLVo2OWRpX3ZScmp2Rm0xaWVuY1REUjQ?oc=5)
 - [삼성·SK, HBM 다음 승부처는 '용량'…주문형 칩 수요 4년 새 35배 - 파이낸셜포스트](https://news.google.com/rss/articles/CBMidEFVX3lxTFAyeExtdkJqV2g1dnBoMFlSUnJrU1liQjJ6Y3V4VEFsTWFBZ01iUW9XdWVRR3M1WExhVW5yMzVWNHh2Qk91TFJzQnpDOEc3a0RhOWNEZ0lrRkZuaUctUF92emVNQ0dnYkNPSUxPSHFtWWJNWHI1?oc=5)
 
