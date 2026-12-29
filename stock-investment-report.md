@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-29T08:20:38.126926+09:00
+- 계산일: 2026-12-29T19:55:19.247210+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -34,10 +34,10 @@
 - TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [(경제쏙) 하반기 국장 ETF 탈출 러시인데‥내년 증시 상단 9천 선 가능? - MBC 뉴스](https://news.google.com/rss/articles/CBMiekFVX3lxTE9Venp2aml6RmhGYWIyazd5RXN1dU81ZFF6cHRDTFN1Ty1neGstWnc3cXBFdU8tZHRLQ0lZY1JDSU1TSzhOdVpfRWpYSHlkTExtU2hualNhUTB4Zkk0X0x4QkhGVHNBUGc4c2VWTHFibFpVa09hc1A5UmFB0gF6QVVfeXFMUDJ2eXVONno4bFBtZ0JsRnl1S2thc2RRMFFSTXI1QW9RRjYtN09pRmRGd2FsblZiZUp0S0hSZ0hzTFpESlFvclk1QlJjNzFsclFfdzdKdkczanZjN3VqSzhsTFVGbEdtYjJvLXlmR3RCMHROZ3ZMdF9DZFE?oc=5)
-- [반도체 쏠림 넘어야 산다…2027 증시, 외국인·금리·AI가 분수령 - 뉴시안](https://news.google.com/rss/articles/CBMibEFVX3lxTE9Ma2dpYWZQME1XcUtlRGZSVDlfSUZpV0ZzcTBEWTE0TFYyVmp4eWItV3Z6VnZlejBoUlFBV0dDYUZ0dzE1Mktyam84dWR6MC1JaVlqa3hiZVVnUlV1SU9FUjRGNkNab1A3eFRSUQ?oc=5)
+- [338호 경제인사이드) 코스피 급등락·환율 불안…2027 금융시장의 방향을 묻다 - 시사매거진](https://news.google.com/rss/articles/CBMiYkFVX3lxTE9wN25vNU5MWUN3aFFyWjBxMkdfTkJpQ1ZtLWZlMUhwOG9tbFJxWGgtWWV1VVNXajluZ0Z1NDF6TXZqN0VaeHE1VnlFR1p2Y09DSTViR1pYaWVSSWxQcVNhQUJ3?oc=5)
+- [트럼프의 쿠바 공습에도 글로벌 금융시장 제한적 충격…한국 증시, 달러 강세·지정학적 리스크 주목 - THE NEWS](https://news.google.com/rss/articles/CBMia0FVX3lxTE0zdHJSZGhMOHdZWlhGbFlCUWt6ZmRyQWNGdXVGMmpVWFl0T2Fvc1VWSzVNcWF4R1FhN2psYU55aHlvY0hmUWQwMXpSMEtxLWFoTGs5S2J0cC14T083OTRER21GVWhWSFpsR1hR0gFvQVVfeXFMT29lMU9wUFlZYkJSR1NlUnpxQ2NhX1dvN2NPUGNVa0ZkRG5pWkFJSVNsU1ZvSW85TFA5dlUybW5EUWRiV0tPYWFHMlhsWVhHcTJJblVqdXJkT2E2X1AxSWxJcXFId3hiR01ScnFuQlFj?oc=5)
 - [엔비디아 독주 흔들…삼성·SK 7세대 HBM 격돌 - 연합뉴스TV](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1GU2RCdUY4MHBqSkJFYmFxRXRUQldOMHpOeUhqaHg3VVR2aEdSX19ZUjZTZHJQblpNVHJiMGdHZE84dzhYOVlsYmo2WXF6U09SLVo2OWRpX3ZScmp2Rm0xaWVuY1REUjQ?oc=5)
-- [불붙는 HBM4E 경쟁…심화된 삼성전자·SK하이닉스 주도권 쟁탈전 (반도체레이다) - 디지털데일리](https://news.google.com/rss/articles/CBMiZEFVX3lxTFBPb2xOSlVHQmNoUEQzTjlkYk1MOWVtWjRrSTVqdTVkVnM4S0didWZRNWRjZlNOMFJEODBjQm1HWU5zSVQ1SWxnMDJLVTd3cWREakdVQ3VNX3d1ZTdHY3RjRUE1d20?oc=5)
+- [삼성·SK, HBM 다음 승부처는 '용량'…주문형 칩 수요 4년 새 35배 - 파이낸셜포스트](https://news.google.com/rss/articles/CBMidEFVX3lxTFAyeExtdkJqV2g1dnBoMFlSUnJrU1liQjJ6Y3V4VEFsTWFBZ01iUW9XdWVRR3M1WExhVW5yMzVWNHh2Qk91TFJzQnpDOEc3a0RhOWNEZ0lrRkZuaUctUF92emVNQ0dnYkNPSUxPSHFtWWJNWHI1?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
