@@ -1,0 +1,81 @@
+name: Research preserve latest rejected Dec30 cohort
+on:
+  push:
+    branches: [research/recent-daily-model-20261110]
+    paths: [.github/workflows/research-preserve-18189022888.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  preserve:
+    if: github.repository == 'Ohoredingdong/Notion' && github.ref == 'refs/heads/research/recent-daily-model-20261110'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Preserve the newly available archive and classify first reviewed targets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          p=docs/experiments/evidence/rejected-18189022888-original.zip
+          m=docs/experiments/dec30-18189022888-preservation.json
+          test ! -e "$p"
+          test ! -e "$m"
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/18189022888/zip > "$p"
+          python - "$p" "$m" <<'PY'
+          import json,sys,hashlib,zipfile,math
+          from pathlib import Path
+          from datetime import datetime
+          from collections import Counter
+          p,m=map(Path,sys.argv[1:])
+          raw=p.read_bytes()
+          assert len(raw)==6855731 and hashlib.sha256(raw).hexdigest()=='131c6389f450cc92d3bf300294c63f730e50ff3c6f1d76dd6cb6932f4fa0cbde'
+          def ts(s): return datetime.fromisoformat(s.replace('Z','+00:00'))
+          def key(r): return (r['symbol'],r['market'],r['mode'],ts(r['target']['start']),ts(r['target']['end']))
+          def overlap(a,b): return a[:3]==b[:3] and a[3]<b[4] and b[3]<a[4]
+          def read(z,n):
+              ns=[x for x in z.namelist() if x.rsplit('/',1)[-1]==n]
+              assert len(ns)==1
+              return z.read(ns[0])
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              for n,c,h in [('ledger',1226,'772997e626f93f3b61f9d175dafb896cfe714e47'),('outcomes',1168,'6639521d9a2adf27f4dfbebc3c417b4fde5460fa'),('learning-events',1051,'ba61549030d51bf11cff0acf496f02b7c98c38d6'),('attempts',6744,'31e67864d78bd20af82a5f9b307d3a69e2602cc1'),('deliveries',171,'b6e0bd04eae4ed33cb2f8b494caceb5ae82b718e')]:
+                  raw=b''.join(read(z,'stock-forecast-'+n+'.jsonl').splitlines(keepends=True)[:c])
+                  assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==h
+              rows=[json.loads(l) for l in read(z,'stock-forecast-ledger.jsonl').splitlines()]
+              assert len(rows)==1244 and len({r['id'] for r in rows})==len(rows)
+              base=[key(r) for r in rows[:1226] if r.get('target')]
+              prior=[]; reviewed=0
+              for f in sorted(p.parent.glob('rejected-*-original.zip')):
+                  if f==p: continue
+                  with zipfile.ZipFile(f) as old:
+                      ns=[n for n in old.namelist() if n.rsplit('/',1)[-1]=='stock-forecast-ledger.jsonl']
+                      if len(ns)!=1: continue
+                      reviewed+=1
+                      for l in old.read(ns[0]).splitlines()[1226:]:
+                          r=json.loads(l)
+                          if r.get('target'): prior.append((key(r),ts(r['issued_at'])))
+              out=[]; cutoff=ts('2026-12-29T22:31:21Z')
+              for r in rows[1226:]:
+                  k=key(r); issue=ts(r['issued_at'])
+                  assert ts(r['trained_through'])<=ts(r['calibrated_through'])<=ts(r['observed_until'])<=ts(r['received_at'])<=issue<=cutoff
+                  assert issue<k[3]<k[4] and float(r['neutral_band_pct'])>0
+                  v={'active':r['probabilities'],'frequency':r['frozen_baseline_probabilities'],'adaptive':r['online_learning']['challenger_probabilities']}
+                  for n in ['movement_then_direction','balanced_linear','balanced_nonlinear']: v[n]=r['directional_specialists']['candidates'][n]['probabilities']
+                  for x in v.values(): assert set(x)=={'down','flat','up'} and all(math.isfinite(t) and 0<=t<=1 for t in x.values()) and abs(sum(x.values())-1)<1e-8
+                  assert max(['down','flat','up'],key=v['active'].get)==r['direction']
+                  dup=any(overlap(k,a) for a in base) or any(overlap(k,a) and t<=issue for a,t in prior)
+                  out.append({'id':r['id'],'symbol':r['symbol'],'market':r['market'],'mode':r['mode'],'target':r['target'],'issued_at':r['issued_at'],'direction':r['direction'],'band':r['neutral_band_pct'],'uncertain':r['directional_signal']['uncertain'],'overlap_with_reviewed_history':dup})
+              counts=Counter((r['market'],r['mode'],r['overlap_with_reviewed_history']) for r in out)
+          result={'status':'research_only','artifact':18189022888,'source_run':52627739061,'immutable_prefixes_verified':5,'reviewed_archives':reviewed,'rows':out,'counts':[{'market':a,'mode':b,'overlap':c,'count':d} for (a,b,c),d in sorted(counts.items())],'latest_independent_audit':{'run':52591379319,'scored':1051,'correct':423,'groups_meeting_minimum':0,'latest_run':52628048737,'latest_run_status':'skipped'},'latest_recovery':{'run':52628048711,'retry':False,'reason':'needs_diagnosis_not_blind_rerun'},'publication':'failed_invalid_stored_daily_price_series','new_model_trials':0,'new_operational_scores':0,'human_receipt':False}
+          m.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
+          print(json.dumps({'counts':result['counts'],'reviewed_archives':reviewed}))
+          PY
+          git add -- "$p" "$m"
+          test "$(git diff --cached --name-only | wc -l)" = 2
+          git -c user.name=github-actions -c user.email=github-actions@github.com commit -m "research: retain newest rejected cohort and first reviewed target census"
+          git push origin HEAD:refs/heads/research/recent-daily-model-20261110
