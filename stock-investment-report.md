@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-30T05:46:05.319084+09:00
+- 계산일: 2026-12-30T19:39:20.661518+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -22,22 +22,22 @@
 | Tesla (TSLA) | -2.9% | 5.1% | 양수 | 미확인배 | warning |
 
 ## 데이터 이상·제약
-- AAPL: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
-- MSFT: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
-- NVDA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
+- AAPL: 필수 재무항목 누락; 최근 재무자료 수집 실패로 기존 데이터 재사용; 비공식 보조 재무자료 — 공시와 교차검증 필요
+- MSFT: 필수 재무항목 누락; 최근 재무자료 수집 실패로 기존 데이터 재사용; 비공식 보조 재무자료 — 공시와 교차검증 필요
+- NVDA: 필수 재무항목 누락; 최근 재무자료 수집 실패로 기존 데이터 재사용; 비공식 보조 재무자료 — 공시와 교차검증 필요
 - 000660: 필수 재무항목 누락; DART 공식 검증 미완료
 - 207940: 필수 재무항목 누락; DART 공식 검증 미완료
-- AMZN: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
+- AMZN: 필수 재무항목 누락; 최근 재무자료 수집 실패로 기존 데이터 재사용; 비공식 보조 재무자료 — 공시와 교차검증 필요
 - 035420: 필수 재무항목 누락; DART 공식 검증 미완료
 - 005930: 필수 재무항목 누락; DART 공식 검증 미완료
 - 005380: 필수 재무항목 누락; DART 공식 검증 미완료
-- TSLA: 필수 재무항목 누락; 비공식 보조 재무자료 — 공시와 교차검증 필요
+- TSLA: 필수 재무항목 누락; 최근 재무자료 수집 실패로 기존 데이터 재사용; 비공식 보조 재무자료 — 공시와 교차검증 필요
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
-- [미국 국채 10년물 금리 5.1%…연말 반등한 한국 증시, 장기채 투자자의 계산법 - 미디어원](https://news.google.com/rss/articles/CBMiggFBVV95cUxOOFBSMkZWcUtpenRzaldqWlp2aTFfV01GMUVfMnZNR2tEcUg4OVVzaG1YVW95U19hakUxZEl0X0FOeEh1MXRISVExUHVVWTB5R3hKQ2FkaGt1dVFUcDVISG9vZUVkMlNHNW1xaF92NHFZam44RFNRblNvdXF0SUxrb0Z3?oc=5)
-- [뉴욕｜美 10년물 국채금리 5.1% 돌파…1390억달러 입찰에 수요 부진 - OBC 뉴스](https://news.google.com/rss/articles/CBMiakFVX3lxTFBleUdiUXFoNjFlQi0zeG1ac0ZlbWFudkpNV1BseURSXzNNdXRSb3phaDRMeTVGbzV4MGhTekdjU01rOS1DakFiaHVzOTN6YURGYURnRG5ZVFZEZzY5SDRWNnFub1VGbGs2eGc?oc=5)
-- [엔비디아 독주 흔들…삼성·SK 7세대 HBM 격돌 - 연합뉴스TV](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1GU2RCdUY4MHBqSkJFYmFxRXRUQldOMHpOeUhqaHg3VVR2aEdSX19ZUjZTZHJQblpNVHJiMGdHZE84dzhYOVlsYmo2WXF6U09SLVo2OWRpX3ZScmp2Rm0xaWVuY1REUjQ?oc=5)
-- [삼성·SK, HBM 다음 승부처는 '용량'…주문형 칩 수요 4년 새 35배 - 파이낸셜포스트](https://news.google.com/rss/articles/CBMidEFVX3lxTFAyeExtdkJqV2g1dnBoMFlSUnJrU1liQjJ6Y3V4VEFsTWFBZ01iUW9XdWVRR3M1WExhVW5yMzVWNHh2Qk91TFJzQnpDOEc3a0RhOWNEZ0lrRkZuaUctUF92emVNQ0dnYkNPSUxPSHFtWWJNWHI1?oc=5)
+- [국채 금리 상승에 뉴욕증시 하락, 구글 AI 코드 탈취 - 네이버페이 머니스토리](https://news.google.com/rss/articles/CBMiWEFVX3lxTFBZdFUzbG9CWFJ5RjFYWkJKelFha0lvVFhmb1FqSnVvaWZEWlBwekZWWkQwZWRQVHZ0dDRUcHJ4UnFrcFdHM3QxYlFzUUl2aUZSb3J1QWRsU1g?oc=5)
+- [AI 규제·금리 상승에 일제 하락…반도체지수 1.94%↓ (뉴욕증시 브리핑) - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTFBpczlTSHNXZ0t4OTdXblBSMDdnVmNMSERJWWVsaFpMY1lmYVpTZ2hSanJBcU13czJET0lpbFI0RmpCOXB3WjVnbWV5TFlPd2M1MG4zRTE4VWJuZw?oc=5)
+- [AI칩 판도 흔드는 구글…삼성·SK하이닉스 순위도 바뀌나 - 조세일보](https://news.google.com/rss/articles/CBMiX0FVX3lxTE95N193U2ZoUERWazNmdDcxQmhKSlVENHZQdUgybjBmNGQ4YXRPbFB3U3N2YnltMWFXNEVza29rdzVXaWlmRmJoeU45SGthMm1FUTQ1aGdQajZPT1dJSEU0?oc=5)
+- [삼전닉스, 운수대통하나…새해부터 '돈방석' 예고 떴다 - 한국경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTFBpNnNXeVJ1TmctOExHOVU0cXBPOEFGYVdJYzRwbDNfaXJwZHF1VWIzalViamhOX3M0blZpcFlzMUh6TjVhdWFrRHZ5QUdIMUIyVUtBc09SR1ZVUQ?oc=5)
 
 ## 계산과 검증 한계
 - 소스 주가 데이터는 거래소 상황에 따라 지연됩니다.
