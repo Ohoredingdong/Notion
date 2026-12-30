@@ -352,3 +352,7 @@ Full independent result:
   "new_model_trials": 0
 }
 ```
+
+## Subsequent immutable result retention confirmation
+
+Artifact metadata confirmed ID 18222841023, size 33170, SHA256 9f21606a51dd7bc3d7ecfc8b548f92ce608b9ac028f490eb8fb8e36548f397af, expiry 2027-01-29T07:52:04Z. Research preservation Actions 52706798809, job 163119068042, completed successfully at 07:53 UTC. Independently verified the raw ZIP digest, CRC, 8 records against original archive, 48 probability vectors, 8 exact bars, 6 matrices, 18 direction metrics and 12 probability losses. Committed only the raw ZIP to research branch c984ceceea986ad481dd4ae52c1f29301920e23f. No new score, training, promotion or main changes. This resolves the retention uncertainty above, not the external exchange/quote/receipt/after-cost gaps or persistent chart blocker.
