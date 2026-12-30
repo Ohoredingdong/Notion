@@ -1,0 +1,91 @@
+name: Research preserve exact result 18212786027
+on:
+  push:
+    branches: [research/recent-daily-model-20261110]
+    paths: [.github/workflows/research-preserve-exact-result-18212786027.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  evidence:
+    if: github.repository == 'Ohoredingdong/Notion' && github.ref == 'refs/heads/research/recent-daily-model-20261110'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Preserve immutable archive and independently recompute fixed cohort
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          p=docs/experiments/evidence/kr-exact-result-18212786027.zip
+          test ! -e "$p"
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/18212786027/zip > "$p"
+          python - "$p" <<'PY'
+          import sys, json, math, hashlib, zipfile
+          from pathlib import Path
+          from datetime import datetime, timedelta
+          p=Path(sys.argv[1])
+          raw=p.read_bytes()
+          assert len(raw)==31234 and hashlib.sha256(raw).hexdigest()=='256ad71fbde274cf0518d8515f3c1d3356d9364229144ae2773378cb450850bd'
+          def read(z,n):
+              matches=[x for x in z.namelist() if x.rsplit('/',1)[-1]==n]
+              assert len(matches)==1
+              return json.loads(z.read(matches[0]))
+          original=Path('docs/experiments/evidence/rejected-18208931353-original.zip').read_bytes()
+          assert hashlib.sha256(original).hexdigest()=='84572f7e655fa44ced082a38f04f52436221f797c0231bfef8107cc5f240bfc5'
+          with zipfile.ZipFile(Path('docs/experiments/evidence/rejected-18208931353-original.zip')) as z:
+              matches=[n for n in z.namelist() if n.rsplit('/',1)[-1]=='stock-forecast-ledger.jsonl']
+              assert len(matches)==1
+              ledger={r['id']:r for l in z.read(matches[0]).splitlines() if (r:=json.loads(l))}
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              f=read(z,'frozen.json'); results=read(z,'results.json'); audit=read(z,'independent-check.json')
+          c=['down','flat','up']; methods=('active','frequency','adaptive','movement_then_direction','balanced_linear','balanced_nonlinear')
+          assert len(f)==len(results)==8 and len({x['record']['id'] for x in f})==8
+          m={n:[[0]*3 for _ in c] for n in methods}
+          loss={n:[0.,0.] for n in methods}
+          byid={x['record']['id']:x for x in results}
+          assert len(byid)==8
+          for x in f:
+              r=x['record']; y=byid[r['id']]
+              assert r==ledger[r['id']]==y['record'] and x['vectors']==y['vectors']
+              assert r['market']=='KR' and r['mode']=='intraday' and r['directional_signal']['uncertain']
+              v={'active':r['probabilities'],'frequency':r['frozen_baseline_probabilities'],'adaptive':r['online_learning']['challenger_probabilities']}
+              for n in methods[3:]: v[n]=r['directional_specialists']['candidates'][n]['probabilities']
+              assert v==x['vectors']
+              ts=datetime.fromisoformat
+              a,b=ts(r['target']['start']),ts(r['target']['end'])
+              assert ts(r['trained_through'])<=ts(r['calibrated_through'])<=ts(r['observed_until'])<=ts(r['received_at'])<=ts(r['issued_at'])<a<b<=ts(y['received_at'])
+              assert b-a==timedelta(minutes=30) and y['status']=='observed_same_unofficial_provider'
+              bars=y['bars'];assert len(bars)==6 and len({z['session'] for z in bars})==1
+              for i,z in enumerate(bars):
+                  assert ts(z['start'])==a+timedelta(minutes=5*i) and ts(z['end'])==a+timedelta(minutes=5*(i+1))
+                  assert 0<z['low']<=min(z['open'],z['close'])<=max(z['open'],z['close'])<=z['high']
+              ret=100*(bars[-1]['close']-bars[0]['open'])/bars[0]['open'];band=r['neutral_band_pct']
+              actual='up' if ret>band else 'down' if ret<-band else 'flat'
+              assert actual==y['actual'] and abs(ret-y['return_pct'])<1e-9
+              for n in methods:
+                  vv=v[n]; assert set(vv)==set(c) and all(math.isfinite(vv[k]) and 0<=vv[k]<=1 for k in c) and abs(sum(vv.values())-1)<1e-8
+                  j=c.index(max(c,key=vv.get));i=c.index(actual);m[n][i][j]+=1
+                  loss[n][0]+=sum((vv[k]-(k==actual))**2 for k in c)
+                  loss[n][1]-=math.log(max(vv[actual],1e-15))
+          q=audit['cohorts']['18208931353'];assert q['targets']==q['observed']==q['uncertain']==8 and q['unavailable']==0
+          for n in methods:
+              z=m[n]; s=q['methods'][n];assert z==s['matrix'] and sum(z[i][i] for i in range(3))==s['correct']
+              assert abs(loss[n][0]/8-s['brier'])<1e-12 and abs(loss[n][1]/8-s['logloss'])<1e-12
+              for i,k in enumerate(c):
+                  a=sum(z[i]); calls=sum(row[i] for row in z); hits=z[i][i]
+                  assert s['directions'][k]==dict(actual=a,calls=calls,hits=hits,missed=a-hits,false_calls=calls-hits,recall=hits/a if a else None,precision=hits/calls if calls else None)
+              assert s['balanced_accuracy'] is None
+          assert not audit['human_receipt'] and not audit['production_published'] and audit['new_model_trials']==0
+          print('VERIFIED_RAW_RESULT',hashlib.sha256(raw).hexdigest(),'8 original records, 48 probability vectors and exact 48 bars; 6 matrices, 18 direction metrics, 12 probability losses; no new score credit.')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$p"
+          test "$(git diff --cached --name-only)" = "$p"
+          git commit -m 'Preserve original exact-window result archive 18212786027 after independent verification'
+          git push origin HEAD:refs/heads/research/recent-daily-model-20261110
