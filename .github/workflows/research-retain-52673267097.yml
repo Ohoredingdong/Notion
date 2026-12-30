@@ -1,0 +1,92 @@
+name: Research preserve rejected 52673267097 evidence
+on:
+  push:
+    branches: [research/rejected-52673267097-retention]
+    paths: [.github/workflows/research-retain-52673267097.yml]
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: research-retain-52673267097
+  cancel-in-progress: false
+jobs:
+  retain:
+    if: github.ref == 'refs/heads/research/rejected-52673267097-retention' && github.repository == 'Ohoredingdong/Notion'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/rejected-52673267097-retention
+      - name: Preserve exact rejected ZIP and raw suffixes; verify before writing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import hashlib, io, json, os, subprocess, urllib.request, urllib.parse, zipfile
+          from pathlib import Path
+          repo='Ohoredingdong/Notion'
+          artifact=18208931353
+          assert os.environ['GITHUB_REF']=='refs/heads/research/rejected-52673267097-retention'
+          assert os.environ['GITHUB_REPOSITORY']==repo
+          expected='84572f7e655fa44ced082a38f04f52436221f797c0231bfef8107cc5f240bfc5'
+          req=urllib.request.Request(f'https://api.github.com/repos/{repo}/actions/artifacts/{artifact}/zip',headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'ResearchEvidenceRetention/1'})
+          # Prior retention workflow found cross-host redirect returned 401. Strip the API bearer header before signed storage download.
+          class StripCrossHostAuth(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, request, fp, code, msg, headers, newurl):
+                  target=urllib.parse.urlsplit(newurl)
+                  assert target.scheme=='https'
+                  new=super().redirect_request(request,fp,code,msg,headers,newurl)
+                  if new is not None and target.netloc!=urllib.parse.urlsplit(request.full_url).netloc:
+                      new.remove_header('Authorization')
+                      new.remove_header('Accept')
+                  return new
+          opener=urllib.request.build_opener(StripCrossHostAuth())
+          with opener.open(req,timeout=40) as response:
+              raw=response.read(10000000)
+          assert len(raw)==6645984 and hashlib.sha256(raw).hexdigest()==expected
+          checks={
+              'ledger':(1226,'772997e626f93f3b61f9d175dafb896cfe714e47','78c3c3f8c9e2f99c66968a13ddc575dd877f77f37c568f0d7555881923f59fd0'),
+              'outcomes':(1168,'6639521d9a2adf27f4dfbebc3c417b4fde5460fa','5fb0bf4ef99c3dcb7b4b06cdd6c4876a707397e4b47d652f8d8442f471316636'),
+              'learning-events':(1051,'ba61549030d51bf11cff0acf496f02b7c98c38d6','e45fc70f45d5d7ce96b45fc7815bc5028e29ead804d9415cce35e1984ba91135'),
+              'attempts':(6744,'31e67864d78bd20af82a5f9b307d3a69e2602cc1','05ca99786d836ae3f9cd4f2ac07dfc8869bef9c8770a2f9c3884ff84f43a543a')
+          }
+          base=Path('docs/experiments/evidence/rejected-52673267097')
+          assert not base.exists(), 'Refuse to overwrite existing evidence'
+          outputs={}
+          manifest={'run':52673267097,'artifact':artifact,'archive_sha256':expected,'archive_bytes':len(raw),'purpose':'Research-only rejected original evidence. No public or operating issuance.','files':{}}
+          with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+              assert archive.testzip() is None
+              for name,(count,blob,sha) in checks.items():
+                  path='stock-forecast-'+name+'.jsonl'
+                  lines=archive.read(path).splitlines(keepends=True)
+                  prefix=b''.join(lines[:count])
+                  suffix=b''.join(lines[count:])
+                  assert hashlib.sha1(b'blob '+str(len(prefix)).encode()+b'\0'+prefix).hexdigest()==blob
+                  assert subprocess.check_output(['git','hash-object',path],text=True).strip()==blob
+                  assert hashlib.sha256(suffix).hexdigest()==sha
+                  for line in lines[count:]: json.loads(line)
+                  outputs[path]=suffix
+                  manifest['files'][path]={'original_git_blob':blob,'original_rows':count,'append_rows':len(lines)-count,'append_sha256':sha}
+          base.mkdir(parents=True)
+          (base/'original-artifact-18208931353.zip').write_bytes(raw)
+          for path,data in outputs.items(): (base/path).write_bytes(data)
+          (base/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
+          for path,data in outputs.items(): assert (base/path).read_bytes()==data
+          assert hashlib.sha256((base/'original-artifact-18208931353.zip').read_bytes()).hexdigest()==expected
+          print('VERIFIED_ARCHIVE_AND_APPEND_HASHES',len(outputs))
+          PY
+      - name: Commit only verified research evidence, never main
+        run: |
+          set -eu
+          test "$(git branch --show-current)" = "research/rejected-52673267097-retention"
+          git diff --exit-code
+          git add -- docs/experiments/evidence/rejected-52673267097/
+          python - <<'PY'
+          import subprocess
+          paths=subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()
+          assert len(paths)==6 and all(p.startswith('docs/experiments/evidence/rejected-52673267097/') for p in paths)
+          PY
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Research: preserve exact rejected 52673267097 artifact and append'
+          git push origin HEAD:refs/heads/research/rejected-52673267097-retention
+          git ls-remote --exit-code origin refs/heads/research/rejected-52673267097-retention
