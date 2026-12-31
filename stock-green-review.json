@@ -1,19 +1,19 @@
 {
   "version": "strict-green-1.0",
-  "generated_at": "2026-12-31T15:21:06.042918+00:00",
+  "generated_at": "2026-12-31T15:45:26.487031+00:00",
   "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
   "counts": {
     "attractive": 0,
-    "conditional": 21,
+    "conditional": 16,
     "price_wait": 8,
-    "avoid": 35,
-    "insufficient": 40
+    "avoid": 46,
+    "insufficient": 34
   },
   "previous_counts": {
     "price_wait": 8,
-    "conditional": 21,
-    "avoid": 30,
-    "insufficient": 45
+    "conditional": 16,
+    "avoid": 41,
+    "insufficient": 39
   },
   "companies": [
     {
@@ -22,7 +22,7 @@
       "previous_state": "price_wait",
       "state": "price_wait",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 339.98001099,
       "input_price_session": "2026-12-30",
@@ -307,7 +307,7 @@
       "previous_state": "conditional",
       "state": "conditional",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 462.17001343,
       "input_price_session": "2026-12-30",
@@ -592,7 +592,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 136.66999817,
       "input_price_session": "2026-12-30",
@@ -877,7 +877,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 271.83999634,
       "input_price_session": "2026-12-30",
@@ -1162,7 +1162,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 387.54000854,
       "input_price_session": "2026-12-30",
@@ -1447,7 +1447,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 176100.0,
       "input_price_session": "2026-12-30",
@@ -1516,9 +1516,17 @@
           "id": "cash_quality",
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "status": "missing",
-          "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "values": {},
+          "status": "pass",
+          "explanation": "같은 연결범위의 3년 이익과 현금을 비교했어요.",
+          "values": {
+            "three_year_cfo": 202435196000000.0,
+            "three_year_total_profit": 95145256000000.0,
+            "cash_conversion": 2.1276436105232612,
+            "net_income_yoy_pct": 31.219251750098277,
+            "operating_income_yoy_pct": 33.23077357453308,
+            "cfo_yoy_pct": 16.897895459249135,
+            "fcf_yoy_pct": 72.35086545998534
+          },
           "source_urls": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820",
@@ -1531,7 +1539,11 @@
           "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
           "status": "missing",
           "explanation": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "values": {},
+          "values": {
+            "revenue_growth_pct": 10.880093313642902,
+            "receivables_growth_pct": null,
+            "inventory_growth_pct": 1.7041161251217574
+          },
           "source_urls": [
             "https://finance.yahoo.com/quote/005930.KS/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90"
@@ -1635,7 +1647,7 @@
           ]
         }
       ],
-      "passed": 2,
+      "passed": 3,
       "required": 12,
       "next_checks": [
         {
@@ -1645,16 +1657,6 @@
           "sources": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90"
-          ]
-        },
-        {
-          "term": "3년 이익의 현금화",
-          "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820"
           ]
         },
         {
@@ -1738,7 +1740,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 1124000.0,
       "input_price_session": "2026-12-30",
@@ -1807,9 +1809,17 @@
           "id": "cash_quality",
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "status": "missing",
-          "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "values": {},
+          "status": "pass",
+          "explanation": "같은 연결범위의 3년 이익과 현금을 비교했어요.",
+          "values": {
+            "three_year_cfo": 87447202000000.0,
+            "three_year_total_profit": 53607257000000.0,
+            "cash_conversion": 1.6312567904752149,
+            "net_income_yoy_pct": 116.94253979738849,
+            "operating_income_yoy_pct": 101.15769935202228,
+            "cfo_yoy_pct": 79.12918512069704,
+            "fcf_yoy_pct": 88.78641950256771
+          },
           "source_urls": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000635",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000635",
@@ -1822,7 +1832,11 @@
           "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
           "status": "missing",
           "explanation": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "values": {},
+          "values": {
+            "revenue_growth_pct": 46.762850611303676,
+            "receivables_growth_pct": null,
+            "inventory_growth_pct": 7.326555623629583
+          },
           "source_urls": [
             "https://finance.yahoo.com/quote/000660.KS/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=SK%ED%95%98%EC%9D%B4%EB%8B%89%EC%8A%A4"
@@ -1926,7 +1940,7 @@
           ]
         }
       ],
-      "passed": 2,
+      "passed": 3,
       "required": 12,
       "next_checks": [
         {
@@ -1936,16 +1950,6 @@
           "sources": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000635",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=SK%ED%95%98%EC%9D%B4%EB%8B%89%EC%8A%A4"
-          ]
-        },
-        {
-          "term": "3년 이익의 현금화",
-          "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000635",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000635",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000635"
           ]
         },
         {
@@ -2029,7 +2033,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 155100.0,
       "input_price_session": "2026-12-30",
@@ -2098,9 +2102,17 @@
           "id": "cash_quality",
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "status": "missing",
-          "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "values": {},
+          "status": "pass",
+          "explanation": "같은 연결범위의 3년 이익과 현금을 비교했어요.",
+          "values": {
+            "three_year_cfo": 7687914215941.0,
+            "three_year_total_profit": 4735740445461.0,
+            "cash_conversion": 1.623381666389578,
+            "net_income_yoy_pct": -5.860840977311199,
+            "operating_income_yoy_pct": 11.563642585579291,
+            "cfo_yoy_pct": 19.535012164772404,
+            "fcf_yoy_pct": -11.610601884460682
+          },
           "source_urls": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313001021",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313001021",
@@ -2111,9 +2123,13 @@
           "id": "working_capital",
           "term": "매출채권·재고 점검",
           "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
-          "status": "missing",
-          "explanation": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "values": {},
+          "status": "pass",
+          "explanation": "외상대금·재고가 매출보다 과도하게 늘었는지 비교했어요.",
+          "values": {
+            "revenue_growth_pct": 12.08159686758814,
+            "receivables_growth_pct": 2.0840659159901076,
+            "inventory_growth_pct": -6.937040665988203
+          },
           "source_urls": [
             "https://finance.yahoo.com/quote/035420.KS/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=NAVER"
@@ -2217,7 +2233,7 @@
           ]
         }
       ],
-      "passed": 2,
+      "passed": 4,
       "required": 12,
       "next_checks": [
         {
@@ -2226,25 +2242,6 @@
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313001021",
-            "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=NAVER"
-          ]
-        },
-        {
-          "term": "3년 이익의 현금화",
-          "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313001021",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313001021",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313001021"
-          ]
-        },
-        {
-          "term": "매출채권·재고 점검",
-          "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
-          "reason": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "sources": [
-            "https://finance.yahoo.com/quote/035420.KS/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=NAVER"
           ]
         },
@@ -2320,7 +2317,7 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 1591000.0,
       "input_price_session": "2026-12-30",
@@ -2389,9 +2386,17 @@
           "id": "cash_quality",
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "status": "missing",
-          "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "values": {},
+          "status": "pass",
+          "explanation": "같은 연결범위의 3년 이익과 현금을 비교했어요.",
+          "values": {
+            "three_year_cfo": 5573291350656.0,
+            "three_year_total_profit": 3725359244963.0,
+            "cash_conversion": 1.4960413168720734,
+            "net_income_yoy_pct": 64.71207370590149,
+            "operating_income_yoy_pct": 56.59708745648646,
+            "cfo_yoy_pct": 35.470851741293785,
+            "fcf_yoy_pct": 174.28185543951096
+          },
           "source_urls": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260515001658",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260515001658",
@@ -2402,9 +2407,13 @@
           "id": "working_capital",
           "term": "매출채권·재고 점검",
           "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
-          "status": "missing",
-          "explanation": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "values": {},
+          "status": "pass",
+          "explanation": "외상대금·재고가 매출보다 과도하게 늘었는지 비교했어요.",
+          "values": {
+            "revenue_growth_pct": 30.305458155128505,
+            "receivables_growth_pct": -41.95550119924252,
+            "inventory_growth_pct": -24.487015001434475
+          },
           "source_urls": [
             "https://finance.yahoo.com/quote/207940.KS/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=%EC%82%BC%EC%84%B1%EB%B0%94%EC%9D%B4%EC%98%A4%EB%A1%9C%EC%A7%81%EC%8A%A4"
@@ -2508,7 +2517,7 @@
           ]
         }
       ],
-      "passed": 2,
+      "passed": 4,
       "required": 12,
       "next_checks": [
         {
@@ -2517,25 +2526,6 @@
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260515001658",
-            "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=%EC%82%BC%EC%84%B1%EB%B0%94%EC%9D%B4%EC%98%A4%EB%A1%9C%EC%A7%81%EC%8A%A4"
-          ]
-        },
-        {
-          "term": "3년 이익의 현금화",
-          "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260515001658",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260515001658",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260515001658"
-          ]
-        },
-        {
-          "term": "매출채권·재고 점검",
-          "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
-          "reason": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "sources": [
-            "https://finance.yahoo.com/quote/207940.KS/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=%EC%82%BC%EC%84%B1%EB%B0%94%EC%9D%B4%EC%98%A4%EB%A1%9C%EC%A7%81%EC%8A%A4"
           ]
         },
@@ -2611,7 +2601,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 317500.0,
       "input_price_session": "2026-12-30",
@@ -2680,9 +2670,17 @@
           "id": "cash_quality",
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "status": "missing",
-          "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "values": {},
+          "status": "review",
+          "explanation": "3년 합계 영업현금흐름이 합계 순이익의 80%에 못 미치거나 비교할 수 없어요. / 최근 3년 중 영업현금흐름이 양수가 아닌 해가 있어요. / 당기순이익이 전년 대비 -21.7%예요. 줄어든 원인을 확인해야 해요. / 영업이익이 전년 대비 -19.5%예요. 줄어든 원인을 확인해야 해요. / 최근 연간 FCF가 양수가 아니에요. 투자 목적과 자금조달을 확인해야 해요.",
+          "values": {
+            "three_year_cfo": -14171671000000.0,
+            "three_year_total_profit": 35866984000000.0,
+            "cash_conversion": -0.3951174428270858,
+            "net_income_yoy_pct": -21.656484686061305,
+            "operating_income_yoy_pct": -19.465031020551717,
+            "cfo_yoy_pct": null,
+            "fcf_yoy_pct": null
+          },
           "source_urls": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001394",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001394",
@@ -2695,7 +2693,11 @@
           "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
           "status": "missing",
           "explanation": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "values": {},
+          "values": {
+            "revenue_growth_pct": 6.290730164858305,
+            "receivables_growth_pct": null,
+            "inventory_growth_pct": 4.399700328538114
+          },
           "source_urls": [
             "https://finance.yahoo.com/quote/005380.KS/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8"
@@ -2814,7 +2816,7 @@
         {
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
+          "reason": "3년 합계 영업현금흐름이 합계 순이익의 80%에 못 미치거나 비교할 수 없어요. / 최근 3년 중 영업현금흐름이 양수가 아닌 해가 있어요. / 당기순이익이 전년 대비 -21.7%예요. 줄어든 원인을 확인해야 해요. / 영업이익이 전년 대비 -19.5%예요. 줄어든 원인을 확인해야 해요. / 최근 연간 FCF가 양수가 아니에요. 투자 목적과 자금조달을 확인해야 해요.",
           "sources": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001394",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001394",
@@ -2902,7 +2904,7 @@
       "previous_state": "conditional",
       "state": "conditional",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 66.51999664,
       "input_price_session": "2026-12-30",
@@ -3187,7 +3189,7 @@
       "previous_state": "price_wait",
       "state": "price_wait",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 30.64999962,
       "input_price_session": "2026-12-30",
@@ -3472,7 +3474,7 @@
       "previous_state": "conditional",
       "state": "conditional",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 136.77000427,
       "input_price_session": "2026-12-30",
@@ -3757,7 +3759,7 @@
       "previous_state": "price_wait",
       "state": "price_wait",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 46.06999969,
       "input_price_session": "2026-12-30",
@@ -4042,7 +4044,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 335.39001465,
       "input_price_session": "2026-12-30",
@@ -4327,7 +4329,7 @@
       "previous_state": "conditional",
       "state": "conditional",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 31.5,
       "input_price_session": "2026-12-30",
@@ -4612,7 +4614,7 @@
       "previous_state": "price_wait",
       "state": "price_wait",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 646.57000732,
       "input_price_session": "2026-12-30",
@@ -4897,7 +4899,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 92.48999786,
       "input_price_session": "2026-12-30",
@@ -5182,7 +5184,7 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 53600.0,
       "input_price_session": "2026-12-30",
@@ -5251,9 +5253,17 @@
           "id": "cash_quality",
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "status": "missing",
-          "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "values": {},
+          "status": "pass",
+          "explanation": "같은 연결범위의 3년 이익과 현금을 비교했어요.",
+          "values": {
+            "three_year_cfo": 399966465467.0,
+            "three_year_total_profit": 376162732274.0,
+            "cash_conversion": 1.0632804133708311,
+            "net_income_yoy_pct": 34.14720126778785,
+            "operating_income_yoy_pct": 42.508271465573344,
+            "cfo_yoy_pct": 62.995543553174116,
+            "fcf_yoy_pct": 21.552851513796824
+          },
           "source_urls": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000182",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000182",
@@ -5266,7 +5276,11 @@
           "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
           "status": "missing",
           "explanation": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "values": {},
+          "values": {
+            "revenue_growth_pct": 33.91537709881829,
+            "receivables_growth_pct": null,
+            "inventory_growth_pct": 19.717371750032896
+          },
           "source_urls": [
             "https://finance.yahoo.com/quote/058470.KQ/balance-sheet/",
             "https://kind.krx.co.kr/external/2026/03/18/000195/20260318000896/11011.htm"
@@ -5370,7 +5384,7 @@
           ]
         }
       ],
-      "passed": 1,
+      "passed": 2,
       "required": 12,
       "next_checks": [
         {
@@ -5388,16 +5402,6 @@
           "sources": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000182",
             "https://kind.krx.co.kr/external/2026/03/18/000195/20260318000896/11011.htm"
-          ]
-        },
-        {
-          "term": "3년 이익의 현금화",
-          "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000182",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000182",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000182"
           ]
         },
         {
@@ -5479,9 +5483,9 @@
       "symbol": "005290",
       "name": "동진쎄미켐",
       "previous_state": "insufficient",
-      "state": "insufficient",
+      "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 33150.0,
       "input_price_session": "2026-12-30",
@@ -5550,9 +5554,17 @@
           "id": "cash_quality",
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "status": "missing",
-          "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "values": {},
+          "status": "review",
+          "explanation": "당기순이익이 전년 대비 -34.4%예요. 줄어든 원인을 확인해야 해요. / 영업현금흐름(CFO)이 전년 대비 -15.7%예요. 줄어든 원인을 확인해야 해요.",
+          "values": {
+            "three_year_cfo": 532804858856.0,
+            "three_year_total_profit": 361111146176.0,
+            "cash_conversion": 1.4754594658684923,
+            "net_income_yoy_pct": -34.423448758374974,
+            "operating_income_yoy_pct": -1.6896436063464915,
+            "cfo_yoy_pct": -15.694388566601102,
+            "fcf_yoy_pct": 113.73548500120462
+          },
           "source_urls": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000264",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000264",
@@ -5563,9 +5575,13 @@
           "id": "working_capital",
           "term": "매출채권·재고 점검",
           "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
-          "status": "missing",
-          "explanation": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "values": {},
+          "status": "pass",
+          "explanation": "외상대금·재고가 매출보다 과도하게 늘었는지 비교했어요.",
+          "values": {
+            "revenue_growth_pct": 7.30865184923184,
+            "receivables_growth_pct": -47.9705521637574,
+            "inventory_growth_pct": -15.829839189259875
+          },
           "source_urls": [
             "https://finance.yahoo.com/quote/005290.KQ/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=%EB%8F%99%EC%A7%84%EC%8E%84%EB%AF%B8%EC%BC%90"
@@ -5669,7 +5685,7 @@
           ]
         }
       ],
-      "passed": 2,
+      "passed": 3,
       "required": 12,
       "next_checks": [
         {
@@ -5684,20 +5700,11 @@
         {
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
+          "reason": "당기순이익이 전년 대비 -34.4%예요. 줄어든 원인을 확인해야 해요. / 영업현금흐름(CFO)이 전년 대비 -15.7%예요. 줄어든 원인을 확인해야 해요.",
           "sources": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000264",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000264",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000264"
-          ]
-        },
-        {
-          "term": "매출채권·재고 점검",
-          "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
-          "reason": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "sources": [
-            "https://finance.yahoo.com/quote/005290.KQ/balance-sheet/",
-            "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=%EB%8F%99%EC%A7%84%EC%8E%84%EB%AF%B8%EC%BC%90"
           ]
         },
         {
@@ -5772,7 +5779,7 @@
       "previous_state": "insufficient",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 170100.0,
       "input_price_session": "2026-12-30",
@@ -5841,9 +5848,17 @@
           "id": "cash_quality",
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "status": "missing",
-          "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "values": {},
+          "status": "review",
+          "explanation": "당기순이익이 전년 대비 -19.5%예요. 줄어든 원인을 확인해야 해요. / 영업현금흐름(CFO)이 전년 대비 -29.5%예요. 줄어든 원인을 확인해야 해요. / FCF이 전년 대비 -585.2%예요. 줄어든 원인을 확인해야 해요. / 최근 연간 FCF가 양수가 아니에요. 투자 목적과 자금조달을 확인해야 해요.",
+          "values": {
+            "three_year_cfo": 90499114507.0,
+            "three_year_total_profit": 101841861781.0,
+            "cash_conversion": 0.8886239206978427,
+            "net_income_yoy_pct": -19.45612971948558,
+            "operating_income_yoy_pct": 9.502120489442367,
+            "cfo_yoy_pct": -29.486381065556987,
+            "fcf_yoy_pct": -585.1682902148888
+          },
           "source_urls": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000022",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000022",
@@ -5854,9 +5869,13 @@
           "id": "working_capital",
           "term": "매출채권·재고 점검",
           "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
-          "status": "missing",
-          "explanation": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "values": {},
+          "status": "pass",
+          "explanation": "외상대금·재고가 매출보다 과도하게 늘었는지 비교했어요.",
+          "values": {
+            "revenue_growth_pct": 17.453248449034486,
+            "receivables_growth_pct": 25.7080004176377,
+            "inventory_growth_pct": 20.999021142067686
+          },
           "source_urls": [
             "https://finance.yahoo.com/quote/140860.KQ/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=%ED%8C%8C%ED%81%AC%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%8A%A4"
@@ -5960,7 +5979,7 @@
           ]
         }
       ],
-      "passed": 2,
+      "passed": 3,
       "required": 12,
       "next_checks": [
         {
@@ -5975,20 +5994,11 @@
         {
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
+          "reason": "당기순이익이 전년 대비 -19.5%예요. 줄어든 원인을 확인해야 해요. / 영업현금흐름(CFO)이 전년 대비 -29.5%예요. 줄어든 원인을 확인해야 해요. / FCF이 전년 대비 -585.2%예요. 줄어든 원인을 확인해야 해요. / 최근 연간 FCF가 양수가 아니에요. 투자 목적과 자금조달을 확인해야 해요.",
           "sources": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000022",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000022",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000022"
-          ]
-        },
-        {
-          "term": "매출채권·재고 점검",
-          "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
-          "reason": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "sources": [
-            "https://finance.yahoo.com/quote/140860.KQ/balance-sheet/",
-            "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=%ED%8C%8C%ED%81%AC%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%8A%A4"
           ]
         },
         {
@@ -6063,7 +6073,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 69400.0,
       "input_price_session": "2026-12-30",
@@ -6132,9 +6142,17 @@
           "id": "cash_quality",
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "status": "missing",
-          "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "values": {},
+          "status": "review",
+          "explanation": "최근 3년 중 영업현금흐름이 양수가 아닌 해가 있어요.",
+          "values": {
+            "three_year_cfo": 222572349770.0,
+            "three_year_total_profit": 91269202065.0,
+            "cash_conversion": 2.438635867677343,
+            "net_income_yoy_pct": 304.9891626527334,
+            "operating_income_yoy_pct": 593.6351561228063,
+            "cfo_yoy_pct": 100.05878788636169,
+            "fcf_yoy_pct": 167.82435727613637
+          },
           "source_urls": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316001453",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316001453",
@@ -6145,9 +6163,13 @@
           "id": "working_capital",
           "term": "매출채권·재고 점검",
           "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
-          "status": "missing",
-          "explanation": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "values": {},
+          "status": "pass",
+          "explanation": "외상대금·재고가 매출보다 과도하게 늘었는지 비교했어요.",
+          "values": {
+            "revenue_growth_pct": 21.60174855452346,
+            "receivables_growth_pct": -27.972108001293705,
+            "inventory_growth_pct": -19.239611913564815
+          },
           "source_urls": [
             "https://finance.yahoo.com/quote/240810.KQ/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=%EC%9B%90%EC%9D%B5IPS"
@@ -6251,7 +6273,7 @@
           ]
         }
       ],
-      "passed": 2,
+      "passed": 3,
       "required": 12,
       "next_checks": [
         {
@@ -6266,20 +6288,11 @@
         {
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
+          "reason": "최근 3년 중 영업현금흐름이 양수가 아닌 해가 있어요.",
           "sources": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316001453",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316001453",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316001453"
-          ]
-        },
-        {
-          "term": "매출채권·재고 점검",
-          "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
-          "reason": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "sources": [
-            "https://finance.yahoo.com/quote/240810.KQ/balance-sheet/",
-            "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=%EC%9B%90%EC%9D%B5IPS"
           ]
         },
         {
@@ -6351,15 +6364,15 @@
     {
       "symbol": "271560",
       "name": "오리온",
-      "previous_state": "conditional",
-      "state": "conditional",
+      "previous_state": "insufficient",
+      "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 118900.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 12871.599,
-      "fundamental_fingerprint": "089cca5e3a9b408dd3952bc35e9588b4f99d55a56296d0c67f0e0d7a334e0ac8",
+      "fundamental_fingerprint": "3227eff54766581c0b35bd3b4b499c523d6f27f1d1d4b912719893687a9a19d2",
       "green_eligible": false,
       "checks": [
         {
@@ -6423,9 +6436,17 @@
           "id": "cash_quality",
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "status": "missing",
-          "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "values": {},
+          "status": "review",
+          "explanation": "당기순이익이 전년 대비 -26.7%예요. 줄어든 원인을 확인해야 해요. / 영업현금흐름(CFO)이 전년 대비 -17.5%예요. 줄어든 원인을 확인해야 해요. / FCF이 전년 대비 -26.0%예요. 줄어든 원인을 확인해야 해요.",
+          "values": {
+            "three_year_cfo": 1625878545006.0,
+            "three_year_total_profit": 1308809070845.0,
+            "cash_conversion": 1.2422580047953764,
+            "net_income_yoy_pct": -26.74870299295049,
+            "operating_income_yoy_pct": 2.698781970130293,
+            "cfo_yoy_pct": -17.535655212944658,
+            "fcf_yoy_pct": -26.00484061174847
+          },
           "source_urls": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001320",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001320",
@@ -6438,7 +6459,11 @@
           "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
           "status": "missing",
           "explanation": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "values": {},
+          "values": {
+            "revenue_growth_pct": 7.347908568930572,
+            "receivables_growth_pct": null,
+            "inventory_growth_pct": 1.523247852945775
+          },
           "source_urls": [
             "https://finance.yahoo.com/quote/271560.KS/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=%EC%98%A4%EB%A6%AC%EC%98%A8"
@@ -6557,7 +6582,7 @@
         {
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
+          "reason": "당기순이익이 전년 대비 -26.7%예요. 줄어든 원인을 확인해야 해요. / 영업현금흐름(CFO)이 전년 대비 -17.5%예요. 줄어든 원인을 확인해야 해요. / FCF이 전년 대비 -26.0%예요. 줄어든 원인을 확인해야 해요.",
           "sources": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001320",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001320",
@@ -6645,12 +6670,12 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 330000.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 19765.71,
-      "fundamental_fingerprint": "4a9b1a11974569756e8f26ebfebdadf2b30928b9930c84bbb047164e11e3d609",
+      "fundamental_fingerprint": "8e2465add9d1fa518b72486d08f7d22de679d74849b6bc1d10a7800484131e9d",
       "green_eligible": false,
       "checks": [
         {
@@ -6676,13 +6701,13 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 2398757972848.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 195791661710.0,
-              "official": 195791661624.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
@@ -6691,22 +6716,21 @@
             },
             "cfo": {
               "input": 86704661570.0,
-              "official": 86704661578.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 192727928220.0,
-              "official": 192727928226.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": -106023266650.0,
-              "official": -106023266648.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000694",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=%EC%BD%94%EC%8A%A4%EB%A7%A5%EC%8A%A4"
           ]
         },
@@ -6714,9 +6738,17 @@
           "id": "cash_quality",
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "status": "missing",
-          "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "values": {},
+          "status": "review",
+          "explanation": "최근 연간 FCF가 양수가 아니에요. 투자 목적과 자금조달을 확인해야 해요.",
+          "values": {
+            "three_year_cfo": 390691609750.0,
+            "three_year_total_profit": 257293567949.0,
+            "cash_conversion": 1.518466290721429,
+            "net_income_yoy_pct": 48.24701465266257,
+            "operating_income_yoy_pct": 11.628809294684462,
+            "cfo_yoy_pct": 18.82855068863978,
+            "fcf_yoy_pct": null
+          },
           "source_urls": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000694",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000694",
@@ -6729,7 +6761,11 @@
           "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
           "status": "missing",
           "explanation": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "values": {},
+          "values": {
+            "revenue_growth_pct": 10.741399255109062,
+            "receivables_growth_pct": null,
+            "inventory_growth_pct": 5.366592606951515
+          },
           "source_urls": [
             "https://finance.yahoo.com/quote/192820.KS/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=%EC%BD%94%EC%8A%A4%EB%A7%A5%EC%8A%A4"
@@ -6841,14 +6877,13 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000694",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=%EC%BD%94%EC%8A%A4%EB%A7%A5%EC%8A%A4"
           ]
         },
         {
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
+          "reason": "최근 연간 FCF가 양수가 아니에요. 투자 목적과 자금조달을 확인해야 해요.",
           "sources": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000694",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000694",
@@ -6936,7 +6971,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 106.79000092,
       "input_price_session": "2026-12-30",
@@ -7221,7 +7256,7 @@
       "previous_state": "conditional",
       "state": "conditional",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 73.44999695,
       "input_price_session": "2026-12-30",
@@ -7506,7 +7541,7 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 28.42000008,
       "input_price_session": "2026-12-30",
@@ -7799,7 +7834,7 @@
       "previous_state": "conditional",
       "state": "conditional",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 220.08000183,
       "input_price_session": "2026-12-30",
@@ -8084,7 +8119,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 79.5,
       "input_price_session": "2026-12-30",
@@ -8369,7 +8404,7 @@
       "previous_state": "conditional",
       "state": "conditional",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 25.67000008,
       "input_price_session": "2026-12-30",
@@ -8654,7 +8689,7 @@
       "previous_state": "price_wait",
       "state": "price_wait",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 256.69000244,
       "input_price_session": "2026-12-30",
@@ -8939,7 +8974,7 @@
       "previous_state": "conditional",
       "state": "conditional",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 138.88000488,
       "input_price_session": "2026-12-30",
@@ -9224,7 +9259,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 79.55999756,
       "input_price_session": "2026-12-30",
@@ -9509,7 +9544,7 @@
       "previous_state": "conditional",
       "state": "conditional",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 36.40999985,
       "input_price_session": "2026-12-30",
@@ -9794,7 +9829,7 @@
       "previous_state": "conditional",
       "state": "conditional",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 165.22999573,
       "input_price_session": "2026-12-30",
@@ -10079,7 +10114,7 @@
       "previous_state": "price_wait",
       "state": "price_wait",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 48.31000137,
       "input_price_session": "2026-12-30",
@@ -10364,7 +10399,7 @@
       "previous_state": "conditional",
       "state": "conditional",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 58.74000168,
       "input_price_session": "2026-12-30",
@@ -10649,7 +10684,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 34.40000153,
       "input_price_session": "2026-12-30",
@@ -10934,7 +10969,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 42.53499985,
       "input_price_session": "2026-12-30",
@@ -11219,7 +11254,7 @@
       "previous_state": "conditional",
       "state": "conditional",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 92.62999725,
       "input_price_session": "2026-12-30",
@@ -11504,7 +11539,7 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 171.99000549,
       "input_price_session": "2026-12-30",
@@ -11789,7 +11824,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 63.83000183,
       "input_price_session": "2026-12-30",
@@ -12074,7 +12109,7 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 20.17000008,
       "input_price_session": "2026-12-30",
@@ -12367,7 +12402,7 @@
       "previous_state": "conditional",
       "state": "conditional",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 143.22000122,
       "input_price_session": "2026-12-30",
@@ -12652,7 +12687,7 @@
       "previous_state": "conditional",
       "state": "conditional",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 49.06000137,
       "input_price_session": "2026-12-30",
@@ -12937,7 +12972,7 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 38.90000153,
       "input_price_session": "2026-12-30",
@@ -13230,7 +13265,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 493.51998901,
       "input_price_session": "2026-12-30",
@@ -13515,7 +13550,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 84.77999878,
       "input_price_session": "2026-12-30",
@@ -13800,7 +13835,7 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 72.69999695,
       "input_price_session": "2026-12-30",
@@ -14093,7 +14128,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 13.93999958,
       "input_price_session": "2026-12-30",
@@ -14378,7 +14413,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 28.20000076,
       "input_price_session": "2026-12-30",
@@ -14663,7 +14698,7 @@
       "previous_state": "price_wait",
       "state": "price_wait",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 182.66999817,
       "input_price_session": "2026-12-30",
@@ -14948,7 +14983,7 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 372.48001099,
       "input_price_session": "2026-12-30",
@@ -15241,7 +15276,7 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 18.07999992,
       "input_price_session": "2026-12-30",
@@ -15526,7 +15561,7 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 29.52000046,
       "input_price_session": "2026-12-30",
@@ -15819,7 +15854,7 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 406.85998535,
       "input_price_session": "2026-12-30",
@@ -16112,7 +16147,7 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 109.41000366,
       "input_price_session": "2026-12-30",
@@ -16405,7 +16440,7 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 43.52999878,
       "input_price_session": "2026-12-30",
@@ -16698,7 +16733,7 @@
       "previous_state": "price_wait",
       "state": "price_wait",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 310.70999146,
       "input_price_session": "2026-12-30",
@@ -16983,7 +17018,7 @@
       "previous_state": "conditional",
       "state": "conditional",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 387.82000732,
       "input_price_session": "2026-12-30",
@@ -17268,7 +17303,7 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 63.33000183,
       "input_price_session": "2026-12-30",
@@ -17561,7 +17596,7 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 40.15999985,
       "input_price_session": "2026-12-30",
@@ -17854,7 +17889,7 @@
       "previous_state": "conditional",
       "state": "conditional",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 35.02999878,
       "input_price_session": "2026-12-30",
@@ -18139,7 +18174,7 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 345.83999634,
       "input_price_session": "2026-12-30",
@@ -18424,7 +18459,7 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 18200.0,
       "input_price_session": "2026-12-30",
@@ -18725,12 +18760,12 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 383000.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": null,
-      "fundamental_fingerprint": "6e9b7d43b7df30604a8b4741a75a785c737155353f517730449db46148d40b82",
+      "fundamental_fingerprint": "53e752cb22b7cb201ac3baf844df2021dacb185cc8da27b7b311262d938f37a9",
       "green_eligible": false,
       "checks": [
         {
@@ -18756,37 +18791,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 267656916942.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 33276652940.0,
-              "official": 33276653034.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": 5714.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 64201454960.0,
-              "official": 64201454965.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 5884442740.0,
-              "official": 5884442750.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": 58317012220.0,
-              "official": 58317012215.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000868",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=AhnLab%2C%20Inc."
           ]
         },
@@ -18794,9 +18828,17 @@
           "id": "cash_quality",
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "status": "missing",
-          "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "values": {},
+          "status": "pass",
+          "explanation": "같은 연결범위의 3년 이익과 현금을 비교했어요.",
+          "values": {
+            "three_year_cfo": 134658022718.0,
+            "three_year_total_profit": 118593458602.0,
+            "cash_conversion": 1.1354591079927328,
+            "net_income_yoy_pct": 58.959293866169624,
+            "operating_income_yoy_pct": 20.20836566412736,
+            "cfo_yoy_pct": 104.73904465964128,
+            "fcf_yoy_pct": 162.27446093228005
+          },
           "source_urls": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000868",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000868",
@@ -18807,9 +18849,13 @@
           "id": "working_capital",
           "term": "매출채권·재고 점검",
           "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
-          "status": "missing",
-          "explanation": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "values": {},
+          "status": "pass",
+          "explanation": "외상대금·재고가 매출보다 과도하게 늘었는지 비교했어요.",
+          "values": {
+            "revenue_growth_pct": 2.72000592745425,
+            "receivables_growth_pct": -22.095349760865457,
+            "inventory_growth_pct": 2.806749807488451
+          },
           "source_urls": [
             "https://finance.yahoo.com/quote/053800.KQ/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=AhnLab%2C%20Inc."
@@ -18913,7 +18959,7 @@
           ]
         }
       ],
-      "passed": 2,
+      "passed": 4,
       "required": 12,
       "next_checks": [
         {
@@ -18921,26 +18967,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000868",
-            "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=AhnLab%2C%20Inc."
-          ]
-        },
-        {
-          "term": "3년 이익의 현금화",
-          "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000868",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000868",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000868"
-          ]
-        },
-        {
-          "term": "매출채권·재고 점검",
-          "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
-          "reason": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "sources": [
-            "https://finance.yahoo.com/quote/053800.KQ/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=AhnLab%2C%20Inc."
           ]
         },
@@ -19014,14 +19040,14 @@
       "symbol": "263860",
       "name": "Genians, Inc.",
       "previous_state": "insufficient",
-      "state": "insufficient",
+      "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 91400.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 1826.0,
-      "fundamental_fingerprint": "7ca3e55fa54e9832e3d1f8b2f4fcf2f2c462a95719312e0412c2b6d445cafb53",
+      "fundamental_fingerprint": "290866c2682836a27b1e78ed7cbb3cc4f3a96a74771b95fe49c6bc8afdf4e4ff",
       "green_eligible": false,
       "checks": [
         {
@@ -19047,37 +19073,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 48381253076.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 7007063540.0,
-              "official": 7007064713.0,
+              "official": null,
               "match": false
             },
             "eps": {
               "input": null,
-              "official": 859.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 6032941120.0,
-              "official": 6032941125.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 317170220.0,
-              "official": 312367237.0,
+              "official": null,
               "match": false
             },
             "fcf": {
               "input": 5715770900.0,
-              "official": 5720573888.0,
+              "official": null,
               "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316000916",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Genians%2C%20Inc."
           ]
         },
@@ -19085,9 +19110,17 @@
           "id": "cash_quality",
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "status": "missing",
-          "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "values": {},
+          "status": "review",
+          "explanation": "당기순이익이 전년 대비 -31.3%예요. 줄어든 원인을 확인해야 해요. / 영업이익이 전년 대비 -28.8%예요. 줄어든 원인을 확인해야 해요. / 영업현금흐름(CFO)이 전년 대비 -38.4%예요. 줄어든 원인을 확인해야 해요. / FCF이 전년 대비 -40.2%예요. 줄어든 원인을 확인해야 해요.",
+          "values": {
+            "three_year_cfo": 22542341077.0,
+            "three_year_total_profit": 24651830521.0,
+            "cash_conversion": 0.9144286894961815,
+            "net_income_yoy_pct": -31.27467053365529,
+            "operating_income_yoy_pct": -28.789439135375396,
+            "cfo_yoy_pct": -38.36522534603505,
+            "fcf_yoy_pct": -40.16777305371198
+          },
           "source_urls": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316000916",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316000916",
@@ -19100,7 +19133,11 @@
           "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
           "status": "missing",
           "explanation": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "values": {},
+          "values": {
+            "revenue_growth_pct": -2.4678102767106025,
+            "receivables_growth_pct": null,
+            "inventory_growth_pct": -31.484713484321382
+          },
           "source_urls": [
             "https://finance.yahoo.com/quote/263860.KQ/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Genians%2C%20Inc."
@@ -19212,14 +19249,13 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316000916",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Genians%2C%20Inc."
           ]
         },
         {
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
+          "reason": "당기순이익이 전년 대비 -31.3%예요. 줄어든 원인을 확인해야 해요. / 영업이익이 전년 대비 -28.8%예요. 줄어든 원인을 확인해야 해요. / 영업현금흐름(CFO)이 전년 대비 -38.4%예요. 줄어든 원인을 확인해야 해요. / FCF이 전년 대비 -40.2%예요. 줄어든 원인을 확인해야 해요.",
           "sources": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316000916",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316000916",
@@ -19307,12 +19343,12 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 142000.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": null,
-      "fundamental_fingerprint": "ebee434873953014700a5ec679920df8ff51e72f8bfd803ea03b661f594f8020",
+      "fundamental_fingerprint": "71f8632954499a07e5c67ec5d7e91f3605c0b341c29cde5dc0efe62978cfee87",
       "green_eligible": false,
       "checks": [
         {
@@ -19338,23 +19374,23 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 310692584812.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 31257812590.0,
-              "official": 31257811742.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": 781.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": -30678160130.0,
-              "official": -30678160138.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 40499022540.0,
@@ -19368,7 +19404,6 @@
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000323",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=JUSUNG%20ENGINEERING%20Co.%2CLtd."
           ]
         },
@@ -19511,7 +19546,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000323",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=JUSUNG%20ENGINEERING%20Co.%2CLtd."
           ]
         },
@@ -19606,7 +19640,7 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 30950.0,
       "input_price_session": "2026-12-30",
@@ -19904,15 +19938,15 @@
     {
       "symbol": "353200",
       "name": "DAEDUCK ELECTRONICS Co., Ltd.",
-      "previous_state": "conditional",
-      "state": "conditional",
+      "previous_state": "insufficient",
+      "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 77800.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 6826.1787,
-      "fundamental_fingerprint": "0ddb1e0ccaa24ca6a95941757a21bb611aac3b2306bec4fef11b948bf971141b",
+      "fundamental_fingerprint": "bac1b2df2e9f893eeb0c7e7133ab73d0fe438c11fd8ad62cbddf214d37773196",
       "green_eligible": false,
       "checks": [
         {
@@ -19938,13 +19972,13 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 1065294559811.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 49061483480.0,
-              "official": 49061483387.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
@@ -19953,22 +19987,21 @@
             },
             "cfo": {
               "input": 71551720310.0,
-              "official": 71551720318.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 67139083080.0,
-              "official": 67139083088.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": 4412637230.0,
-              "official": 4412637230.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001514",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=DAEDUCK%20ELECTRONICS%20Co.%2C%20Ltd."
           ]
         },
@@ -19976,9 +20009,17 @@
           "id": "cash_quality",
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "status": "missing",
-          "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "values": {},
+          "status": "review",
+          "explanation": "영업현금흐름(CFO)이 전년 대비 -26.9%예요. 줄어든 원인을 확인해야 해요. / FCF이 전년 대비 -87.6%예요. 줄어든 원인을 확인해야 해요.",
+          "values": {
+            "three_year_cfo": 350123281468.0,
+            "three_year_total_profit": 96745875561.0,
+            "cash_conversion": 3.61899956393739,
+            "net_income_yoy_pct": 100.33612912183827,
+            "operating_income_yoy_pct": 335.73454462455555,
+            "cfo_yoy_pct": -26.855518980310787,
+            "fcf_yoy_pct": -87.5769945944288
+          },
           "source_urls": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001514",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001514",
@@ -19989,9 +20030,13 @@
           "id": "working_capital",
           "term": "매출채권·재고 점검",
           "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
-          "status": "missing",
-          "explanation": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "values": {},
+          "status": "review",
+          "explanation": "매출채권 증가율이 매출 증가율보다 32.4%p 높아요. / 재고자산 증가율이 매출 증가율보다 28.4%p 높아요.",
+          "values": {
+            "revenue_growth_pct": 19.409448194020396,
+            "receivables_growth_pct": 51.815602190601176,
+            "inventory_growth_pct": 47.84393547682784
+          },
           "source_urls": [
             "https://finance.yahoo.com/quote/353200.KS/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=DAEDUCK%20ELECTRONICS%20Co.%2C%20Ltd."
@@ -20103,14 +20148,13 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001514",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=DAEDUCK%20ELECTRONICS%20Co.%2C%20Ltd."
           ]
         },
         {
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
+          "reason": "영업현금흐름(CFO)이 전년 대비 -26.9%예요. 줄어든 원인을 확인해야 해요. / FCF이 전년 대비 -87.6%예요. 줄어든 원인을 확인해야 해요.",
           "sources": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001514",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001514",
@@ -20120,7 +20164,7 @@
         {
           "term": "매출채권·재고 점검",
           "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
-          "reason": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
+          "reason": "매출채권 증가율이 매출 증가율보다 32.4%p 높아요. / 재고자산 증가율이 매출 증가율보다 28.4%p 높아요.",
           "sources": [
             "https://finance.yahoo.com/quote/353200.KS/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=DAEDUCK%20ELECTRONICS%20Co.%2C%20Ltd."
@@ -20195,15 +20239,15 @@
     {
       "symbol": "009830",
       "name": "Hanwha Solutions Corporation",
-      "previous_state": "insufficient",
+      "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 27300.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 2379.8767,
-      "fundamental_fingerprint": "c5fa4c3cd57ac234c95ade8c4a00d217ac3b71a79565c1958048d54c22fec2ae",
+      "fundamental_fingerprint": "19d17b8d631940f86b446ec72325c6e56ae9a770e1f7ea8342a461a27de61d93",
       "green_eligible": false,
       "checks": [
         {
@@ -20229,12 +20273,12 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 13333055000000.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": -364585000000.0,
-              "official": -364759000000.0,
+              "official": null,
               "match": false
             },
             "eps": {
@@ -20244,22 +20288,21 @@
             },
             "cfo": {
               "input": -655006000000.0,
-              "official": -655006000000.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 2017506000000.0,
-              "official": 2017506000000.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": -2672512000000.0,
-              "official": -2672512000000.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000461",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Hanwha%20Solutions%20Corporation"
           ]
         },
@@ -20267,9 +20310,17 @@
           "id": "cash_quality",
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "status": "missing",
-          "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "values": {},
+          "status": "review",
+          "explanation": "3년 합계 영업현금흐름이 합계 순이익의 80%에 못 미치거나 비교할 수 없어요. / 최근 3년 중 영업현금흐름이 양수가 아닌 해가 있어요. / 영업현금흐름(CFO)이 전년 대비 -202.6%예요. 줄어든 원인을 확인해야 해요. / 최근 연간 FCF가 양수가 아니에요. 투자 목적과 자금조달을 확인해야 해요.",
+          "values": {
+            "three_year_cfo": 501434000000.0,
+            "three_year_total_profit": -2072485000000.0,
+            "cash_conversion": null,
+            "net_income_yoy_pct": null,
+            "operating_income_yoy_pct": null,
+            "cfo_yoy_pct": -202.58737074892795,
+            "fcf_yoy_pct": null
+          },
           "source_urls": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000461",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000461",
@@ -20280,9 +20331,13 @@
           "id": "working_capital",
           "term": "매출채권·재고 점검",
           "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
-          "status": "missing",
-          "explanation": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "values": {},
+          "status": "review",
+          "explanation": "재고자산 증가율이 매출 증가율보다 25.8%p 높아요.",
+          "values": {
+            "revenue_growth_pct": 7.5764820206899675,
+            "receivables_growth_pct": -7.801958227413497,
+            "inventory_growth_pct": 33.40868969651076
+          },
           "source_urls": [
             "https://finance.yahoo.com/quote/009830.KS/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Hanwha%20Solutions%20Corporation"
@@ -20394,14 +20449,13 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000461",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Hanwha%20Solutions%20Corporation"
           ]
         },
         {
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
+          "reason": "3년 합계 영업현금흐름이 합계 순이익의 80%에 못 미치거나 비교할 수 없어요. / 최근 3년 중 영업현금흐름이 양수가 아닌 해가 있어요. / 영업현금흐름(CFO)이 전년 대비 -202.6%예요. 줄어든 원인을 확인해야 해요. / 최근 연간 FCF가 양수가 아니에요. 투자 목적과 자금조달을 확인해야 해요.",
           "sources": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000461",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000461",
@@ -20411,7 +20465,7 @@
         {
           "term": "매출채권·재고 점검",
           "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
-          "reason": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
+          "reason": "재고자산 증가율이 매출 증가율보다 25.8%p 높아요.",
           "sources": [
             "https://finance.yahoo.com/quote/009830.KS/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Hanwha%20Solutions%20Corporation"
@@ -20486,15 +20540,15 @@
     {
       "symbol": "030530",
       "name": "Wonik Holdings Co.,Ltd.",
-      "previous_state": "insufficient",
-      "state": "insufficient",
+      "previous_state": "avoid",
+      "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 29600.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": null,
-      "fundamental_fingerprint": "2aee6fb670282f93fbf7769af00e21dcf3b7e2033faefdc53f6158cf1399c701",
+      "fundamental_fingerprint": "52d928e9f38d16fef19c834c1bb8bc95d1f4be087b632e189dba9780096f3e65",
       "green_eligible": false,
       "checks": [
         {
@@ -20520,37 +20574,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 622991604240.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 81613030.0,
-              "official": -418124396.0,
+              "official": null,
               "match": false
             },
             "eps": {
               "input": null,
-              "official": 359.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 118085965490.0,
-              "official": 118085965498.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 91459682100.0,
-              "official": 90807786775.0,
+              "official": null,
               "match": false
             },
             "fcf": {
               "input": 26626283390.0,
-              "official": 27278178723.0,
+              "official": null,
               "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000536",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Wonik%20Holdings%20Co.%2CLtd."
           ]
         },
@@ -20558,9 +20611,17 @@
           "id": "cash_quality",
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "status": "missing",
-          "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
-          "values": {},
+          "status": "review",
+          "explanation": "3년 합계 영업현금흐름이 합계 순이익의 80%에 못 미치거나 비교할 수 없어요. / 영업이익이 전년 대비 -101.4%예요. 줄어든 원인을 확인해야 해요.",
+          "values": {
+            "three_year_cfo": 351876500080.0,
+            "three_year_total_profit": -28904249163.0,
+            "cash_conversion": null,
+            "net_income_yoy_pct": null,
+            "operating_income_yoy_pct": -101.36577465178948,
+            "cfo_yoy_pct": 16.258954206221055,
+            "fcf_yoy_pct": 109.19685579989502
+          },
           "source_urls": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000536",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000536",
@@ -20571,9 +20632,13 @@
           "id": "working_capital",
           "term": "매출채권·재고 점검",
           "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
-          "status": "missing",
-          "explanation": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "values": {},
+          "status": "pass",
+          "explanation": "외상대금·재고가 매출보다 과도하게 늘었는지 비교했어요.",
+          "values": {
+            "revenue_growth_pct": -3.482875319693768,
+            "receivables_growth_pct": 1.589667180065435,
+            "inventory_growth_pct": -21.59109722393959
+          },
           "source_urls": [
             "https://finance.yahoo.com/quote/030530.KQ/balance-sheet/",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Wonik%20Holdings%20Co.%2CLtd."
@@ -20677,7 +20742,7 @@
           ]
         }
       ],
-      "passed": 2,
+      "passed": 3,
       "required": 12,
       "next_checks": [
         {
@@ -20685,27 +20750,17 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000536",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Wonik%20Holdings%20Co.%2CLtd."
           ]
         },
         {
           "term": "3년 이익의 현금화",
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
-          "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
+          "reason": "3년 합계 영업현금흐름이 합계 순이익의 80%에 못 미치거나 비교할 수 없어요. / 영업이익이 전년 대비 -101.4%예요. 줄어든 원인을 확인해야 해요.",
           "sources": [
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000536",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000536",
             "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000536"
-          ]
-        },
-        {
-          "term": "매출채권·재고 점검",
-          "meaning": "외상대금과 안 팔린 재고가 쌓이는지",
-          "reason": "없는 금액을 0원으로 간주하지 않아요. 외상대금·재고 주석을 확인해야 해요.",
-          "sources": [
-            "https://finance.yahoo.com/quote/030530.KQ/balance-sheet/",
-            "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Wonik%20Holdings%20Co.%2CLtd."
           ]
         },
         {
@@ -20780,12 +20835,12 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 26850.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": null,
-      "fundamental_fingerprint": "54d0a623eb5d6e4a19f6985d7e71112e3b561e569e12969c32541c8e8ad82bfd",
+      "fundamental_fingerprint": "8033adc41d50c562606fb7abcfa02b4fe435c39e00ad87f115c9c0725807d336",
       "green_eligible": false,
       "checks": [
         {
@@ -20811,37 +20866,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 48135693935.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 3753096610.0,
-              "official": 3753096506.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": 127.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 1416011650.0,
-              "official": 1416011655.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 1258307180.0,
-              "official": 1258307196.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": 157704470.0,
-              "official": 157704459.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000875",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Axgate%20Co.%2C%20Ltd."
           ]
         },
@@ -20853,9 +20907,7 @@
           "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
           "values": {},
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000875",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000875",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000875"
+            "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Axgate%20Co.%2C%20Ltd."
           ]
         },
         {
@@ -20976,7 +21028,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000875",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Axgate%20Co.%2C%20Ltd."
           ]
         },
@@ -20985,9 +21036,7 @@
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
           "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000875",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000875",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000875"
+            "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Axgate%20Co.%2C%20Ltd."
           ]
         },
         {
@@ -21068,15 +21117,15 @@
     {
       "symbol": "222800",
       "name": "SIMMTECH Co., Ltd.",
-      "previous_state": "insufficient",
-      "state": "insufficient",
+      "previous_state": "avoid",
+      "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 98900.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 9934.391,
-      "fundamental_fingerprint": "9447efbab3fe726f316c9e34fc5d51066e923d16b618d5dd0b8329451891cd13",
+      "fundamental_fingerprint": "fdf70834dca3105044e84d6a9ff6a80e121694c7af5a187bcc1b6fd17d66c80a",
       "green_eligible": false,
       "checks": [
         {
@@ -21102,37 +21151,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 1410559919451.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 12014199420.0,
-              "official": 11868602919.0,
+              "official": null,
               "match": false
             },
             "eps": {
               "input": null,
-              "official": -4991.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": -198611950610.0,
-              "official": -198611950618.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 56393883070.0,
-              "official": 56393883078.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": -255005833680.0,
-              "official": -255005833696.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000641",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=SIMMTECH%20Co.%2C%20Ltd."
           ]
         },
@@ -21144,9 +21192,7 @@
           "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
           "values": {},
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000641",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000641",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000641"
+            "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=SIMMTECH%20Co.%2C%20Ltd."
           ]
         },
         {
@@ -21267,7 +21313,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000641",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=SIMMTECH%20Co.%2C%20Ltd."
           ]
         },
@@ -21276,9 +21321,7 @@
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
           "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000641",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000641",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000641"
+            "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=SIMMTECH%20Co.%2C%20Ltd."
           ]
         },
         {
@@ -21359,15 +21402,15 @@
     {
       "symbol": "042510",
       "name": "Raonsecure Co., Ltd.",
-      "previous_state": "avoid",
-      "state": "avoid",
+      "previous_state": "insufficient",
+      "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 28050.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 740.0,
-      "fundamental_fingerprint": "e2393c49b89e9447b57291f8a3136029e886e58e6eb43c74f063991efe348bfc",
+      "fundamental_fingerprint": "0b0f369aad1cd1f0aca884e6d737e613eeb75975fd9fd75bbce43c1f2715e2a9",
       "green_eligible": false,
       "checks": [
         {
@@ -21393,37 +21436,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 63751052492.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 2782270330.0,
-              "official": 2782270207.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": 313.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 6719210850.0,
-              "official": 6719210859.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 937538470.0,
-              "official": 937538478.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": 5781672380.0,
-              "official": 5781672381.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000835",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Raonsecure%20Co.%2C%20Ltd."
           ]
         },
@@ -21435,9 +21477,7 @@
           "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
           "values": {},
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000835",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000835",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000835"
+            "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Raonsecure%20Co.%2C%20Ltd."
           ]
         },
         {
@@ -21558,7 +21598,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000835",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Raonsecure%20Co.%2C%20Ltd."
           ]
         },
@@ -21567,9 +21606,7 @@
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
           "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000835",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000835",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000835"
+            "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Raonsecure%20Co.%2C%20Ltd."
           ]
         },
         {
@@ -21650,15 +21687,15 @@
     {
       "symbol": "010170",
       "name": "Taihan Fiber Optics Co., Ltd",
-      "previous_state": "insufficient",
-      "state": "insufficient",
+      "previous_state": "avoid",
+      "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 13600.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": null,
-      "fundamental_fingerprint": "5eb7c93db4e965a3c58ae3fca9bef668c23028deaee172e6f403642aee033a0e",
+      "fundamental_fingerprint": "e26feb705622736091c889f884087db8d1ec60312af212f43f533a12c6ee94de",
       "green_eligible": false,
       "checks": [
         {
@@ -21684,37 +21721,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 139446734970.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": -18510714130.0,
-              "official": -21410712591.0,
+              "official": null,
               "match": false
             },
             "eps": {
               "input": null,
-              "official": -247.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": -12219829800.0,
-              "official": -12219829801.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 868933990.0,
-              "official": 868933995.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": -13088763790.0,
-              "official": -13088763796.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000854",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Taihan%20Fiber%20Optics%20Co.%2C%20Ltd"
           ]
         },
@@ -21726,9 +21762,7 @@
           "explanation": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
           "values": {},
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000854",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000854",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000854"
+            "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Taihan%20Fiber%20Optics%20Co.%2C%20Ltd"
           ]
         },
         {
@@ -21849,7 +21883,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000854",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Taihan%20Fiber%20Optics%20Co.%2C%20Ltd"
           ]
         },
@@ -21858,9 +21891,7 @@
           "meaning": "장부상 이익이 실제 현금으로 들어왔는지",
           "reason": "공식 출처의 같은 회계범위 3년 현금흐름이 더 필요해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000854",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000854",
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000854"
+            "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Taihan%20Fiber%20Optics%20Co.%2C%20Ltd"
           ]
         },
         {
@@ -21944,12 +21975,12 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 288500.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 1382.8738,
-      "fundamental_fingerprint": "92c078864dc3636c48d7249108246859cfc19b255aae2928ed45d688ff1082b3",
+      "fundamental_fingerprint": "0b36c102904bca94e7a672bc720a1ac96688117eb5350c94e1a2d0ffe7b9a78c",
       "green_eligible": false,
       "checks": [
         {
@@ -21975,37 +22006,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 38942547006.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 3346038740.0,
-              "official": 3346038655.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": 384.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 7075291560.0,
-              "official": 7075291568.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 2440625080.0,
-              "official": 2440625096.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": 4634666480.0,
-              "official": 4634666472.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260708000478",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=ROBOTIS%20Co.%2C%20Ltd."
           ]
         },
@@ -22138,7 +22168,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260708000478",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=ROBOTIS%20Co.%2C%20Ltd."
           ]
         },
@@ -22228,15 +22257,15 @@
     {
       "symbol": "403870",
       "name": "HPSP Co., Ltd.",
-      "previous_state": "conditional",
-      "state": "conditional",
+      "previous_state": "insufficient",
+      "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 41700.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 2252.139,
-      "fundamental_fingerprint": "fd391879802fabbf2fc422c283ec617213946b0614518cb5a814e2ae206194f4",
+      "fundamental_fingerprint": "41a39c503d7a3513e6e437a84d0856e471baf21816ce60adc6b643dac1423f81",
       "green_eligible": false,
       "checks": [
         {
@@ -22262,37 +22291,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 172964572189.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 89902342650.0,
-              "official": 89902342748.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": 894.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 100205138390.0,
-              "official": 100205138390.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 2429181000.0,
-              "official": 2429181005.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": 97775957390.0,
-              "official": 97775957385.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000776",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=HPSP%20Co.%2C%20Ltd."
           ]
         },
@@ -22425,7 +22453,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000776",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=HPSP%20Co.%2C%20Ltd."
           ]
         },
@@ -22518,12 +22545,12 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 455000.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 20985.041,
-      "fundamental_fingerprint": "d43a9218f36ab86d9f9dee58e55c50b99562284dddb22ca0f8249bf3bf52c5bd",
+      "fundamental_fingerprint": "ef3e58169dcf7dc3ceab5b8a4321505e96214116fc9e0031542ccde58850a8ee",
       "green_eligible": false,
       "checks": [
         {
@@ -22549,13 +22576,13 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 4306936127418.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 319442306640.0,
-              "official": 319442306790.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
@@ -22564,22 +22591,21 @@
             },
             "cfo": {
               "input": -584305263670.0,
-              "official": -584305263675.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 245767709060.0,
-              "official": 245767709065.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": -830072972730.0,
-              "official": -830072972740.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001211",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=LIG%20Defense%26Aerospace%20Co.%2C%20Ltd."
           ]
         },
@@ -22712,7 +22738,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001211",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=LIG%20Defense%26Aerospace%20Co.%2C%20Ltd."
           ]
         },
@@ -22805,12 +22830,12 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 355500.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 36657.92,
-      "fundamental_fingerprint": "b511f1177fcd8e35e8eed13ac53eceef2af01a596d3c0b17b5b0df118fb78a4f",
+      "fundamental_fingerprint": "1a98f1b055ed0113044ac95d541de18daf02636c1e5037216aa922372b8a34c2",
       "green_eligible": false,
       "checks": [
         {
@@ -22836,37 +22861,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 21896603000000.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 665007000000.0,
-              "official": 665007000000.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": 14421.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 1331402000000.0,
-              "official": 1331402000000.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 754528000000.0,
-              "official": 754528000000.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": 576874000000.0,
-              "official": 576874000000.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312001270",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=LG%20Innotek%20Co.%2C%20Ltd."
           ]
         },
@@ -22999,7 +23023,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312001270",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=LG%20Innotek%20Co.%2C%20Ltd."
           ]
         },
@@ -23089,15 +23112,15 @@
     {
       "symbol": "007660",
       "name": "ISU Petasys Co., Ltd.",
-      "previous_state": "insufficient",
-      "state": "insufficient",
+      "previous_state": "avoid",
+      "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 73400.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 6195.5464,
-      "fundamental_fingerprint": "f4cdcc673252c9b74a26a886c259ae33ab5e057cd06d98d4bf47f3ac81436cb7",
+      "fundamental_fingerprint": "4adc8b39bdf1295a9cb34259626be9ec04279bd1e1e7cfbced2577e5d3e25eae",
       "green_eligible": false,
       "checks": [
         {
@@ -23123,37 +23146,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 1088025119176.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 205143929340.0,
-              "official": 204724531402.0,
+              "official": null,
               "match": false
             },
             "eps": {
               "input": null,
-              "official": 2278.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 168752524660.0,
-              "official": 168752524669.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 155107543060.0,
-              "official": 155107543067.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": 13644981600.0,
-              "official": 13644981602.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000847",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=ISU%20Petasys%20Co.%2C%20Ltd."
           ]
         },
@@ -23286,7 +23308,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000847",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=ISU%20Petasys%20Co.%2C%20Ltd."
           ]
         },
@@ -23379,12 +23400,12 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 233500.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 13758.833,
-      "fundamental_fingerprint": "c3d6f426022743152547ccacf5096e6bfa6ae121088a57043fdfeb8607e22d32",
+      "fundamental_fingerprint": "35550baf35061d9c9d33a01d9c04da55bbf3efd7ccf9263652130a46a267682f",
       "green_eligible": false,
       "checks": [
         {
@@ -23410,37 +23431,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 3380060390000.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 440425000.0,
-              "official": -57627064000.0,
+              "official": null,
               "match": false
             },
             "eps": {
               "input": null,
-              "official": -4809.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 56057631000.0,
-              "official": 553878733000.0,
+              "official": null,
               "match": false
             },
             "capex": {
               "input": 83205230000.0,
-              "official": 372632970000.0,
+              "official": null,
               "match": false
             },
             "fcf": {
               "input": -27147599000.0,
-              "official": 181245763000.0,
+              "official": null,
               "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000617",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=OCI%20Holdings%20Company%20Ltd."
           ]
         },
@@ -23581,7 +23601,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000617",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=OCI%20Holdings%20Company%20Ltd."
           ]
         },
@@ -23671,15 +23690,15 @@
     {
       "symbol": "437730",
       "name": "Samhyun Co., Ltd.",
-      "previous_state": "insufficient",
-      "state": "insufficient",
+      "previous_state": "avoid",
+      "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 79000.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": -165.2,
-      "fundamental_fingerprint": "f51c757c0dd98b2e99ec24f18683bf2e8b0e853b90e90412f1ad1c59da4c1809",
+      "fundamental_fingerprint": "a4f885c211279c4e99f5a384d303743730af4481ad6f2842b1e50ba4033c9ab5",
       "green_eligible": false,
       "checks": [
         {
@@ -23705,37 +23724,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 95041722249.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 805333590.0,
-              "official": 805333955.0,
+              "official": null,
               "match": false
             },
             "eps": {
               "input": null,
-              "official": 192.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 95012480.0,
-              "official": 95012485.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 53066017050.0,
-              "official": 53066017051.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": -52971004570.0,
-              "official": -52971004566.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000680",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Samhyun%20Co.%2C%20Ltd."
           ]
         },
@@ -23868,7 +23886,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000680",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Samhyun%20Co.%2C%20Ltd."
           ]
         },
@@ -23961,12 +23978,12 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 26950.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": null,
-      "fundamental_fingerprint": "165fc15205d8a17ed7865724177f30380f3ad1fed9b8b6802b1ea935b2faeeaa",
+      "fundamental_fingerprint": "cabbc21e90d46fab10c346cce29f3443b48f070290395311d1f265ffc87419da",
       "green_eligible": false,
       "checks": [
         {
@@ -23992,7 +24009,7 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 239848243971.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
@@ -24002,27 +24019,26 @@
             },
             "eps": {
               "input": null,
-              "official": 580.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 48814681610.0,
-              "official": 48814681618.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 117631400.0,
-              "official": 117631400.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": 48697050210.0,
-              "official": 48697050218.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313001348",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Mirae%20Asset%20Venture%20Investment%20Co.%2C%20Ltd."
           ]
         },
@@ -24163,7 +24179,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313001348",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Mirae%20Asset%20Venture%20Investment%20Co.%2C%20Ltd."
           ]
         },
@@ -24253,15 +24268,15 @@
     {
       "symbol": "352820",
       "name": "HYBE Co., Ltd.",
-      "previous_state": "conditional",
-      "state": "conditional",
+      "previous_state": "insufficient",
+      "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 191700.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 8583.393,
-      "fundamental_fingerprint": "de509eb6666bcfc1d598e9bf38520f7764c388c098ecaa6ebf2155c7942771c9",
+      "fundamental_fingerprint": "364109cd0f6d019f485cc8b9e55e616f85d0d4c2533058167c8fb6c1022df96d",
       "green_eligible": false,
       "checks": [
         {
@@ -24287,37 +24302,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 2649870246000.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 49318276000.0,
-              "official": 49318276000.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": -5690.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 107483561000.0,
-              "official": 107483561000.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 61104979000.0,
-              "official": 61104979000.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": 46378582000.0,
-              "official": 46378582000.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000802",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=HYBE%20Co.%2C%20Ltd."
           ]
         },
@@ -24450,7 +24464,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000802",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=HYBE%20Co.%2C%20Ltd."
           ]
         },
@@ -24543,12 +24556,12 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 92400.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 2632.75,
-      "fundamental_fingerprint": "8d8db15820a26161d993e35ae1ee4191dd19f3124e288e995d8b834897fd0859",
+      "fundamental_fingerprint": "2e559aefac8ec2a712241a9a6b464a5707922260b096b8a91b969d15fd14f574",
       "green_eligible": false,
       "checks": [
         {
@@ -24574,37 +24587,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 185803786324.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 30889493380.0,
-              "official": 30889493523.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": 1130.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 29499225870.0,
-              "official": 29499225878.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 5208727390.0,
-              "official": 5208727390.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": 24290498480.0,
-              "official": 24290498488.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331004907",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=RFHIC%20Corporation"
           ]
         },
@@ -24745,7 +24757,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331004907",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=RFHIC%20Corporation"
           ]
         },
@@ -24838,12 +24849,12 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 451500.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 15168.809,
-      "fundamental_fingerprint": "0740c8481b79bdccedff72fc392467759b4c19a0772303dde84297ad6601e13f",
+      "fundamental_fingerprint": "74952bb087ca5e9f283604824c030d29708714178c85d45b381795da2f0e5187",
       "green_eligible": false,
       "checks": [
         {
@@ -24869,37 +24880,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 1547531098763.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 257799091330.0,
-              "official": 257799090185.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": 13362.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 173072329950.0,
-              "official": 173072329954.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 76547028920.0,
-              "official": 76547028930.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": 96525301030.0,
-              "official": 96525301024.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320001130",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Hanmi%20Pharm.%20Co.%2C%20Ltd."
           ]
         },
@@ -25032,7 +25042,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320001130",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Hanmi%20Pharm.%20Co.%2C%20Ltd."
           ]
         },
@@ -25125,12 +25134,12 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 49650.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": null,
-      "fundamental_fingerprint": "4757905f00f205e135b44ebb4d9c2ac45d6c10ea7e7f17b37ec75d230bb61e40",
+      "fundamental_fingerprint": "843005e2e695a1892edddf03f0e566901be2bbeb360195e581c0f38654819bbf",
       "green_eligible": false,
       "checks": [
         {
@@ -25156,37 +25165,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 302230571186.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 35873972370.0,
-              "official": 35873972312.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": 1173.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 25554903160.0,
-              "official": 25554903161.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 2724757610.0,
-              "official": 2724757610.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": 22830145550.0,
-              "official": 22830145551.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001029",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Jeju%20Semiconductor%20Corp."
           ]
         },
@@ -25327,7 +25335,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001029",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Jeju%20Semiconductor%20Corp."
           ]
         },
@@ -25417,15 +25424,15 @@
     {
       "symbol": "178320",
       "name": "Seojin System Co.,Ltd",
-      "previous_state": "insufficient",
+      "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 37950.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 3228.0,
-      "fundamental_fingerprint": "75ba4e2ad62fe2cbab66993d29b4986a950a1353519ccabf815ba8d46533a007",
+      "fundamental_fingerprint": "6393335baf3db42e514cbb70cc6b0754b8128fe75420475443f260274a9ab435",
       "green_eligible": false,
       "checks": [
         {
@@ -25451,37 +25458,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 1066330738953.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 1145784130.0,
-              "official": 1145784823.0,
+              "official": null,
               "match": false
             },
             "eps": {
               "input": null,
-              "official": -1801.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": -39756707310.0,
-              "official": -39756707314.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 332022337410.0,
-              "official": 295817284198.0,
+              "official": null,
               "match": false
             },
             "fcf": {
               "input": -371779044720.0,
-              "official": -335573991512.0,
+              "official": null,
               "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001543",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Seojin%20System%20Co.%2CLtd"
           ]
         },
@@ -25614,7 +25620,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001543",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Seojin%20System%20Co.%2CLtd"
           ]
         },
@@ -25704,15 +25709,15 @@
     {
       "symbol": "007810",
       "name": "Korea Circuit Co., Ltd.",
-      "previous_state": "insufficient",
-      "state": "insufficient",
+      "previous_state": "avoid",
+      "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 70800.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 4937.25,
-      "fundamental_fingerprint": "0f87fcadedb571cfd3deec0bc3a537cca883f688b0fd198dd134f611a376d7f4",
+      "fundamental_fingerprint": "9c0ea03c9aa049b7827ff92e4d58289c1d58973a6ade8863cccb7516ed29384c",
       "green_eligible": false,
       "checks": [
         {
@@ -25738,12 +25743,12 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 1509725133078.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 53816265770.0,
-              "official": 53816253084.0,
+              "official": null,
               "match": false
             },
             "eps": {
@@ -25753,22 +25758,21 @@
             },
             "cfo": {
               "input": 39137875540.0,
-              "official": 39137875548.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 77111402010.0,
-              "official": 77111402014.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": -37973526470.0,
-              "official": -37973526466.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000865",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Korea%20Circuit%20Co.%2C%20Ltd."
           ]
         },
@@ -25901,7 +25905,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000865",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Korea%20Circuit%20Co.%2C%20Ltd."
           ]
         },
@@ -25991,15 +25994,15 @@
     {
       "symbol": "003230",
       "name": "Samyang Foods Co., Ltd.",
-      "previous_state": "insufficient",
-      "state": "insufficient",
+      "previous_state": "avoid",
+      "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 1110000.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 88821.54,
-      "fundamental_fingerprint": "dd44a10ebf5ae424b83fc0452278e91536efbd35c8ff9cdef539694e7571a000",
+      "fundamental_fingerprint": "c5e18ab1512ea9f40df7ba2c2bbdfe53537d44c3de5c3aeaed9089b64e92c425",
       "green_eligible": false,
       "checks": [
         {
@@ -26025,37 +26028,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 2351785163786.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 524188407480.0,
-              "official": 524188406060.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": 52156.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 309287213620.0,
-              "official": 309287213625.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 464604249460.0,
-              "official": 461372365691.0,
+              "official": null,
               "match": false
             },
             "fcf": {
               "input": -155317035840.0,
-              "official": -152085152066.0,
+              "official": null,
               "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001082",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Samyang%20Foods%20Co.%2C%20Ltd."
           ]
         },
@@ -26188,7 +26190,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001082",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Samyang%20Foods%20Co.%2C%20Ltd."
           ]
         },
@@ -26278,15 +26279,15 @@
     {
       "symbol": "047040",
       "name": "Daewoo Engineering & Construction Co., Ltd.",
-      "previous_state": "insufficient",
+      "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 11720.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 1275.3363,
-      "fundamental_fingerprint": "6d3f7dd7cbb40538ccd787a6c2229ed83b4b24eabcfa749a58b79b5ee171fd00",
+      "fundamental_fingerprint": "80e182279cb7ca8266820997ec57ba0a115e2e74c5ba5a286d7516b68a7444c7",
       "green_eligible": false,
       "checks": [
         {
@@ -26312,37 +26313,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 8054627137857.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": -905445280170.0,
-              "official": -815431279791.0,
+              "official": null,
               "match": false
             },
             "eps": {
               "input": null,
-              "official": -2220.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 462905032700.0,
-              "official": 462905032703.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 110981717710.0,
-              "official": 110981717721.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": 351923314990.0,
-              "official": 351923314982.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001029",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Daewoo%20Engineering%20%26%20Construction%20Co.%2C%20Ltd."
           ]
         },
@@ -26475,7 +26475,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001029",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Daewoo%20Engineering%20%26%20Construction%20Co.%2C%20Ltd."
           ]
         },
@@ -26568,12 +26567,12 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 261000.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": null,
-      "fundamental_fingerprint": "6200087bd442e1cd4d8acd5dceeaf9b9f067251da7029ebd6b1f7505e818f350",
+      "fundamental_fingerprint": "140334e31c9c5e4ec5695b139963626b18491e14bab22277eeaa0c2a552b6c21",
       "green_eligible": false,
       "checks": [
         {
@@ -26599,37 +26598,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 231805277738.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 8466513410.0,
-              "official": 8466512950.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": 226.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 9793496690.0,
-              "official": 9793496690.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 59588372430.0,
-              "official": 59588372440.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": -49794875740.0,
-              "official": -49794875750.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260602000573",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Sam%20Chun%20Dang%20Pharm.%20Co.%2C%20Ltd"
           ]
         },
@@ -26770,7 +26768,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260602000573",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Sam%20Chun%20Dang%20Pharm.%20Co.%2C%20Ltd"
           ]
         },
@@ -26863,12 +26860,12 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 18230.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 599.5,
-      "fundamental_fingerprint": "4f4a9ba409f7fa5a425e93004720851e1194770f4c548f3f0c02b61276d0768d",
+      "fundamental_fingerprint": "404f743bee97524c8737606699ea8991a494f63bec6136c182389dd9c908fe9d",
       "green_eligible": false,
       "checks": [
         {
@@ -26894,37 +26891,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 231577035770.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 7551422350.0,
-              "official": 7551422708.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": -16.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 20087039300.0,
-              "official": 20087039309.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 4734255160.0,
-              "official": 4734255162.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": 15352784140.0,
-              "official": 15352784147.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320001361",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Sungho%20Electronics%20Corp."
           ]
         },
@@ -27065,7 +27061,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320001361",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Sungho%20Electronics%20Corp."
           ]
         },
@@ -27158,12 +27153,12 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 31550.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": null,
-      "fundamental_fingerprint": "9255ff5754e2e80d8deae153d83ff618a8c416b5a320959247c9bf461de00711",
+      "fundamental_fingerprint": "f2729723f9edb0e551bcb5db71daf4c1ef3f32220be2f173f1c1dbc0f69eb657",
       "green_eligible": false,
       "checks": [
         {
@@ -27189,13 +27184,13 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 95638566409.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 9052274740.0,
-              "official": 9052274666.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
@@ -27204,22 +27199,21 @@
             },
             "cfo": {
               "input": -14666603360.0,
-              "official": -14666603366.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 46115940.0,
-              "official": 46115947.0,
+              "official": null,
               "match": false
             },
             "fcf": {
               "input": -14712719300.0,
-              "official": -14712719313.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000877",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Sphere%20Corp."
           ]
         },
@@ -27352,7 +27346,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000877",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Sphere%20Corp."
           ]
         },
@@ -27442,15 +27435,15 @@
     {
       "symbol": "001440",
       "name": "Taihan Cable & Solution Co., Ltd.",
-      "previous_state": "insufficient",
+      "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 21500.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 750.6,
-      "fundamental_fingerprint": "7128fd14f10e88c0344509519b783d34785713a7e4dcee721e48d54c14a75688",
+      "fundamental_fingerprint": "03a31c6737a151140e2b3ae3182f8acde10735453c21478f040386630a003e70",
       "green_eligible": false,
       "checks": [
         {
@@ -27476,23 +27469,23 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 3636018215712.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 127648211330.0,
-              "official": 128613046536.0,
+              "official": null,
               "match": false
             },
             "eps": {
               "input": null,
-              "official": 453.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": -171279828160.0,
-              "official": -171279828165.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 160696532480.0,
@@ -27506,7 +27499,6 @@
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001418",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Taihan%20Cable%20%26%20Solution%20Co.%2C%20Ltd."
           ]
         },
@@ -27639,7 +27631,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001418",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Taihan%20Cable%20%26%20Solution%20Co.%2C%20Ltd."
           ]
         },
@@ -27732,12 +27723,12 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 111700.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 561.5,
-      "fundamental_fingerprint": "54751d628d922600c597e5bf41175c0b0fa74923d7093f4000b398501e294d56",
+      "fundamental_fingerprint": "0723c3ee3f8b1edd57ef41a939642d42c8064d14e46bb0c620e7799adb65f6ac",
       "green_eligible": false,
       "checks": [
         {
@@ -27763,37 +27754,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 341670161923.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 17939051930.0,
-              "official": 17939051891.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": 412.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 28370862450.0,
-              "official": 28370862455.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 5037590820.0,
-              "official": 5037590836.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": 23333271630.0,
-              "official": 23333271619.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000411",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=SPG%20Co.%2C%20Ltd."
           ]
         },
@@ -27934,7 +27924,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000411",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=SPG%20Co.%2C%20Ltd."
           ]
         },
@@ -28027,12 +28016,12 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 8470.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": null,
-      "fundamental_fingerprint": "50fd9b563a0ce0215f5de578c43cde4aaf5576485b54a08103cefc738b6fe4d6",
+      "fundamental_fingerprint": "6e7ca9831fad24db93b3a4fdedb785ebd6ebdb4b21f99ebb610f0a368686efc1",
       "green_eligible": false,
       "checks": [
         {
@@ -28058,37 +28047,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 771217330234.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 6086860540.0,
-              "official": 6086860721.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": 314.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 6497984710.0,
-              "official": 6497984719.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 372902270.0,
-              "official": 372902271.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": 6125082440.0,
-              "official": 6125082448.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814002876",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=HancomWITH%20Inc."
           ]
         },
@@ -28229,7 +28217,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814002876",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=HancomWITH%20Inc."
           ]
         },
@@ -28322,12 +28309,12 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 9320.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 536.0,
-      "fundamental_fingerprint": "716a953cdd28100227c9450b87a4325f8f26f450e54951ac963f4c33f7a94995",
+      "fundamental_fingerprint": "0c315a9aa490914cb00f4f358af06df7a87a6fcf85125ebbfbc539f4be415f21",
       "green_eligible": false,
       "checks": [
         {
@@ -28353,13 +28340,13 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 367389147993.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": -19626670480.0,
-              "official": -19626671175.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
@@ -28368,22 +28355,21 @@
             },
             "cfo": {
               "input": 5456325210.0,
-              "official": 5456325212.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 22059925980.0,
-              "official": 22059925984.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": -16603600770.0,
-              "official": -16603600772.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000826",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=SFA%20Semicon%20Co.%2C%20Ltd."
           ]
         },
@@ -28516,7 +28502,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000826",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=SFA%20Semicon%20Co.%2C%20Ltd."
           ]
         },
@@ -28606,15 +28591,15 @@
     {
       "symbol": "062040",
       "name": "Sanil Electric Co., Ltd.",
-      "previous_state": "conditional",
-      "state": "conditional",
+      "previous_state": "insufficient",
+      "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 141300.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 9471.0,
-      "fundamental_fingerprint": "621de627e77568e5609a60ed99dba84685345f602af7aa8972dadbca5447dde6",
+      "fundamental_fingerprint": "e10e2e50007d20b576ae189ecaea09fd899c9ea35f67f5388f4b2799816d1278",
       "green_eligible": false,
       "checks": [
         {
@@ -28640,37 +28625,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 501946220880.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 178634181200.0,
-              "official": 178634181593.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": 4791.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 115453741400.0,
-              "official": 115453741409.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 16460563580.0,
-              "official": 16460563586.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": 98993177820.0,
-              "official": 98993177823.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260403003697",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Sanil%20Electric%20Co.%2C%20Ltd."
           ]
         },
@@ -28803,7 +28787,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260403003697",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Sanil%20Electric%20Co.%2C%20Ltd."
           ]
         },
@@ -28896,12 +28879,12 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 8870.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": null,
-      "fundamental_fingerprint": "884772b0f296f36b3982fe7cd3390975dc0bd4a1fdf69edc543d7b9dc2a60477",
+      "fundamental_fingerprint": "2c452890006c1bc2831ed1a36ecad4b128b5be52d11d5c880543cd16fd1d3226",
       "green_eligible": false,
       "checks": [
         {
@@ -28927,23 +28910,23 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 67603200088.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 10362052660.0,
-              "official": 10357738081.0,
+              "official": null,
               "match": false
             },
             "eps": {
               "input": null,
-              "official": 66.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 1562108050.0,
-              "official": 1562108057.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 737779350.0,
@@ -28957,7 +28940,6 @@
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320001370",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=ATON%20Inc."
           ]
         },
@@ -29090,7 +29072,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320001370",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=ATON%20Inc."
           ]
         },
@@ -29183,12 +29164,12 @@
       "previous_state": "insufficient",
       "state": "insufficient",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 71100.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 4111.6665,
-      "fundamental_fingerprint": "09b2ccd86698c88feca8ca5e79fab09f5eacf98912472688e7fe6c60c2f77c57",
+      "fundamental_fingerprint": "7b4b520f859a994db30d619c6c0c5e76624ac03e3b4dcb2fa4342dc47880e397",
       "green_eligible": false,
       "checks": [
         {
@@ -29214,37 +29195,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 66026746277.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 80123450.0,
-              "official": 80123746.0,
+              "official": null,
               "match": false
             },
             "eps": {
               "input": null,
-              "official": 715.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": -4034653160.0,
-              "official": -4034653160.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 3428573570.0,
-              "official": 3428573575.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "fcf": {
               "input": -7463226730.0,
-              "official": -7463226735.0,
-              "match": true
+              "official": null,
+              "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316001681",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Exicon%20Co.%2C%20Ltd."
           ]
         },
@@ -29385,7 +29365,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316001681",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=Exicon%20Co.%2C%20Ltd."
           ]
         },
@@ -29475,15 +29454,15 @@
     {
       "symbol": "456010",
       "name": "ICTK Co., Ltd.",
-      "previous_state": "insufficient",
-      "state": "insufficient",
+      "previous_state": "avoid",
+      "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 28400.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": null,
-      "fundamental_fingerprint": "331250f52e132f856461235bd687f017f64a81b472b038ef5925c33937335cd0",
+      "fundamental_fingerprint": "d2c54efe9d2f141a9ef6d62816b27fd863b20e687582a62381d70848bec2fd92",
       "green_eligible": false,
       "checks": [
         {
@@ -29509,37 +29488,36 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 4020136626.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": -8864162030.0,
-              "official": -8864162135.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": -499.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": -2944120780.0,
-              "official": -2944120783.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 1902410000.0,
-              "official": 1902410720.0,
+              "official": null,
               "match": false
             },
             "fcf": {
               "input": -4846530780.0,
-              "official": -4846531503.0,
+              "official": null,
               "match": false
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000522",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=ICTK%20Co.%2C%20Ltd."
           ]
         },
@@ -29672,7 +29650,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000522",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=ICTK%20Co.%2C%20Ltd."
           ]
         },
@@ -29765,12 +29742,12 @@
       "previous_state": "avoid",
       "state": "avoid",
       "version": "strict-green-1.0",
-      "reviewed_at": "2026-12-31T15:21:06.042918+00:00",
+      "reviewed_at": "2026-12-31T15:45:26.487031+00:00",
       "source_generated_at": "2026-12-31T15:17:32.932650+00:00",
       "input_price": 45350.0,
       "input_price_session": "2026-12-30",
       "input_forecast_eps": 3132.0,
-      "fundamental_fingerprint": "2a0e76a260a92bfc9bc6577bacf3f5c98b9b3725ee521ec1499493666e69ff66",
+      "fundamental_fingerprint": "5306d620e78b2e8d00e6b3286fdefbbb3a3b09b203564d3916a70cb9c328a9d8",
       "green_eligible": false,
       "checks": [
         {
@@ -29796,23 +29773,23 @@
           "values": {
             "revenue": {
               "input": null,
-              "official": 258497722389.0,
+              "official": null,
               "match": false
             },
             "operating_income": {
               "input": 25962619140.0,
-              "official": 25962618716.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "eps": {
               "input": null,
-              "official": 1959.0,
+              "official": null,
               "match": false
             },
             "cfo": {
               "input": 8185200710.0,
-              "official": 8185200713.0,
-              "match": true
+              "official": null,
+              "match": false
             },
             "capex": {
               "input": 36883713490.0,
@@ -29826,7 +29803,6 @@
             }
           },
           "source_urls": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000683",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=TLB%20Co.%2C%20Ltd"
           ]
         },
@@ -29959,7 +29935,6 @@
           "meaning": "매출·이익·투자 후 현금을 원문과 비교",
           "reason": "매출·영업이익·희석 EPS·CFO·CAPEX·FCF 전체가 같은 기준으로 확인되어야 해요.",
           "sources": [
-            "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000683",
             "https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=TLB%20Co.%2C%20Ltd"
           ]
         },
@@ -30049,8 +30024,8 @@
   ],
   "missing_counts": {
     "핵심 실적 공식 대조": 104,
-    "3년 이익의 현금화": 104,
-    "매출채권·재고 점검": 104,
+    "3년 이익의 현금화": 88,
+    "매출채권·재고 점검": 95,
     "이익 지속성·일회성 손익": 104,
     "차입금 만기·상환 여력": 104,
     "성장 원인·고객·경쟁력": 104,
