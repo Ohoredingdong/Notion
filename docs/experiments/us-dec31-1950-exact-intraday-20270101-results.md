@@ -366,3 +366,7 @@ Original job aggregate:
   "new_model_trials": 0
 }
 ```
+
+## Durable archive verification — follow-up in same run
+
+Actions 53036530347, job 164225434567 completed successfully. Verified original ZIP SHA256 82074bbc15ef098c316ae7498189d495adf4ff14b21d40fb3f5e500a420b0d8e, 12 original records, 72 probability vectors, 72 exact intraday bars, six matrices, 18 direction metrics, 12 probability losses. Readback of research tree at b6648f22c2eaf78aff1f9e5cf639f75a5c437428 confirms retained `docs/experiments/evidence/us-exact-result-18358078679.zip`, 46574 bytes, Git blob 1433343950576e18a4fd91f8c4631258809ab8f9. This is research-only preservation, not a second sample or operational score. No usefulness notification.
