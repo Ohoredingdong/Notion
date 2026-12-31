@@ -1,0 +1,85 @@
+name: Research preserve rejected forecast 18354531244
+on:
+  push:
+    branches: [research/recent-daily-model-20261110]
+    paths: [.github/workflows/research-freeze-18354531244.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  evidence:
+    if: github.repository == 'Ohoredingdong/Notion' && github.ref == 'refs/heads/research/recent-daily-model-20261110'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Verify immutable prefixes, freeze and classify rejected records without market results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          p=docs/experiments/evidence/rejected-18354531244-original.zip
+          m=docs/experiments/rejected-53024484714-freeze-20270101.md
+          test ! -e "$p"
+          test ! -e "$m"
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/18354531244/zip > "$p"
+          python - "$p" "$m" <<'PY'
+          import json,sys,hashlib,zipfile,math
+          from pathlib import Path
+          from datetime import datetime,timezone
+          from collections import Counter
+          p,m=map(Path,sys.argv[1:])
+          b=p.read_bytes()
+          assert len(b)==6475709 and hashlib.sha256(b).hexdigest()=='dbd84d13dd7a5cea17e803d8415a970bbb8c0eda0cd2f259fbac14e396de0558'
+          def ts(s): return datetime.fromisoformat(s.replace('Z','+00:00'))
+          def key(r): return (r['symbol'],r['market'],r['mode'],ts(r['target']['start']),ts(r['target']['end']))
+          def overlap(a,b): return a[:3]==b[:3] and a[3]<b[4] and b[3]<a[4]
+          def read(z,n):
+              names=[x for x in z.namelist() if x.rsplit('/',1)[-1]==n]
+              assert len(names)==1
+              return z.read(names[0])
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              prefixes=[('ledger',1226,'772997e626f93f3b61f9d175dafb896cfe714e47'),('outcomes',1168,'6639521d9a2adf27f4dfbebc3c417b4fde5460fa'),('learning-events',1051,'ba61549030d51bf11cff0acf496f02b7c98c38d6'),('attempts',6744,'31e67864d78bd20af82a5f9b307d3a69e2602cc1'),('deliveries',171,'b6e0bd04eae4ed33cb2f8b494caceb5ae82b718e')]
+              for n,c,h in prefixes:
+                  raw=b''.join(read(z,'stock-forecast-'+n+'.jsonl').splitlines(keepends=True)[:c])
+                  assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==h
+              allrows=[json.loads(l) for l in read(z,'stock-forecast-ledger.jsonl').splitlines()]
+              base=allrows[:1226]; rows=allrows[1226:]; assert len(rows)==20
+              assert len({r['id'] for r in allrows})==len(allrows)
+              keys=[key(r) for r in base if r.get('target')]
+              prior=[]
+              reviewed=0
+              for f in sorted(p.parent.glob('rejected-*-original.zip')):
+                  if f==p: continue
+                  with zipfile.ZipFile(f) as old:
+                      names=[n for n in old.namelist() if n.rsplit('/',1)[-1]=='stock-forecast-ledger.jsonl']
+                      if len(names)!=1: continue
+                      reviewed+=1
+                      prior.extend((key(r),ts(r['issued_at'])) for l in old.read(names[0]).splitlines()[1226:] if (r:=json.loads(l)).get('target'))
+              cutoff=ts('2026-12-31T19:23:42Z')
+              assert cutoff<ts('2026-12-31T19:48:22Z')
+              report=[]
+              for r in rows:
+                  k=key(r); issue=ts(r['issued_at'])
+                  assert ts(r['trained_through'])<=ts(r['calibrated_through'])<=ts(r['observed_until'])<=ts(r['received_at'])<=issue<=cutoff and issue<k[3]<k[4]
+                  assert float(r['neutral_band_pct'])>0
+                  vectors={'active':r['probabilities'],'frequency':r['frozen_baseline_probabilities'],'adaptive':r['online_learning']['challenger_probabilities']}
+                  for n in ('movement_then_direction','balanced_linear','balanced_nonlinear'): vectors[n]=r['directional_specialists']['candidates'][n]['probabilities']
+                  for v in vectors.values():
+                      assert set(v)=={'up','down','flat'} and all(math.isfinite(x) and 0<=x<=1 for x in v.values()) and abs(sum(v.values())-1)<1e-8
+                  assert max(vectors['active'],key=vectors['active'].get)==r['direction']
+                  duplicate=any(overlap(k,x) for x in keys) or any(overlap(k,x) and t<=issue for x,t in prior)
+                  report.append({'id':r['id'],'symbol':r['symbol'],'market':r['market'],'mode':r['mode'],'start':r['target']['start'],'end':r['target']['end'],'issued_at':r['issued_at'],'direction':r['direction'],'band':r['neutral_band_pct'],'uncertain':r['directional_signal']['uncertain'],'overlap_with_reviewed_history':duplicate,'archive_before_target':cutoff<k[3],'target_mature_at_inspection':k[4]<=ts('2026-12-31T19:48:22Z')})
+              summary=Counter((r['market'],r['mode'],r['overlap_with_reviewed_history']) for r in report)
+          payload={'original_sha256':hashlib.sha256(b).hexdigest(),'rows':report,'reviewed_archive_count':reviewed,'archive_created_at':cutoff.isoformat(),'group_counts':[{'market':a,'mode':b,'overlap':c,'count':n} for (a,b,c),n in sorted(summary.items())],'scores_added':0,'model_trials':0,'production_published':False,'human_receipt':False}
+          m.write_text("# Rejected run 53024484714 — frozen research evidence only\n\nPinned main 6be480d6b545376fad674feeec1029f64d9ff2e2; run head aa62ba2be4ea18fdccc97b89aeffbf107ed6095e. Archive 18354531244 created 2026-12-31T19:23:42Z. Actual forecast job 164185490737 staged 20 forecasts and 20 learning updates but failed atomic publication with Invalid stored daily price series. Recovery 53024808543 explicitly declined retry; dependent evidence audit skipped; substantive audit 53020845121 confirms 423/1051, 0/40 group gates; 53021463336 fails integrity. Core Dec8, five immutable stream prefixes match. Chart 3835618 unchanged, 471800 only unavailable/zero bars/ValueError. Public Dec30 OHLC 29900/34300/29150/30950 matches Investing/MK; distinct session volume scopes, no authenticated upstream trace (https://kr.investing.com/equities/al-robot-co.ltd.-historical-data ; https://stock.mk.co.kr/price/foreigner/KR7471800003). No market outcomes retrieved for this archive, no learning credit, no model trial or main publication. Earlier December31 exact intraday result artifact 18349216402 is now byte-verified from research commit 17bb295e1df329f6339aa46327435b2473631a8f: 46592 bytes SHA256 aa6bafee54d29fe4957f8eb442e582e3a344bc22c8eaebff3cbb6c77a392f004; independently decoded and hashed using SHA256 implementation tested against abc. November artifact 13750188846 accessible via fixed commit 26728937ccf5e9b8e2da5d36bdb39729e417f070 even though current branch path returns 404, independently verified 425660 bytes SHA256 f8f4592b3437a368377418d926797b519cc6bf943c238dd2ffdf6e13ff176077. Both previously scored cohorts remain consumed. KRX Jan4 opens 10 KST (https://www.kif.re.kr/KIF/Publication/OthersDetail.aspx?ControlNo=371144); NYSE Jan1 holiday (https://www.nyse.com/trade/hours-calendars). US Dec31 session not closed at inspection. No actual receipt, executable quotes, after-cost edge or untouched confirmation. No usefulness alert.\n\n" + '```json\n'+json.dumps(payload,indent=2,allow_nan=False)+'\n```\n',encoding='utf-8')
+          print(json.dumps(payload,allow_nan=False))
+          PY
+          git add -- "$p" "$m"
+          test "$(git diff --cached --name-only | sort)" = "$(printf '%s\n' "$p" "$m" | sort)"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Preserve rejected forecast 18354531244 and classify overlaps'
+          git push origin HEAD:refs/heads/research/recent-daily-model-20261110
