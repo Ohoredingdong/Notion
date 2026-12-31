@@ -1,6 +1,6 @@
 # 기업 가치 레이더 · 자동 후보 조사 보고서
 
-- 계산일: 2026-12-31T19:47:39.981944+09:00
+- 계산일: 2027-01-01T05:34:17.111070+09:00
 - 수집 규모: 10개 고정 관심종목 (전체 시장 스크리닝 아님)
 - 건강 상태: warning / 이상치 0개 / 품질 경고 10개
 - 주의: 현재 기업 재무자료에 비공식 Yahoo Finance 보조자료가 포함됩니다.
@@ -35,8 +35,8 @@
 
 ## 자동 수집 뉴스 제목 (원문 확인 필요)
 - [미국 증시 정상 개장, 채권은 왜 먼저 닫힐까요? - 네이버 프리미엄콘텐츠](https://news.google.com/rss/articles/CBMikAFBVV95cUxNTUxvU2ZzbWMzWFEwV242azBLNGstT2g4R2tCbTVCeF9nZ20tOXdNQlJmUzdxdDEzOG9hSmdYRnQtalRxTk5yNkdjTDdxRUZpVENEVVhrNXhQeVlNcTY2Q04xRXVjTlRfQ0pVSHlDUHpKQzFnNktWS2FTYXdSN1M1dklXTGR5b0MtVTJLTm5JTFc?oc=5)
-- [2027년 한미 증시 전망 '극과 극'…새해 방향 가를 'AI·금리' - 프라임경제](https://news.google.com/rss/articles/CBMickFVX3lxTE9TM3BVZm9GR2xKRHpBbnppbTFLNWtGbFhUMllqeDR6MXp0cVMtaTVpbWxzWWFXRnNJRURYZ1pXM0JVNjlqWDZGalZUZEhZWE10Uno2a3ZxdVRiZkR3ZjhEaUtMbWtMQjZ2ZGxZMlRsRHRaUQ?oc=5)
-- [(경제 PICK) 엔비디아 턱밑까지 따라온 구글…삼성전자·SK하이닉스에 새로운 HBM 특수 오나 - 데일리25](https://news.google.com/rss/articles/CBMibkFVX3lxTFAzLUFzdTQwNWNienN2M0lZTUU5RlEwNmFTRnltMFpseHRuUWs1dUZzelFsVmRQSjJOY1ZfSG1mSVJZZkw4dm1mY1Zsdmt2emdxczZqbTF4Z1labkp2bTRFcHp0endmaGVfcWcySHVn?oc=5)
+- [(오늘의 경제뉴스) 새해 코스피 7,500이냐 4,000이냐…반등 좌우 3대 변수 - 뉴스버스](https://news.google.com/rss/articles/CBMiakFVX3lxTE1OQ3psRlhhVk5Eek9ZcDJSMnE0VXFwU2E3dTRZMEs4NENhRW1DSlRYR1RzemJXSzlXamVZMXlwZ3VJQ3IwYmlEYXZDaWx5OHVCR0FSWEU1eUpHbmMyNGRQRWdiZlpiZmFDOGfSAW5BVV95cUxOb0RyR2kxU2pwOHZHRTY1NTlDTWhOd19OTTNkcmEtMkttaVUyNEpuNW1tNUNnaG85dzZNNl9LOXFxQzJXTWpaazFGc21tVFl3M1ExdTJkRGlfWFl4QVAxZU9KQlp4TzBSQkhBenZpdw?oc=5)
+- [(테크 2027) 엔비디아 ‘독주 체제’ 깨지나 - IT조선](https://news.google.com/rss/articles/CBMicEFVX3lxTE5RQ01xazhtWERrMDRBQ0VjeDhwNnRZU1hQM3VINVp0V3psdmhRdVVjdXM4R0EwMGxvc3lhQjBCZllZLWRvNmswTmI5Z1VmYUNBZm5UZmI1QVcwamJSQnRscEZEVGRxazRHS3NoUVBYclLSAXRBVV95cUxNdjRJbHZOanY5U1piNkdvVzRFWVVLb2N6TEdVVldJTnpWekNFZS1ySERpSE1xLXd0ZjdGa21qaHZQZ1RMMEVTMnJ6Nm52NFdvUzYyMlVDUWR1d0ZOemVmZi1TU2d4cmNMQVZPYzJnU0owSkkweQ?oc=5)
 - [삼성전자·SK하이닉스 내년 대박?…구글 AI칩 증산에 ‘HBM 새 특수’ 기대 - 경북매일](https://news.google.com/rss/articles/CBMiWkFVX3lxTE00bHBlTWRUcGI5Y3dfeWh2OF9iTmJKc1VEN0RjX1FhV2RzM0M2WFZsVERtVXRKX3ZlaTJ4czZ3c2VlLW56aU1DZWUzTVZkNmR0WVNVOS11RDNwdw?oc=5)
 
 ## 계산과 검증 한계
