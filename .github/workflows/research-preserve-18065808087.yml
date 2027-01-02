@@ -1,0 +1,88 @@
+name: Research preserve rejected US intraday evidence 18065808087
+on:
+  push:
+    branches: [research/recent-daily-model-20261110]
+    paths: [.github/workflows/research-preserve-18065808087.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  preserve:
+    if: github.repository == 'Ohoredingdong/Notion' && github.ref == 'refs/heads/research/recent-daily-model-20261110'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Retain and independently verify original rejected stage only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          dest=docs/experiments/evidence/rejected-18065808087-original.zip
+          report=docs/experiments/rejected-52334674053-us-intraday-freeze-20261229.md
+          test ! -e "$dest" && test ! -e "$report"
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/18065808087/zip > "$dest"
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/18026052918/zip > /tmp/reference-18026052918.zip
+          python - "$dest" "$report" <<'PY'
+          import sys, hashlib, zipfile, json, math, collections
+          from datetime import datetime
+          from pathlib import Path
+          p, report = map(Path, sys.argv[1:])
+          def load(path, size, digest):
+              b = path.read_bytes()
+              assert len(b) == size and hashlib.sha256(b).hexdigest() == digest
+              z = zipfile.ZipFile(path)
+              assert z.testzip() is None
+              return z
+          a = load(p, 6165190, 'b81578cc85964bbb37178398b488eb4a7e52f63f622251ce09c3f61e6e1797fa')
+          b = load(Path('/tmp/reference-18026052918.zip'), 6634443, '9f2280f6bffcd390bb4a6a33595bd218d4b3ddeb23fa877d581424d98904f9a2')
+          def raw(z, f): return z.read('stock-forecast-'+f+'.jsonl').splitlines(keepends=True)
+          def read(z, f): return [json.loads(x) for x in raw(z,f)]
+          def blob(x): return hashlib.sha1(b'blob '+str(len(x)).encode()+b'\0'+x).hexdigest()
+          for f,n,h in [('ledger',1226,'772997e626f93f3b61f9d175dafb896cfe714e47'),('outcomes',1168,'6639521d9a2adf27f4dfbebc3c417b4fde5460fa'),('learning-events',1051,'ba61549030d51bf11cff0acf496f02b7c98c38d6'),('attempts',6744,'31e67864d78bd20af82a5f9b307d3a69e2602cc1'),('deliveries',171,'b6e0bd04eae4ed33cb2f8b494caceb5ae82b718e')]:
+              assert blob(b''.join(raw(a,f)[:n])) == h
+          L,O,E,A,D=[read(a,f) for f in ['ledger','outcomes','learning-events','attempts','deliveries']]
+          assert (len(L),len(O),len(E),len(A),len(D)) == (1238,1188,1071,6784,171)
+          def ts(s): return datetime.fromisoformat(s.replace('Z','+00:00'))
+          def overlap(r,s):
+              return (r['market'],r['symbol'],r['mode'])==(s['market'],s['symbol'],s['mode']) and ts(r['target']['start'])<ts(s['target']['end']) and ts(s['target']['start'])<ts(r['target']['end'])
+          new = L[1226:]
+          assert hashlib.sha256(b''.join(raw(a,'ledger')[1226:])).hexdigest() == '28295bd3c23bbe034927afdf68cdc75c094f8859365c400bc464b0a5bfb5e0f4'
+          assert len({r['symbol'] for r in new}) == 12
+          assert not any(overlap(r,s) for r in new for s in L[:1226]+read(b,'ledger'))
+          for r in new:
+              assert r['market']=='US' and r['mode']=='intraday' and r['direction']=='flat'
+              assert ts(r['target']['start'])==ts('2026-12-28T16:45:00Z') and ts(r['target']['end'])==ts('2026-12-28T17:15:00Z')
+              assert ts(r['trained_through'])<=ts(r['calibrated_through'])<=ts(r['observed_until'])<=ts(r['received_at'])<=ts(r['issued_at'])<ts('2026-12-28T16:17:44Z')<ts(r['target']['start'])
+              assert ts(r['online_learning']['label_available_through'])<=ts(r['issued_at']) and not r['delivery_verified']
+              vs=[r['probabilities'],r['frozen_baseline_probabilities'],r['online_learning']['challenger_probabilities']]+[r['directional_specialists']['candidates'][k]['probabilities'] for k in ['movement_then_direction','balanced_linear','balanced_nonlinear']]
+              assert max(vs[0],key=vs[0].get)==r['direction']
+              assert all(set(v)=={'down','flat','up'} and all(math.isfinite(x) and 0<=x<=1 for x in v.values()) and abs(sum(v.values())-1)<1e-9 for v in vs)
+          assert sum(r['directional_signal']['uncertain'] for r in new)==8
+          prev={q['id']:q for q in read(b,'outcomes')[1168:]}
+          assert len(prev)==20 and set(prev)=={q['id'] for q in O[1168:]}
+          assert all(all(q[k]==prev[q['id']][k] for k in ['target_open','target_close','return_pct','actual','predicted','correct','brier_loss']) for q in O[1168:])
+          l={r['id']:r for r in L}; o={q['id']:q for q in O}
+          assert len(l)==len(L) and len(o)==len(O) and len({e['prediction_id'] for e in E})==1071
+          c=['down','flat','up']; m=[[0]*3 for _ in c]; loss=[]
+          for e in E[:1051]:
+              r=l[e['prediction_id']]; q=o[r['id']]
+              ret=100*(q['target_close']/q['target_open']-1)
+              actual='up' if ret>r['neutral_band_pct'] else 'down' if ret<-r['neutral_band_pct'] else 'flat'
+              pred=max(r['probabilities'],key=r['probabilities'].get)
+              br=sum((r['probabilities'][k]-(k==actual))**2 for k in c)
+              assert abs(ret-q['return_pct'])<1e-8 and actual==q['actual']==e['actual'] and pred==q['predicted'] and (actual==pred)==q['correct'] and abs(br-q['brier_loss'])<1e-8
+              assert ts(r['observed_until'])<=ts(r['received_at'])<=ts(r['issued_at'])<ts(r['target']['start'])<ts(r['target']['end'])<=ts(q['evaluated_at'])<=ts(e['learned_at'])
+              m[c.index(actual)][c.index(pred)]+=1; loss.append(br)
+          assert m==[[44,230,65],[55,341,53],[23,202,38]]
+          result={'artifact':18065808087,'source_run':52334674053,'reference_run':52237242746,'archive_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'crc_ok':True,'original_prefix_hashes_verified':5,'frozen_raw_lines_sha256':hashlib.sha256(b''.join(raw(a,'ledger')[1226:])).hexdigest(),'distinct_vs_reviewed_reference':12,'scope':'not exhaustive archive census; check earliest target and overlap before future scoring','vectors_checked':72,'frozen':[{k:r[k] for k in ['symbol','id','observed_until','received_at','issued_at','target','direction','neutral_band_pct','model_sha256','history_sha256','directional_signal']} for r in new],'published_matrix':m,'published_correct':423,'published_samples':1051,'published_brier':sum(loss)/len(loss),'staged_outcomes_repeated':20,'new_learning_credit':0,'new_model_trials':0}
+          report.write_text('# US intraday rejected archive preservation, December 29 KST\n\nPinned main b194b3ae6c4edd888e4aa32afcff35b90df75e70. Read acceptance policies, PR146/147 and recent research including Dec28 KR daily/intraday results. Latest forecast 52334674053 job 161862317484 passed research and UI, failed atomic publication Invalid stored daily price series; audit 52335047520 skipped, recovery 52335047651 job 161863592862 refused blind rerun. Last substantive independent audit 52259139983 job 161608448720 confirms 423/1051, 0/40 sample gates, 21 reissues, 22 overlaps, 56 missing, 76 untimely, 2695/6744 attempt calls, 4049 no calls. No exchange-authenticated prices, actual receipts, executable quotes, after-cost edge or untouched confirmation. Core files Dec8, 107 valid charts and 471800 unavailable; Dec28 public OHLC and differing volume already documented in chart-volume-scope-20261228-1240z.md. No new upstream failure trace. No repeated source probe or relaxation. Original ZIP downloaded and SHA/CRC checked locally before target end; this separate CI rechecks it and retains it. Twelve US intraday targets 16:45–17:15 UTC, all flat, eight uncertain; at initial check they were not mature. No result, publication or receipt asserted. 20 staged outcomes exactly repeat reference, not fresh learning; staged 434/1071 is uncommitted. Existing original 2520 historical/20 November shadow samples already used. No new recipe, retuning, production/monitor/policy change, or promotion. No utility notification.\n\n```json\n'+json.dumps(result,indent=2)+'\n```\n',encoding='utf-8')
+          print(json.dumps(result))
+          PY
+          git add -- "$dest" "$report"
+          test "$(git diff --cached --name-only | wc -l)" -eq 2
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Preserve original 18065808087 US intraday research archive'
+          git push origin HEAD:refs/heads/research/recent-daily-model-20261110

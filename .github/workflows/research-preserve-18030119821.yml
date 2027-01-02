@@ -1,0 +1,90 @@
+name: Research preserve matured window evidence 18030119821
+on:
+  push:
+    branches: [research/recent-daily-model-20261110]
+    paths: [.github/workflows/research-preserve-18030119821.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  preserve:
+    if: github.repository == 'Ohoredingdong/Notion' && github.ref == 'refs/heads/research/recent-daily-model-20261110'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Retain exact result bytes and independently verify frozen inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          dest=docs/experiments/evidence/kr-daily-exact-shadow-18030119821-original.zip
+          report=docs/experiments/kr-exact-shadow-18030119821-preservation.json
+          test ! -e "$dest" && test ! -e "$report"
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/18030119821/zip > "$dest"
+          python - "$dest" "$report" <<'PY'
+          import sys, json, zipfile, hashlib, math
+          from pathlib import Path
+          from datetime import datetime,timedelta
+          p,report=map(Path,sys.argv[1:])
+          def verified(p,digest):
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==digest
+              z=zipfile.ZipFile(p)
+              assert z.testzip() is None
+              return z
+          z=verified(p,'746c8e3dd0789ad797966f69b589dd4425766d66c5c2ebe99a2dbb3b3df00dce')
+          assert p.stat().st_size==32901
+          src=verified(Path('docs/experiments/evidence/rejected-17748447623-original.zip'),'6e301f0823fcd9bb7dadff0e8556d64d91727b8a3fa32fe9059582b821e3729a')
+          def read(z,name):
+              names=[n for n in z.namelist() if n.rsplit('/',1)[-1]==name]
+              assert len(names)==1
+              return z.read(names[0])
+          original={r['id']:r for l in read(src,'stock-forecast-ledger.jsonl').splitlines() if (r:=json.loads(l))}
+          frozen=json.loads(read(z,'frozen.json'))
+          results=json.loads(read(z,'results.json'))
+          prior=json.loads(read(z,'independent-check.json'))
+          C=['down','flat','up']
+          methods=['active','frequency','adaptive','movement_then_direction','balanced_linear','balanced_nonlinear']
+          mats={m:[[0]*3 for _ in C] for m in methods}
+          losses={m:[0.,0.] for m in methods}
+          assert len(frozen)==len(results)==8
+          assert len({x['record']['id'] for x in frozen})==8
+          for a,b in zip(frozen,results):
+              r=a['record']
+              assert r==original[r['id']]==b['record']
+              assert a['artifact']==b['artifact']==17748447623
+              v={'active':r['probabilities'],'frequency':r['frozen_baseline_probabilities'],'adaptive':r['online_learning']['challenger_probabilities']}
+              for m in methods[3:]: v[m]=r['directional_specialists']['candidates'][m]['probabilities']
+              assert v==a['vectors']==b['vectors']
+              start=datetime.fromisoformat(r['target']['start']);end=datetime.fromisoformat(r['target']['end'])
+              assert datetime.fromisoformat(r['observed_until'])<=datetime.fromisoformat(r['received_at'])<=datetime.fromisoformat(r['issued_at'])<start<end<=datetime.fromisoformat(b['received_at'])
+              assert b['status']=='observed_same_unofficial_provider' and len(b['bars'])==1
+              for i,x in enumerate(b['bars']):
+                  assert r['market']=='KR' and r['mode']=='daily' and x['session']=='2026-12-28'
+                  assert datetime.fromisoformat(x['start'])==start
+                  assert datetime.fromisoformat(x['end'])==end
+                  assert 0<x['low']<=min(x['open'],x['close'])<=max(x['open'],x['close'])<=x['high']
+              assert datetime.fromisoformat(b['bars'][-1]['end'])==end
+              ret=100*(b['bars'][-1]['close']-b['bars'][0]['open'])/b['bars'][0]['open']
+              band=r['neutral_band_pct']
+              actual='up' if ret>band else 'down' if ret<-band else 'flat'
+              assert abs(ret-b['return_pct'])<1e-9 and actual==b['actual']
+              for m,pv in v.items():
+                  assert set(pv)==set(C) and abs(sum(pv.values())-1)<1e-8 and all(math.isfinite(x) and 0<=x<=1 for x in pv.values())
+                  mats[m][C.index(actual)][C.index(max(C,key=pv.get))]+=1
+                  losses[m][0]+=sum((pv[c]-(c==actual))**2 for c in C)
+                  losses[m][1]-=math.log(max(pv[actual],1e-15))
+          for m in methods:
+              q=prior['cohorts']['17748447623']['methods'][m]
+              assert mats[m]==q['matrix']
+              assert abs(losses[m][0]-q['brier_sum'])<1e-9 and abs(losses[m][1]-q['logloss_sum'])<1e-9
+          assert prior['human_receipt'] is False and prior['production_published'] is False
+          report.write_text(json.dumps({'artifact':18030119821,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size,'crc_verified':True,'frozen_rows_exactly_equal_to_original':8,'vectors_checked':48,'bars_checked':8,'matrices_recomputed':mats,'loss_sums':losses,'source_scope':'same unofficial provider; not external exchange or receipt proof','new_targets_scored':0,'new_model_trials':0,'production_changes':0},indent=2)+'\n')
+          PY
+          git add -- "$dest" "$report"
+          test "$(git diff --cached --name-only | wc -l)" -eq 2
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Preserve exact matured research result archive 18030119821'
+          git push origin HEAD:refs/heads/research/recent-daily-model-20261110

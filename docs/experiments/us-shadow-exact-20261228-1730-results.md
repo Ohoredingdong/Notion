@@ -1,0 +1,25 @@
+# Exact matured US shadow evidence — 2026-12-28 17:30–18:00 UTC
+Recorded after Actions 52362167451 completed, 2026-12-28 18:51 UTC (2026-12-29 KST).
+Main pinned at run start: 714f08b4e90fc4f59be374e99ec5fee0aff0ab2f. Read-only research checkout: f96f4e76069ee90bd258d0edc9168237aade1f24. New branch commit 60d2e1801928e7b6a0478d7b328a15e58f57683f adds only the scoped exact-window workflow.
+No candidate recipe, fit, threshold, prior prediction, evaluation window, operating state, approval, delivery or other schedule changed. New model trials 0; no selection or promotion. The previously used 2,520 historical targets remain used.
+
+## Evidence and independent check
+Prior cohort source 18065808087 (16:45–17:15 UTC): Actions 52351915143, proof 18073122924, SHA256 93c7e61566d076b11614cb770cb6784070b888c1aacb22e978d17aa7e52ee07a. 12/12 observed; active/frequency/adaptive/cascade each 9/12, all 12 flat, all 3 actual rises missed; no actual down. Balanced linear 4/12, up hit 1/3, precision 1/3; balanced nonlinear 5/12, up hit 0/3. These are prior research results, not newly scored again.
+New cohort source 18069833168, SHA256 1d3372f09aa720fee28f0f0fe295ef7563ee50239397b124c5fb8cb86e5c27f7, created 17:03:55 UTC before target start. All 12 exact IDs selected by timestamp and source identity (not outcomes), no overlap with base ledger or prior archives 18026052918 and 18065808087. Actual 5-minute OHLC from the existing unofficial provider, six contiguous bars per symbol, same regular session; received 18:51 UTC after target end. Independent standard-library arithmetic verified exact boundaries, chronology, direction and return; 12/12 observed, zero unavailable, 9 direction-uncertain (not omitted), 72 frozen probability vectors. Proof Actions 52362167451 job 161956626063, artifact 18077448125 SHA256 ceb9cd99fa90c49669cb9282f37de4f4f749edd35ebb9027ddee28033011f3bd, expires 2027-01-27. Artifact upload verified; no claim of indefinite byte retention.
+Matrices actual rows and predicted columns [down,flat,up]. New cohort only, actual counts [3,8,1].
+
+| Method | Matrix | Hits | Down recall / precision | Up recall / precision | Brier | Log loss |
+|---|---|---|---|---|---|---|
+| active | [[0,3,0],[0,7,1],[0,1,0]] | 7/12 | 0/3 / undefined | 0/1 / 0/1 | .514113 | .884447 |
+| frequency | [[0,3,0],[0,8,0],[0,1,0]] | 8/12 | 0/3 / undefined | 0/1 / undefined | .486620 | .843518 |
+| adaptive | [[0,2,1],[0,7,1],[0,1,0]] | 7/12 | 0/3 / undefined | 0/1 / 0/2 | .509392 | .877741 |
+| movement_then_direction | [[0,3,0],[0,8,0],[0,1,0]] | 8/12 | 0/3 / undefined | 0/1 / undefined | .604088 | 1.009457 |
+| balanced_linear | [[1,1,1],[1,2,5],[0,1,0]] | 3/12 | 1/3 / 1/2 | 0/1 / 0/6 | .675776 | 1.110083 |
+| balanced_nonlinear | [[1,1,1],[1,5,2],[0,1,0]] | 6/12 | 1/3 / 1/2 | 0/1 / 0/3 | .584864 | .980683 |
+
+All six methods missed the one actual rise; active missed all three actual declines. Frequency and cascade higher accuracy is entirely flat. Balanced candidates captured one decline at cost of false calls and worsened probability errors; no bidirectional improvement. Per-symbol 1 target/1 date in this cohort, not 120/20. The two adjacent cohorts are not independent market regimes. No independent exchange feed, human receipt, executable quote, costs or trading simulation proof; these are rejected-publish shadow results, not operating ledger or live timing usefulness.
+
+## Operational diagnosis
+Latest observed core forecast Actions 52342807777 failed publish with `forecast_bundle_accuracy_audit_failed: Invalid stored daily price series` after research and screen tests. Independent audit 52343301783 skipped; bounded recovery 52343301913 logged retry=false, needs_diagnosis_not_blind_rerun. Main core generated 2026-12-08; ledger blob 772997e626f93f3b61f9d175dafb896cfe714e47 unchanged. Existing audit 423/1051 retained. Separate broad raw diagnostic of 1,092 observed/public-flag rows before overlap/reissue census (NOT accepted score) independently recalculated with 0 arithmetic and timestamp-order mismatches; matrix [[45,242,69],[60,354,57],[25,202,38]]. Do not add to accepted denominator. Attempts 6744 (2695 prediction attempts, 4049 no-call attempts; not distinct targets). No new operational learning admitted.
+Chart source 2026-12-28 12:40 UTC: 107 ok/1 unavailable, 471800 ValueError bars empty. KR indices date current, not a confirmed fix of missing symbol. External KRX-labeled public records give 12/28 OHLC 25300/29350/24800/26800, volume different (MK 1549427 at 15:32; AlphaSquare 1552174 at 15:58:35 explicitly after-hours). No certified exchange series or root source failure trace; no fabricated recovery. Sources https://stock.mk.co.kr/price/foreigner/KR7471800003 and https://alphasquare.co.kr/home/stock-information?code=471800 and https://kr.investing.com/equities/al-robot-co.ltd.-historical-data. No new collection repair made without new root-cause evidence.
+Decision: no timing-usefulness notification; no promotion. Maintain source evidence, prior errors, criteria and trial budget.

@@ -1,0 +1,85 @@
+name: Research preserve Dec29 US 1710 proof
+on:
+  push:
+    branches: [research/recent-daily-model-20261110]
+    paths: [.github/workflows/research-preserve-18167729165.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  preserve:
+    if: github.repository == 'Ohoredingdong/Notion' && github.ref == 'refs/heads/research/recent-daily-model-20261110'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Retain exact existing proof and independently verify raw archived rows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          proof=docs/experiments/evidence/us-exact-18167729165-proof.zip
+          report=docs/experiments/us-exact-18167729165-preservation.json
+          test ! -e "$proof" && test ! -e "$report"
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/18167729165/zip > "$proof"
+          python - "$proof" "$report" <<'PY'
+          import datetime, hashlib, json, math, sys, zipfile
+          from pathlib import Path
+          proof,report=map(Path,sys.argv[1:])
+          classes=['down','flat','up']
+          methods=['active','frequency','adaptive','movement_then_direction','balanced_linear','balanced_nonlinear']
+          ts=datetime.datetime.fromisoformat
+          def load(p,size,digest):
+              b=p.read_bytes()
+              assert len(b)==size and hashlib.sha256(b).hexdigest()==digest
+              z=zipfile.ZipFile(p)
+              assert z.testzip() is None
+              return z
+          def read(z,n):
+              files=[x for x in z.namelist() if x.rsplit('/',1)[-1]==n]
+              assert len(files)==1
+              return z.read(files[0])
+          def vec(r):
+              return dict(active=r['probabilities'],frequency=r['frozen_baseline_probabilities'],adaptive=r['online_learning']['challenger_probabilities'],**{m:r['directional_specialists']['candidates'][m]['probabilities'] for m in methods[3:]})
+          p=load(proof,46608,'0c075a058ab457d1fa5091fac1dd2acf8e61398150a2f02334e924a98cc0b772')
+          o=load(Path('docs/experiments/evidence/rejected-18162767988-original.zip'),6161375,'d310b88f4c0d26fa11130d3d53b673bc9a79ca197ca9f550bb81241d2afc5570')
+          prefixes=[('ledger',1226,'772997e626f93f3b61f9d175dafb896cfe714e47'),('outcomes',1168,'6639521d9a2adf27f4dfbebc3c417b4fde5460fa'),('learning-events',1051,'ba61549030d51bf11cff0acf496f02b7c98c38d6'),('attempts',6744,'31e67864d78bd20af82a5f9b307d3a69e2602cc1'),('deliveries',171,'b6e0bd04eae4ed33cb2f8b494caceb5ae82b718e')]
+          for f,k,h in prefixes:
+              b=b''.join(read(o,'stock-forecast-'+f+'.jsonl').splitlines(keepends=True)[:k])
+              assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==h
+          orig={r['id']:r for r in [json.loads(l) for l in read(o,'stock-forecast-ledger.jsonl').splitlines()][1226:]}
+          frozen=json.loads(read(p,'frozen.json')); results=json.loads(read(p,'results.json'))
+          recorded=json.loads(read(p,'independent-check.json'))['cohorts']['18162767988']
+          assert len(frozen)==len(results)==len({x['record']['id'] for x in frozen})==12
+          expected={r['id'] for r in orig.values() if r['market']=='US' and r['mode']=='intraday' and r['target']=={'start':'2026-12-29T17:10:00+00:00','end':'2026-12-29T17:40:00+00:00'}}
+          assert len(expected)==12 and expected=={x['record']['id'] for x in frozen}
+          mats={m:[[0]*3 for _ in classes] for m in methods}
+          br=dict.fromkeys(methods,0.); ll=br.copy()
+          for x,y in zip(frozen,results):
+              r=x['record']; assert r==orig[r['id']]==y['record'] and x['artifact']==y['artifact']==18162767988
+              v=vec(r); assert v==x['vectors']==y['vectors']
+              assert all(set(q)==set(classes) and all(math.isfinite(t) and 0<=t<=1 for t in q.values()) and abs(sum(q.values())-1)<1e-8 for q in v.values())
+              assert max(classes,key=v['active'].get)==r['direction']
+              assert ts(r['trained_through'])<=ts(r['calibrated_through'])<=ts(r['observed_until'])<=ts(r['received_at'])<=ts(r['issued_at'])<=ts('2026-12-29T16:41:00+00:00')<ts(r['target']['start'])<ts(r['target']['end'])<=ts(y['received_at'])
+              b=y['bars']; assert y['status']=='observed_same_unofficial_provider' and len(b)==6 and b[0]['start']==r['target']['start'] and b[-1]['end']==r['target']['end']
+              assert all(ts(t['end'])-ts(t['start'])==datetime.timedelta(minutes=5) and 0<t['low']<=min(t['open'],t['close'])<=max(t['open'],t['close'])<=t['high'] for t in b)
+              assert all(a['end']==bb['start'] for a,bb in zip(b,b[1:]))
+              ret=100*(b[-1]['close']/b[0]['open']-1); band=r['neutral_band_pct']; assert band>0
+              act='up' if ret>band else 'down' if ret<-band else 'flat'
+              assert act==y['actual'] and abs(ret-y['return_pct'])<1e-9
+              for m,q in v.items():
+                  pred=max(classes,key=q.get); mats[m][classes.index(act)][classes.index(pred)]+=1
+                  br[m]+=sum((q[c]-(c==act))**2 for c in classes); ll[m]-=math.log(max(q[act],1e-15))
+          for m in methods:
+              assert mats[m]==recorded['methods'][m]['matrix'] and abs(br[m]/12-recorded['methods'][m]['brier'])<1e-10 and abs(ll[m]/12-recorded['methods'][m]['logloss'])<1e-10
+          out={'recorded_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pinned_main':'3bb15969bfca974b038e2603c4ef43336cbed098','proof_artifact':18167729165,'proof_sha256':'0c075a058ab457d1fa5091fac1dd2acf8e61398150a2f02334e924a98cc0b772','original_artifact':18162767988,'verified_prefixes':5,'verified_existing_targets':12,'verified_vectors':72,'verified_bars':72,'matrices_down_flat_up':mats,'brier':{k:v/12 for k,v in br.items()},'logloss':{k:v/12 for k,v in ll.items()},'new_scoring_credit':0,'new_model_trials':0,'new_learning_credit':0,'production_published':False,'human_receipt':False,'timing_utility':'not_proven','scope':'archive retention and independent row arithmetic only; previously scored cohort, unofficial source; no new labels','operating_audit':52510840628,'latest_accuracy_failure':52583937011,'source_failure':'Invalid stored daily price series; original chart blob unchanged; no new upstream cause'}
+          report.write_text(json.dumps(out,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+          print(json.dumps(out,allow_nan=False))
+          PY
+          git add -- "$proof" "$report"
+          test "$(git diff --cached --name-only | wc -l)" -eq 2
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Retain Dec29 1710 US exact proof without new scoring credit'
+          git push origin HEAD:refs/heads/research/recent-daily-model-20261110

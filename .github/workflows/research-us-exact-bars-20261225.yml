@@ -1,0 +1,144 @@
+name: Research exact matured US shadow bars 20261225
+on:
+  push:
+    branches: [research/recent-daily-model-20261110]
+    paths: [.github/workflows/research-us-exact-bars-20261225.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b447d99faa9237aadcdbbb847b088d468d0f58b0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned existing source dependencies
+        run: pip install 'yfinance==0.2.66' 'exchange-calendars==4.13.1' 'scikit-learn==1.8.0' 'numpy>=2,<3' 'pandas>=2.2,<3' 'scipy>=1.11,<2'
+      - name: Read-only exact archive and interval recovery (no model training)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import os, json, hashlib, zipfile, io, requests, math
+          from pathlib import Path
+          from datetime import datetime, timezone
+          from collections import defaultdict
+          import pandas as pd
+          from stock_forecast_sources import history
+          from stock_forecast_model import normalise_history
+          OUT=Path('/tmp/us-exact-proof'); OUT.mkdir()
+          C=['down','flat','up']
+          def ts(s): return pd.Timestamp(s)
+          def now(): return datetime.now(timezone.utc).isoformat()
+          def key(r): return (r['symbol'],r['market'],r['mode'],ts(r['target']['start']),ts(r['target']['end']))
+          def overlaps(a,b): return a[:3]==b[:3] and a[3]<b[4] and b[3]<a[4]
+          base=Path('stock-forecast-ledger.jsonl').read_bytes()
+          assert hashlib.sha1(b'blob '+str(len(base)).encode()+b'\0'+base).hexdigest()=='772997e626f93f3b61f9d175dafb896cfe714e47'
+          basekeys=[key(r) for l in base.splitlines() if (r:=json.loads(l)).get('target')]
+          archives=[(17778869679,'cf4293743c3bcd37d43095814b1d6ca164ac25a3a7a202ada6971d32f1cd8172',{'AAPL','AMZN','DOCS','EXLS','FN','META','MSFT','NVDA','ON','TSLA','^GSPC','^IXIC'})]
+          rows=[]
+          for aid,digest,expected in archives:
+              try:
+                  response=requests.get(f'https://api.github.com/repos/Ohoredingdong/Notion/actions/artifacts/{aid}/zip',headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'},timeout=40)
+                  assert response.status_code==200 and hashlib.sha256(response.content).hexdigest()==digest
+                  z=zipfile.ZipFile(io.BytesIO(response.content)); assert z.testzip() is None
+                  names=[n for n in z.namelist() if n.rsplit('/',1)[-1]=='stock-forecast-ledger.jsonl']; assert len(names)==1
+                  raw=z.read(names[0]); assert raw.startswith(base)
+                  appended=[json.loads(l) for l in raw[len(base):].splitlines()]
+                  chosen=appended
+                  assert len(chosen)==12 and {r['symbol'] for r in chosen}==expected and len({r['id'] for r in chosen})==12
+              except Exception as e:
+                  raise RuntimeError('archive_integrity_or_access_failed:'+type(e).__name__) from None
+              for r in chosen:
+                  k=key(r); assert k[1:3]==('US','intraday') and k[3]==ts('2026-12-24T15:45:00Z') and k[4]==ts('2026-12-24T16:15:00Z') and (k[4]-k[3]).total_seconds()==1800
+                  assert ts(r['observed_until'])<=ts(r['received_at'])<=ts(r['issued_at'])<k[3]<k[4]<ts(now())
+                  assert float(r['neutral_band_pct'])>0
+                  assert not any(overlaps(k,b) for b in basekeys+[key(x['record']) for x in rows])
+                  p={'active':r['probabilities'],'frequency':r['frozen_baseline_probabilities'],'adaptive':r['online_learning']['challenger_probabilities']}
+                  for n in ('movement_then_direction','balanced_linear','balanced_nonlinear'): p[n]=r['directional_specialists']['candidates'][n]['probabilities']
+                  for v in p.values(): assert set(v)==set(C) and all(math.isfinite(v[c]) and 0<=v[c]<=1 for c in C) and abs(sum(v.values())-1)<1e-8
+                  assert max(C,key=r['probabilities'].get)==r['direction']
+                  rows.append({'artifact':aid,'record':r,'vectors':p,'status':'unavailable'})
+          assert len(rows)==12
+          (OUT/'frozen.json').write_text(json.dumps(rows,allow_nan=False))
+          for symbol in sorted({x['record']['symbol'] for x in rows}):
+              group=[x for x in rows if x['record']['symbol']==symbol]
+              try:
+                  frame=history(symbol,'intraday'); receipt=now()
+                  bars=normalise_history(frame,'US','intraday',receipt)
+                  for x in group:
+                      r=x['record']; a,b=key(r)[3:]; seg=bars[(bars.start>=a)&(bars.end<=b)].sort_values('start')
+                      x['received_at']=receipt
+                      if list(seg.start)!=list(pd.date_range(a,periods=6,freq='5min')) or len(seg)!=6 or seg.session.nunique()!=1:
+                          x['reason']='exact_six_bars_not_available'; continue
+                      x['bars']=[{**{k:float(y[k]) for k in ('open','high','low','close')},'start':y['start'].isoformat(),'end':y['end'].isoformat(),'session':y['session']} for _,y in seg.iterrows()]
+                      ret=(x['bars'][-1]['close']/x['bars'][0]['open']-1)*100
+                      band=r['neutral_band_pct']; actual='up' if ret>band else 'down' if ret<-band else 'flat'
+                      x.update(status='observed_same_unofficial_provider',actual=actual,return_pct=ret)
+              except Exception as e:
+                  for x in group:
+                      if x['status']=='unavailable': x['reason']=type(e).__name__
+              print(symbol,[(x['artifact'],x['status'],x.get('reason')) for x in group])
+          (OUT/'results.json').write_text(json.dumps(rows,allow_nan=False))
+          
+          PY
+      - name: Independent exact-window arithmetic and confusion matrices
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          from datetime import datetime,timedelta
+          p=Path('/tmp/us-exact-proof')
+          a=json.loads((p/'frozen.json').read_text()); b=json.loads((p/'results.json').read_text())
+          assert len(a)==len(b)==12
+          classes=['down','flat','up']; report={}
+          for x,y in zip(a,b):
+              assert x['record']==y['record'] and x['vectors']==y['vectors'] and x['artifact']==y['artifact']
+              r=x['record']; k=str(x['artifact']); q=report.setdefault(k,{'targets':0,'observed':0,'unavailable':0,'methods':{}})
+              q['targets']+=1
+              if y['status']!='observed_same_unofficial_provider': q['unavailable']+=1; continue
+              bars=y['bars']; start=datetime.fromisoformat(r['target']['start']); end=datetime.fromisoformat(r['target']['end'])
+              assert len(bars)==6 and datetime.fromisoformat(y['received_at'])>=end
+              for i,z in enumerate(bars):
+                  assert datetime.fromisoformat(z['start'])==start+timedelta(minutes=5*i)
+                  assert datetime.fromisoformat(z['end'])==start+timedelta(minutes=5*(i+1))
+                  assert 0<z['low']<=min(z['open'],z['close'])<=max(z['open'],z['close'])<=z['high']
+              assert datetime.fromisoformat(bars[-1]['end'])==end
+              ret=100*(bars[-1]['close']-bars[0]['open'])/bars[0]['open']; band=r['neutral_band_pct']
+              actual='up' if ret>band else 'down' if ret<-band else 'flat'
+              assert actual==y['actual'] and abs(ret-y['return_pct'])<1e-9
+              q['observed']+=1
+              for n,v in x['vectors'].items():
+                  m=q['methods'].setdefault(n,{'matrix':[[0]*3 for _ in classes],'brier_sum':0,'logloss_sum':0})
+                  j=classes.index(max(classes,key=v.get)); i=classes.index(actual)
+                  m['matrix'][i][j]+=1
+                  m['brier_sum']+=sum((v[c]-(c==actual))**2 for c in classes)
+                  m['logloss_sum']-=math.log(max(v[actual],1e-15))
+          for q in report.values():
+              for m in q['methods'].values():
+                  z=m['matrix']; n=q['observed'];m['correct']=sum(z[i][i] for i in range(3));m['accuracy']=m['correct']/n;m['brier']=m['brier_sum']/n;m['logloss']=m['logloss_sum']/n
+                  m['directions']={}
+                  for i,c in enumerate(classes):
+                      actual=sum(z[i]);calls=sum(row[i] for row in z);hit=z[i][i]
+                      m['directions'][c]={'actual':actual,'calls':calls,'hits':hit,'missed':actual-hit,'false_calls':calls-hit,'recall':hit/actual if actual else None,'precision':hit/calls if calls else None}
+                  m['balanced_accuracy']=sum(v['recall'] for v in m['directions'].values())/3 if all(v['recall'] is not None for v in m['directions'].values()) else None
+          out={'status':'research_only_not_external_verification','cohorts':report,'human_receipt':False,'production_published':False,'new_model_trials':0}
+          (p/'independent-check.json').write_text(json.dumps(out,allow_nan=False));print(json.dumps(out))
+          
+          PY
+      - name: Preserve evidence artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: us-exact-shadow-bar-proof-20261225
+          path: /tmp/us-exact-proof
+          if-no-files-found: warn
+          retention-days: 30

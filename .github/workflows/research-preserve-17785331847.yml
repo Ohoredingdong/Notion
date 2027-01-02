@@ -1,0 +1,44 @@
+name: Research preserve verified exact-bar artifact 17785331847
+on:
+  push:
+    branches: [research/recent-daily-model-20261110]
+    paths: [.github/workflows/research-preserve-17785331847.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  preserve:
+    if: github.repository == 'Ohoredingdong/Notion' && github.ref == 'refs/heads/research/recent-daily-model-20261110'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Preserve original ZIP only after exact digest and CRC verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          dest=docs/experiments/evidence/us-intraday-exact-17785331847.zip
+          test ! -e "$dest"
+          mkdir -p "$(dirname "$dest")"
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/17785331847/zip > "$dest"
+          python - "$dest" <<'PY'
+          import sys,hashlib,zipfile,json
+          from pathlib import Path
+          p=Path(sys.argv[1]); b=p.read_bytes()
+          assert len(b)==46523
+          assert hashlib.sha256(b).hexdigest()=='082c00e610cb9378e687334b925f84e9db57c83d3b64f75d1e25a0380f11c7ac'
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              assert set(z.namelist())=={'frozen.json','results.json','independent-check.json'}
+              assert len(json.loads(z.read('frozen.json')))==len(json.loads(z.read('results.json')))==12
+          print('Original research ZIP digest, CRC and record counts verified')
+          PY
+          git add -- "$dest"
+          test "$(git diff --cached --name-only)" = "$dest"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Preserve original exact-bar shadow evidence 17785331847'
+          git push origin HEAD:refs/heads/research/recent-daily-model-20261110
+          git ls-remote origin refs/heads/research/recent-daily-model-20261110

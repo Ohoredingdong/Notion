@@ -1,0 +1,84 @@
+name: Research preserve rejected original evidence 18019085492
+on:
+  push:
+    branches: [research/recent-daily-model-20261110]
+    paths: [.github/workflows/research-preserve-18019085492.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  preserve:
+    if: github.repository == 'Ohoredingdong/Notion' && github.ref == 'refs/heads/research/recent-daily-model-20261110'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Verify and retain original rejected archive, without production publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          dest=docs/experiments/evidence/rejected-18019085492-original.zip
+          report=docs/experiments/rejected-52215831408-kr-intraday-freeze-20261228.md
+          test ! -e "$dest" && test ! -e "$report"
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/18019085492/zip > "$dest"
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/18008507364/zip > /tmp/previous-18008507364.zip
+          python - "$dest" "$report" <<'PY'
+          import sys,hashlib,zipfile,json,math,collections
+          from pathlib import Path
+          from datetime import datetime
+          p,report=map(Path,sys.argv[1:])
+          def load(p,size,digest):
+              b=p.read_bytes()
+              assert len(b)==size and hashlib.sha256(b).hexdigest()==digest
+              z=zipfile.ZipFile(p); assert z.testzip() is None
+              return z
+          a=load(p,6644014,'1939014652bf46a86268b86d364582eb3c071911e3628d7bdbbf1c7f0b7ae7fa')
+          b=load(Path('/tmp/previous-18008507364.zip'),6638016,'f92c1a9d9f903cbf15129b71cc876691eaf3191c130f8869cc9475c6446f659f')
+          def read(z,f): return [json.loads(x) for x in z.read('stock-forecast-'+f+'.jsonl').splitlines()]
+          def blob(b): return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          for f,n,h in [('ledger',1226,'772997e626f93f3b61f9d175dafb896cfe714e47'),('outcomes',1168,'6639521d9a2adf27f4dfbebc3c417b4fde5460fa'),('learning-events',1051,'ba61549030d51bf11cff0acf496f02b7c98c38d6'),('attempts',6744,'31e67864d78bd20af82a5f9b307d3a69e2602cc1'),('deliveries',171,'b6e0bd04eae4ed33cb2f8b494caceb5ae82b718e')]:
+              assert blob(b''.join(a.read('stock-forecast-'+f+'.jsonl').splitlines(keepends=True)[:n]))==h
+          L,O,E,A,D=[read(a,f) for f in ['ledger','outcomes','learning-events','attempts','deliveries']]
+          assert (len(L),len(O),len(E),len(A),len(D))==(1246,1188,1071,6784,171)
+          def ts(s): return datetime.fromisoformat(s.replace('Z','+00:00'))
+          def key(r): return (r['market'],r['symbol'],r['mode'],ts(r['target']['start']),ts(r['target']['end']))
+          def vec(r): return [r['probabilities'],r['frozen_baseline_probabilities'],r['online_learning']['challenger_probabilities']]+[r['directional_specialists']['candidates'][k]['probabilities'] for k in ['movement_then_direction','balanced_linear','balanced_nonlinear']]
+          prior={key(r):r for r in read(b,'ledger')}
+          new=L[1226:]; repeat=[r for r in new if key(r) in prior]; novel=[r for r in new if key(r) not in prior]
+          assert len(repeat)==12 and len(novel)==8
+          for r in new:
+              assert ts(r['trained_through'])<=ts(r['calibrated_through'])<=ts(r['observed_until'])<=ts(r['received_at'])<=ts(r['issued_at'])<ts(r['target']['start'])<ts(r['target']['end'])
+              assert ts(r['online_learning']['label_available_through'])<=ts(r['issued_at'])
+              assert r['direction']==max(r['probabilities'],key=r['probabilities'].get)
+              for v in vec(r): assert set(v)=={'up','down','flat'} and all(math.isfinite(x) and 0<=x<=1 for x in v.values()) and abs(sum(v.values())-1)<1e-9
+          assert all(r['market']=='KR' and r['mode']=='intraday' and ts(r['issued_at'])<ts('2026-12-28T03:21:08Z') for r in novel)
+          assert all(r['neutral_band_pct']==prior[key(r)]['neutral_band_pct'] and r['direction']==prior[key(r)]['direction'] for r in repeat)
+          l={r['id']:r for r in L}; o={r['id']:r for r in O}
+          assert len(l)==len(L) and len(o)==len(O)
+          classes=['down','flat','up']; m=[[0]*3 for _ in classes]; loss=[]
+          for e in E:
+              r=l[e['prediction_id']]; q=o[r['id']]
+              ret=100*(q['target_close']/q['target_open']-1)
+              actual='up' if ret>r['neutral_band_pct'] else 'down' if ret<-r['neutral_band_pct'] else 'flat'
+              br=sum((r['probabilities'][k]-(k==actual))**2 for k in classes)
+              assert abs(ret-q['return_pct'])<1e-8 and actual==q['actual']==e['actual'] and r['direction']==q['predicted'] and (actual==r['direction'])==q['correct'] and abs(br-q['brier_loss'])<1e-8
+              assert ts(r['target']['end'])<=ts(q['evaluated_at'])<=ts(e['learned_at'])
+              m[classes.index(actual)][classes.index(r['direction'])]+=1; loss.append(br)
+          assert m==[[44,231,65],[57,350,54],[27,203,40]]
+          assert len({e['prediction_id'] for e in E})==1071
+          assert {e['id'] for e in E[1051:]}=={e['id'] for e in read(b,'learning-events')[1051:]}
+          prev={q['id']:q for q in read(b,'outcomes')[1168:]}
+          assert set(prev)=={q['id'] for q in O[1168:]}
+          assert all(all(q[k]==prev[q['id']][k] for k in ['target_open','target_close','return_pct','actual','predicted','correct','brier_loss']) for q in O[1168:])
+          result={'archive_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'crc_ok':True,'original_prefix_hashes_verified':5,'source_run':52215831408,'previous_run':52192108133,'reissued_targets':12,'distinct_vs_reference_targets':8,'novel_scope':'not exhaustive archive census; first target identity must be checked before scoring','vectors_checked':120,'KR_intraday_directions':dict(collections.Counter(r['direction'] for r in novel)),'KR_intraday_uncertain':sum(r['directional_signal']['uncertain'] for r in novel),'KR_intraday':[{k:r[k] for k in ['symbol','id','observed_until','received_at','issued_at','target','direction','neutral_band_pct','model_sha256','history_sha256']} for r in novel],'stage_attempt_counts':dict(collections.Counter(r['status'] for r in A[6744:])),'stage_learning_rows':1071,'stage_correct':434,'stage_matrix':m,'stage_brier':sum(loss)/len(loss),'published_correct':'423/1051','new_learning_credit':0,'new_model_trials':0}
+          report.write_text('# Exact rejected archive and KR intraday freeze — 2026-12-28 KST\n\nPinned main 65b5617744e9fd2ef3294baa4729093b1600a0c0; research parent 96a619415fc155098e321eb05c56c1feeed35d28. Actual forecast run 52215831408 job 161470090333 model/UI passed, atomic publication failed Invalid stored daily price series. Dependent audit 52216228740 skipped; recovery 52216228786 job 161471339497 retry=false needs_diagnosis_not_blind_rerun. Independent audit 52202820124 job 161428331411 scored 423/1051, 0/40 groups, 2695/6744 calls, 4049 no_calls, human receipt/quotes/after-cost/follow-up unverified. Core published Dec8 unchanged. All 20 staged appended outcomes are repetitions of old Dec8/9 target evaluations, not fresh learning. Eight KR intraday targets are distinct relative to reference and main, not exhaustive archive census, 5 down/3 flat, all uncertain, frozen at 03:20 UTC before target. At assistant check 03:48 UTC they were not mature; no result or user delivery asserted. Existing Dec28 daily targets also not mature. Chart 107/108, 471800.KQ empty ValueError. Dec28 public quotes intraday, not daily close; prior Dec24 OHLC 25100/26000/23450/25300 corroborated but volumes differ across sources/scope. https://alphasquare.co.kr/home/stock-summary?code=471800 ; https://kr.investing.com/equities/al-robot-co.ltd.-historical-data ; https://markets.hankyung.com/stock/471800/chart . Official T+1 source contract already recorded; no direct authorized raw response or new root cause. No additional recipe or reuse of the 2520 historical/20 November shadow evaluation samples. No production, model, policy, monitoring, schedule, order or credentials changed. No utility alert.\n\n```json\n'+json.dumps(result,indent=2)+'\n```\n',encoding='utf-8')
+          print(json.dumps(result))
+          PY
+          git add -- "$dest" "$report"
+          test "$(git diff --cached --name-only | wc -l)" -eq 2
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Preserve 18019085492 rejected archive and distinct KR intraday freeze'
+          git push origin HEAD:refs/heads/research/recent-daily-model-20261110

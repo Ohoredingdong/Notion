@@ -1,0 +1,93 @@
+name: Research preserve rejected original evidence 17769990429
+on:
+  push:
+    branches: [research/recent-daily-model-20261110]
+    paths: [.github/workflows/research-preserve-17769990429.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  preserve:
+    if: github.repository == 'Ohoredingdong/Notion' && github.ref == 'refs/heads/research/recent-daily-model-20261110'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Preserve exact rejected ZIP and independently compare frozen records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          dest=docs/experiments/evidence/rejected-17769990429-original.zip
+          report=docs/experiments/rejected-51588569420-reissue-replay-20261224.md
+          test ! -e "$dest" && test ! -e "$report"
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/17769990429/zip > "$dest"
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/17719981185/zip > /tmp/earlier-us.zip
+          python - "$dest" "$report" <<'PY'
+          import sys,hashlib,zipfile,json,math,collections
+          from pathlib import Path
+          from datetime import datetime
+          p=Path(sys.argv[1]); report=Path(sys.argv[2])
+          def load(path,size,digest):
+              b=Path(path).read_bytes()
+              assert len(b)==size and hashlib.sha256(b).hexdigest()==digest
+              with zipfile.ZipFile(path) as z:
+                  assert z.testzip() is None
+                  return {n:z.read(n).splitlines(keepends=True) for n in ['stock-forecast-ledger.jsonl','stock-forecast-outcomes.jsonl','stock-forecast-learning-events.jsonl','stock-forecast-deliveries.jsonl','stock-forecast-attempts.jsonl']}
+          cur=load(p,6915190,'109ae6d86bf593ae51b7d868df1f9752d5642a1869c3ff142baa200eb2381aa7')
+          kr=load('docs/experiments/evidence/rejected-17748447623-original.zip',6926099,'6e301f0823fcd9bb7dadff0e8556d64d91727b8a3fa32fe9059582b821e3729a')
+          us=load('/tmp/earlier-us.zip',6876033,'6ba9f67940681ab9f977029a2a1e213f26f8ca3e1fe3ddd59453bdd2b18a82d5')
+          def rows(a,n): return [json.loads(x) for x in a[n]]
+          L='stock-forecast-ledger.jsonl'; O='stock-forecast-outcomes.jsonl'; E='stock-forecast-learning-events.jsonl'; D='stock-forecast-deliveries.jsonl'; A='stock-forecast-attempts.jsonl'
+          def blob(b): return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          for n,count,sha in [(L,1226,'772997e626f93f3b61f9d175dafb896cfe714e47'),(O,1168,'6639521d9a2adf27f4dfbebc3c417b4fde5460fa'),(E,1051,'ba61549030d51bf11cff0acf496f02b7c98c38d6'),(D,171,'b6e0bd04eae4ed33cb2f8b494caceb5ae82b718e'),(A,6744,'31e67864d78bd20af82a5f9b307d3a69e2602cc1')]:
+              assert blob(b''.join(cur[n][:count]))==sha,n
+          ledger=rows(cur,L); outcome=rows(cur,O); events=rows(cur,E); new=ledger[1226:]
+          assert len(new)==20
+          def ts(s): return datetime.fromisoformat(s.replace('Z','+00:00'))
+          def key(r): return (r['market'],r['symbol'],r['mode'],r['target']['start'],r['target']['end'])
+          def vectors(r): return [r['probabilities'],r['frozen_baseline_probabilities'],r['online_learning']['challenger_probabilities']]+[c['probabilities'] for c in r['directional_specialists']['candidates'].values()]
+          def argmax(v): return max(v,key=v.get)
+          for r in new:
+              assert all(ts(r[a])<=ts(r[b]) for a,b in [('trained_through','calibrated_through'),('calibrated_through','observed_until'),('observed_until','received_at'),('received_at','issued_at')])
+              assert ts(r['issued_at'])<ts(r['target']['start'])<ts(r['target']['end'])
+              vv=vectors(r); assert len(vv)==6
+              assert all(set(v)=={'up','down','flat'} and abs(sum(v.values())-1)<1e-10 and all(math.isfinite(x) and 0<=x<=1 for x in v.values()) for v in vv)
+              assert argmax(r['probabilities'])==r['direction']
+          earliest={}
+          for r in rows(us,L)+rows(kr,L):
+              k=key(r)
+              if k not in earliest or ts(r['issued_at'])<ts(earliest[k]['issued_at']): earliest[k]=r
+          overlap=[r for r in new if key(r) in earliest]
+          changes=[{'symbol':r['symbol'],'earliest_direction':earliest[key(r)]['direction'],'reissue_direction':r['direction']} for r in overlap if r['direction']!=earliest[key(r)]['direction']]
+          oldout={r['id']:r for r in rows(kr,O)}
+          fields=['target','target_open','target_close','return_pct','actual','predicted','correct','brier_loss']
+          changed=[r['id'] for r in outcome if r['id'] in oldout and any(r.get(f)!=oldout[r['id']].get(f) for f in fields)]
+          added=[r['id'] for r in outcome if r['id'] not in oldout]
+          lmap={r['id']:r for r in ledger}; omap={r['id']:r for r in outcome}
+          matrix=collections.Counter(); briers=[]; seen=set()
+          for e in events:
+              i=e['prediction_id']; assert i not in seen; seen.add(i)
+              r=lmap[i]; o=omap[i]; assert r['target']==o['target']
+              ret=100*(o['target_close']/o['target_open']-1)
+              assert abs(ret-o['return_pct'])<1e-8
+              band=r['neutral_band_pct']; actual='up' if ret>band else 'down' if ret<-band else 'flat'
+              pred=argmax(r['probabilities'])
+              assert actual==o['actual'] and pred==o['predicted']==r['direction'] and (actual==pred)==o['correct']
+              assert ts(r['target']['end'])<=ts(e['available_at'])<=ts(e['learned_at'])
+              brier=sum((v-(k==actual))**2 for k,v in r['probabilities'].items())
+              assert abs(brier-o['brier_loss'])<1e-8
+              matrix[(actual,pred)]+=1; briers.append(brier)
+          order=['down','flat','up']
+          result={'source_run':51588569420,'artifact':17769990429,'archive_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'git_blob':blob(p.read_bytes()),'ledger_rows':len(ledger),'outcome_rows':len(outcome),'new_frozen_rows':len(new),'new_by_market':dict(collections.Counter(r['market'] for r in new)),'reissues_against_two_exact_earlier_archives':len(overlap),'new_target_keys_vs_checked_archives':[key(r) for r in new if key(r) not in earliest],'reissue_direction_changes':changes,'new_outcome_ids_vs_earlier_stage':added,'changed_outcome_arithmetic_ids':changed,'stage_learning_rows':len(events),'stage_confusion_matrix':[[matrix[(a,b)] for b in order] for a in order],'stage_correct':sum(matrix[(k,k)] for k in order),'stage_brier':sum(briers)/len(briers),'published_score_unchanged':'423/1051','verified_probability_vectors':120,'uncertain':sum(bool(r['directional_signal']['uncertain']) for r in new),'stage_only':True}
+          report.write_text('# Rejected run 51588569420 — exact archive preservation and independent replay\n\nPinned main c38cf339a8f10d21550a8b9b4edddeb24b64c978; source run head add1a457e6dab3764f766cb501d2cc91fcef7336. Source job 159447975191 model/UI stages passed, atomic publish failed Invalid stored daily price series. Recovery 51588885162 explicitly retry=false; dependent independent audit 51588885110 skipped. No new candidate, no tuning, no promotion. Historical 2520 and November shadow 20 already used. Compare against exact prior KR archive 17748447623 and US archive 17719981185, not an exhaustive archive census. No new calls treated as first issuance if matched. US Dec24 target closes Dec25 03:00 KST, KR Dec28 target not mature at source issuance. No early scoring. Stage results are NOT public operating results or evidence of user receipt. All original prefixes verified. Chart remains 107/108 with known 471800 ValueError; public Dec24 OHLC corroborated but differing volume and no authenticated complete regular-session source; no fabricated bars or guard changes. No new external raw quotes/cost edge/untouched confirmation.\n\n```json\n'+json.dumps(result,indent=2)+'\n```\n',encoding='utf-8')
+          print(json.dumps(result))
+          PY
+          git add -- "$dest" "$report"
+          test "$(git diff --cached --name-only | wc -l)" -eq 2
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Preserve rejected 17769990429 and replay exact records'
+          git push origin HEAD:refs/heads/research/recent-daily-model-20261110
+          git ls-remote origin refs/heads/research/recent-daily-model-20261110

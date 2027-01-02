@@ -1,0 +1,56 @@
+name: Research preserve rejected original evidence 17748447623
+on:
+  push:
+    branches: [research/recent-daily-model-20261110]
+    paths: [.github/workflows/research-preserve-17748447623.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  preserve:
+    if: github.repository == 'Ohoredingdong/Notion' && github.ref == 'refs/heads/research/recent-daily-model-20261110'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Preserve exact original ZIP and verify frozen records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          dest=docs/experiments/evidence/rejected-17748447623-original.zip
+          test ! -e "$dest"
+          mkdir -p "$(dirname "$dest")"
+          gh api repos/Ohoredingdong/Notion/actions/artifacts/17748447623/zip > "$dest"
+          python - "$dest" <<'PY'
+          import sys,hashlib,zipfile,json,math
+          from pathlib import Path
+          p=Path(sys.argv[1]); b=p.read_bytes()
+          assert len(b)==6926099
+          assert hashlib.sha256(b).hexdigest()=='6e301f0823fcd9bb7dadff0e8556d64d91727b8a3fa32fe9059582b821e3729a'
+          assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()=='40ae831299193b242a2dad2c1c0e902a18bc68ea'
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              raw=z.read('stock-forecast-ledger.jsonl').splitlines(keepends=True)
+              assert len(raw)==1246
+              prefix=b''.join(raw[:1226])
+              assert hashlib.sha1(b'blob '+str(len(prefix)).encode()+b'\0'+prefix).hexdigest()=='772997e626f93f3b61f9d175dafb896cfe714e47'
+              new=[json.loads(l) for l in raw[1226:]]
+              kr=[(l,r) for l,r in zip(raw[1226:],new) if r['market']=='KR']
+              expected={'c4c377ac435d04cbf8def01b658c285a3c5f24df4398a0e16a7bec4a738c51b1','fbcaf1adf99b653e5259faea4529ca4058d5c63473a4b1bf362680e72835c8d3','13fa31890232f647ccf5ed4fb8df1973a93d67b3b5e1494f581ad1f6b5f967a2','cadee07eaa433a1a809aa64ee9a6b4e225ba3f920221ef7d59de3b413c74f9b0','6314db9c3d41e1161fd102c839557db304147feae718b972ec274efaefc84263','eb6d2f7ab21e6782001850be32621da204932db9b99a2ab2df3452976dd3d38e','652b55170df66ad3edd6cd1f1df6b70adb79680853ba705509592eebddd62696','7b049dadc85ead35030f8f51034c735346aef1db11052b382cb65a774fd01e6f'}
+              assert len(kr)==8 and {hashlib.sha256(l).hexdigest() for l,r in kr}==expected
+              for r in new:
+                  assert r['trained_through']<r['calibrated_through']<=r['observed_until']<=r['received_at']<=r['issued_at']<r['target']['start']
+                  vectors=[r['probabilities'],r['frozen_baseline_probabilities'],r['online_learning']['challenger_probabilities']]+[c['probabilities'] for c in r['directional_specialists']['candidates'].values()]
+                  assert len(vectors)==6 and all(set(v)=={'up','down','flat'} and abs(sum(v.values())-1)<1e-10 and all(math.isfinite(x) and 0<=x<=1 for x in v.values()) for v in vectors)
+              assert all(r['target']=={'start':'2026-12-28T00:00:00+00:00','end':'2026-12-28T06:30:00+00:00'} for l,r in kr)
+          print('Original ZIP and all 120 vectors/8 KR frozen line hashes verified')
+          PY
+          git add -- "$dest"
+          test "$(git diff --cached --name-only)" = "$dest"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Preserve exact rejected research evidence 17748447623'
+          git push origin HEAD:refs/heads/research/recent-daily-model-20261110
+          git ls-remote origin refs/heads/research/recent-daily-model-20261110
